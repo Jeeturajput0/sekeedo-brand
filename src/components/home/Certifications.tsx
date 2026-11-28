@@ -1,8 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { FileText } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  CalendarDays,
+  Check,
+  FileText,
+  FlaskConical,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 
 import { Reveal } from "@/components/site/Reveal";
-import { SampleNote, SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,7 +21,19 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { certificates } from "@/data/content";
+import { certificationHighlights, certificates, type CertificationHighlight } from "@/data/content";
+
+const highlightIcons: Record<CertificationHighlight["icon"], LucideIcon> = {
+  shield: ShieldCheck,
+  badge: BadgeCheck,
+  flask: FlaskConical,
+};
+
+const rowIcons: Record<CertificationHighlight["rows"][number]["icon"], LucideIcon> = {
+  file: FileText,
+  calendar: CalendarDays,
+  shield: ShieldCheck,
+};
 
 export function CertificateCards() {
   return (
@@ -81,24 +102,108 @@ export function CertificateCards() {
   );
 }
 
+function DocumentDialog({ item }: { item: CertificationHighlight }) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="dark" className="h-11 w-full justify-center">
+          {item.actionLabel}
+          <ArrowUpRight className="size-4" />
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{item.title}</DialogTitle>
+          <DialogDescription>
+            The verified document for this entry has not been published yet. This card shows the
+            intended certification layout only. Send us an enquiry and we will share the
+            documentation available for the model you need.
+          </DialogDescription>
+        </DialogHeader>
+        <Button asChild variant="brand" size="pill" className="justify-self-start">
+          <Link to="/contact" search={{ type: "general" }}>
+            Request documentation
+          </Link>
+        </Button>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function HighlightCard({ item, index }: { item: CertificationHighlight; index: number }) {
+  const Icon = highlightIcons[item.icon];
+
+  return (
+    <Reveal delay={0.06 * index} className="h-full">
+      <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-card transition-shadow duration-300 hover:shadow-lift sm:p-7">
+        <div className="flex items-start justify-between gap-3">
+          <span className="grid size-16 place-items-center rounded-2xl bg-soft-orange text-primary-deep">
+            <Icon className="size-8" aria-hidden="true" />
+          </span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary-deep">
+            <Check className="size-3.5" aria-hidden="true" />
+            {item.badge}
+          </span>
+        </div>
+
+        <h3 className="mt-6 font-display text-xl font-extrabold tracking-normal sm:text-2xl">
+          {item.title}
+        </h3>
+        <p className="mt-1 text-sm font-medium text-muted-foreground">{item.subtitle}</p>
+        <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">
+          {item.description}
+        </p>
+
+        <dl className="mt-5 space-y-3 border-t border-border pt-5">
+          {item.rows.map((row) => {
+            const RowIcon = rowIcons[row.icon];
+            return (
+              <div key={row.label} className="flex items-start gap-3 text-sm">
+                <RowIcon className="mt-0.5 size-4 shrink-0 text-primary-deep" aria-hidden="true" />
+                <div>
+                  <dt className="text-xs text-muted-foreground">{row.label}</dt>
+                  <dd className="font-semibold">{row.value}</dd>
+                </div>
+              </div>
+            );
+          })}
+        </dl>
+
+        <div className="mt-6">
+          {item.action === "process" ? (
+            <Button asChild variant="dark" className="h-11 w-full justify-center">
+              <Link to="/technology">
+                {item.actionLabel}
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+          ) : (
+            <DocumentDialog item={item} />
+          )}
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
 export function Certifications() {
   return (
-    <section className="section-y bg-background">
+    <section className="section-y bg-surface" aria-label="Certifications and standards">
       <div className="container-page">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Certifications & compliance"
-              title="Documentation, model by model."
-              description="Certificates, compliance documents and product safety information are listed here against the model they apply to."
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <SampleNote>Placeholders shown until verified documents are added</SampleNote>
-          </Reveal>
-        </div>
-        <div className="mt-6">
-          <CertificateCards />
+        <Reveal>
+          <h2 className="max-w-3xl text-3xl font-extrabold leading-[1.1] sm:text-4xl lg:text-[2.75rem]">
+            Certified Quality. <span className="text-primary-deep">Trusted Protection.</span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Our approach to safety standards, testing and documentation — shown here as an
+            illustrative layout until verified certificates are available.
+          </p>
+        </Reveal>
+
+        <div className="mt-8 grid gap-5 lg:grid-cols-3">
+          {certificationHighlights.map((item, i) => (
+            <HighlightCard key={item.id} item={item} index={i} />
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,9 @@
 import aboutDetail from "@/assets/about-detail.jpg";
 import avatarDistributor from "@/assets/avatar-distributor.jpg";
+import avatarElectricalSafety from "@/assets/avatar-electrical-safety.jpg";
+import avatarFoundrySupervisor from "@/assets/avatar-foundry-supervisor.jpg";
+import avatarLogisticsCoordinator from "@/assets/avatar-logistics-coordinator.jpg";
+import avatarMaintenanceManager from "@/assets/avatar-maintenance-manager.jpg";
 import avatarOperationsHead from "@/assets/avatar-operations-head.jpg";
 import avatarPlantHead from "@/assets/avatar-plant-head.jpg";
 import avatarProcurementLead from "@/assets/avatar-procurement-lead.jpg";
@@ -115,6 +119,10 @@ export const images = {
     siteProcurement: avatarSiteProcurement,
     warehouseManager: avatarWarehouseManager,
     trainingCoordinator: avatarTrainingCoordinator,
+    maintenanceManager: avatarMaintenanceManager,
+    foundrySupervisor: avatarFoundrySupervisor,
+    electricalSafety: avatarElectricalSafety,
+    logisticsCoordinator: avatarLogisticsCoordinator,
   },
 } as const;
 

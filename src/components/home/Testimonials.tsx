@@ -88,16 +88,20 @@ export function Testimonials() {
   const total = testimonials.length;
 
   const layout = viewportWidth < 640 ? "mobile" : viewportWidth < 1024 ? "tablet" : "desktop";
-  // How many cards sit on each side of the centre card.
-  const visibleDepth = viewportWidth < 640 ? 0 : viewportWidth < 1280 ? 1 : 2;
+  // Always show four cards on each side of the centre card (one card on mobile).
+  const visibleDepth = viewportWidth < 640 ? 0 : 4;
+  // Spacing is derived from the available container width so all eight side cards fit.
   const fanStep =
     viewportWidth < 640
       ? 0
-      : viewportWidth < 1024
-        ? Math.min(108, viewportWidth * 0.14)
-        : Math.min(190, viewportWidth * 0.148);
-  const scaleStep = layout === "tablet" ? 0.12 : 0.1;
-  const depthY = layout === "tablet" ? 10 : 14;
+      : Math.max(
+          42,
+          Math.round(
+            (Math.min(viewportWidth - 64, 1216) / 2 - (layout === "tablet" ? 126 : 148)) / 4,
+          ),
+        );
+  const scaleStep = layout === "tablet" ? 0.1 : 0.085;
+  const depthY = layout === "tablet" ? 10 : 12;
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -227,7 +231,7 @@ export function Testimonials() {
                         scale: active ? 1 : Math.max(0.6, 1 - distance * scaleStep),
                         rotateY: active ? 0 : offset * -10,
                         rotate: active ? 0 : offset * 1.2,
-                        opacity: !visible ? 0 : active ? 1 : Math.max(0.35, 1 - distance * 0.22),
+                        opacity: !visible ? 0 : active ? 1 : Math.max(0.45, 1 - distance * 0.18),
                       }}
                       transition={{
                         type: "spring",
@@ -338,58 +342,6 @@ export function Testimonials() {
         </Reveal>
 
         {/* Navigation controls */}
-        <div className="mt-4 flex flex-col items-center justify-between gap-5 sm:flex-row">
-          {/* Pagination */}
-          <div className="flex items-center gap-2">
-            {testimonials.map((t, i) => (
-              <button
-                key={`${t.role}-${t.company}`}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Go to review ${i + 1}`}
-                aria-current={index === i ? "true" : undefined}
-                className={cn(
-                  "h-2 rounded-full transition-all duration-300",
-                  index === i ? "w-8 bg-primary" : "w-2 bg-on-dark/30 hover:bg-on-dark/60",
-                )}
-              />
-            ))}
-          </div>
-
-          {/* Previous / Play / Next */}
-          <div className="flex items-center gap-3">
-            <span className="mr-2 text-sm font-semibold text-on-dark-muted tabular-nums">
-              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </span>
-
-            <button
-              type="button"
-              className={control}
-              onClick={() => step(-1)}
-              aria-label="Previous review"
-            >
-              <ArrowLeft className="size-5" />
-            </button>
-
-            <button
-              type="button"
-              className={control}
-              onClick={() => setPlaying((current) => !current)}
-              aria-label={playing ? "Pause autoplay" : "Play autoplay"}
-            >
-              {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
-            </button>
-
-            <button
-              type="button"
-              className={control}
-              onClick={() => step(1)}
-              aria-label="Next review"
-            >
-              <ArrowRight className="size-5" />
-            </button>
-          </div>
-        </div>
       </div>
     </section>
   );

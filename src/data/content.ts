@@ -101,6 +101,73 @@ export const certificates: CertificateDoc[] = [
   },
 ];
 
+/* ---------- Certification highlights (illustrative layout only) ----------
+ * The three cards below describe the intended certification layout. Standards,
+ * licences and test claims are examples only until verified documents arrive. */
+export const certificationHighlightsAreSamples = true;
+export type CertificationHighlight = {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  badge: string;
+  icon: "shield" | "badge" | "flask";
+  rows: {
+    icon: "file" | "calendar" | "shield";
+    label: string;
+    value: string;
+  }[];
+  action: "document" | "process";
+  actionLabel: string;
+};
+export const certificationHighlights: CertificationHighlight[] = [
+  {
+    id: "international-standards",
+    title: "Standards & Certification",
+    subtitle: "International safety standards",
+    description:
+      "Placeholder for verified certification against recognised British and European standards for industrial footwear.",
+    badge: "Sample entry",
+    icon: "shield",
+    rows: [
+      { icon: "file", label: "Example standard", value: "BS EN ISO 20345 — illustrative" },
+      { icon: "calendar", label: "Document status", value: "Pending verification" },
+    ],
+    action: "document",
+    actionLabel: "View certificate",
+  },
+  {
+    id: "indian-standards",
+    title: "BIS / ISI Compliance",
+    subtitle: "Bureau of Indian Standards",
+    description:
+      "Placeholder for verification under Indian standards for protective footwear. Licence details will be added once confirmed.",
+    badge: "Sample entry",
+    icon: "badge",
+    rows: [
+      { icon: "file", label: "Example standard", value: "IS 15298 (Part 2) — illustrative" },
+      { icon: "calendar", label: "Licence number", value: "To be confirmed" },
+    ],
+    action: "document",
+    actionLabel: "View certificate",
+  },
+  {
+    id: "quality-testing",
+    title: "Quality Testing",
+    subtitle: "Performance & durability",
+    description:
+      "Planned in-house and third-party checks for impact, grip, abrasion and service life. Results will be published when available.",
+    badge: "Process overview",
+    icon: "flask",
+    rows: [
+      { icon: "shield", label: "Planned checks", value: "Impact, slip & oil resistance" },
+      { icon: "file", label: "Status", value: "Process overview only" },
+    ],
+    action: "process",
+    actionLabel: "Our testing process",
+  },
+];
+
 /* ---------- Testimonials (demonstration content) ----------
  * Every entry below is invented for layout purposes. When real reviews arrive, replace them,
  * set `verified: true` only on reviews confirmed with the buyer, and set testimonialsAreSamples
@@ -219,6 +286,50 @@ export const testimonials: Testimonial[] = [
     highlight: "Easy fit guidance for new hires",
     verified: false,
     image: images.profile.trainingCoordinator,
+  },
+  {
+    quote:
+      "Maintenance crews move between wet floors and dry plant areas, so having sole options for both in one catalogue made our annual issue much simpler.",
+    role: "Maintenance Manager",
+    company: "Sample process manufacturing plant",
+    industry: "Process Manufacturing",
+    rating: 5,
+    highlight: "One range for mixed work areas",
+    verified: false,
+    image: images.profile.maintenanceManager,
+  },
+  {
+    quote:
+      "Our foundry team needed boots that could take heat and rough handling. The model-wise sheets helped us shortlist without trial and error.",
+    role: "Foundry Supervisor",
+    company: "Sample metal casting foundry",
+    industry: "Foundry & Casting",
+    rating: 4,
+    highlight: "Shorter model shortlisting",
+    verified: false,
+    image: images.profile.foundrySupervisor,
+  },
+  {
+    quote:
+      "Electrical work calls for careful specification. Getting the relevant details alongside the quotation helped our safety review move faster.",
+    role: "Electrical Safety Officer",
+    company: "Sample power distribution contractor",
+    industry: "Electrical & Power",
+    rating: 5,
+    highlight: "Faster safety sign-off",
+    verified: false,
+    image: images.profile.electricalSafety,
+  },
+  {
+    quote:
+      "We coordinate footwear for sites in several cities. Clear model names and size runs meant each location could order against the same standard.",
+    role: "Logistics Coordinator",
+    company: "Sample multi-site services group",
+    industry: "Facilities & Services",
+    rating: 5,
+    highlight: "Same standard across sites",
+    verified: false,
+    image: images.profile.logisticsCoordinator,
   },
 ];
 
