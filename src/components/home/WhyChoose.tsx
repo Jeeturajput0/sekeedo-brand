@@ -1,22 +1,47 @@
+import { images } from "@/data/images";
 import { Footprints, Handshake, Headset, Layers, PackageCheck, Sparkles } from "lucide-react";
 
-import why from "@/assets/why.jpg";
+const why = images.why;
 import { Reveal, RevealImage } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 const features = [
-  { icon: Footprints, title: "Workplace-Focused Footwear", text: "Styles developed around the conditions of industrial work areas." },
-  { icon: Layers, title: "Product Range", text: "Low-ankle, high-ankle, boots and specialised models in one range." },
-  { icon: Sparkles, title: "Comfort-Oriented Design", text: "Cushioning and fit considered for long shifts on your feet." },
-  { icon: Headset, title: "Business Support", text: "Clear answers on specifications, sizing and availability." },
-  { icon: PackageCheck, title: "Bulk Enquiry Assistance", text: "Quotations prepared around your headcount and schedule." },
-  { icon: Handshake, title: "Distributor Opportunities", text: "A partnership route for dealers serving industrial buyers." },
+  {
+    icon: Footprints,
+    title: "Workplace-Focused Footwear",
+    text: "Styles developed around the conditions of industrial work areas.",
+  },
+  {
+    icon: Layers,
+    title: "Product Range",
+    text: "Low-ankle, high-ankle, boots and specialised models in one range.",
+  },
+  {
+    icon: Sparkles,
+    title: "Comfort-Oriented Design",
+    text: "Cushioning and fit considered for long shifts on your feet.",
+  },
+  {
+    icon: Headset,
+    title: "Business Support",
+    text: "Clear answers on specifications, sizing and availability.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Bulk Enquiry Assistance",
+    text: "Quotations prepared around your headcount and schedule.",
+  },
+  {
+    icon: Handshake,
+    title: "Distributor Opportunities",
+    text: "A partnership route for dealers serving industrial buyers.",
+  },
 ];
 
 export function WhyChoose() {
   return (
     <section className="section-y bg-surface">
-      <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="container-page grid gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="relative lg:col-span-5">
           <RevealImage className="h-full overflow-hidden rounded-3xl">
             <img
@@ -28,7 +53,10 @@ export function WhyChoose() {
               className="aspect-[4/5] size-full object-cover lg:aspect-auto"
             />
           </RevealImage>
-          <Reveal delay={0.2} className="absolute inset-x-5 bottom-5 rounded-2xl bg-charcoal/90 p-6 text-on-dark backdrop-blur-md lg:inset-x-auto lg:-right-10 lg:bottom-10 lg:w-72">
+          <Reveal
+            delay={0.2}
+            className="absolute inset-x-5 bottom-5 rounded-2xl bg-charcoal/90 p-6 text-on-dark backdrop-blur-md lg:inset-x-auto lg:-right-10 lg:bottom-10 lg:w-72"
+          >
             <p className="font-display text-lg font-bold leading-snug">
               "The right pair is the one your team forgets they are wearing."
             </p>
@@ -44,7 +72,7 @@ export function WhyChoose() {
               description="Businesses choose a safety footwear supplier for more than a product. They need a range that fits their roles and a team that responds."
             />
           </Reveal>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2">
             {features.map((f, i) => (
               <li key={f.title}>
                 <Reveal

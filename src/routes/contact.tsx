@@ -54,10 +54,10 @@ function ContactPage() {
       />
 
       <section className="section-y bg-surface">
-        <div className="container-page grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="container-page grid gap-5 lg:grid-cols-[1fr_1.4fr] lg:gap-8">
           <Reveal>
             <h2 className="text-3xl font-extrabold">Contact information</h2>
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-4 space-y-4">
               {details.map((d) => (
                 <li key={d.label} className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5">
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-soft-orange text-primary-deep">
@@ -110,7 +110,7 @@ function ContactPage() {
                 );
               })}
             </div>
-            <div className="mt-8">
+            <div className="mt-4">
               <EnquiryForm lockType defaultType={activeType} defaultProduct={product} />
             </div>
           </Reveal>

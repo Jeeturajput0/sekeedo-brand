@@ -65,7 +65,7 @@ function ProductsPage() {
             placeholder="Search by name, SKU or feature"
           />
 
-          <p className="mt-8 text-sm text-muted-foreground" role="status">
+          <p className="mt-4 text-sm text-muted-foreground" role="status">
             Showing {results.length} of {products.length} products
             {activeCategory !== "all" ? ` in ${categoryTitle(activeCategory)}` : ""}
           </p>
@@ -79,7 +79,7 @@ function ProductsPage() {
               ))}
             </ul>
           ) : (
-            <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-border bg-card px-6 py-20 text-center">
+            <div className="mt-6 flex flex-col items-center rounded-3xl border border-dashed border-border bg-card px-6 py-10 text-center">
               <PackageSearch className="size-12 text-muted-foreground" />
               <h2 className="mt-5 text-2xl font-extrabold">No products match your search.</h2>
               <p className="mt-2 max-w-md text-muted-foreground">
@@ -98,7 +98,7 @@ function ProductsPage() {
             </div>
           )}
 
-          <p className="mt-10 text-sm text-muted-foreground">
+          <p className="mt-5 text-sm text-muted-foreground">
             Specifications shown are indicative. Confirm details against the datasheet for each model before ordering.
           </p>
         </div>

@@ -1,5 +1,6 @@
-import logoDark from "@/assets/logo-dark.webp";
-import logoLight from "@/assets/logo-light.webp";
+import { images } from "@/data/images";
+const logoDark = images.logoDark;
+const logoLight = images.logoLight;
 import { cn } from "@/lib/utils";
 
 /**
@@ -7,8 +8,17 @@ import { cn } from "@/lib/utils";
  * `dark` the charcoal-letter version for light ones; both are stacked so the header can crossfade.
  */
 /** `className` sets the image height (default 36-40px). */
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
-  const img = cn("col-start-1 row-start-1 w-auto max-w-none transition-opacity duration-300", className ?? "h-9 sm:h-10");
+export function Logo({
+  className,
+  tone = "dark",
+}: {
+  className?: string;
+  tone?: "dark" | "light";
+}) {
+  const img = cn(
+    "col-start-1 row-start-1 w-auto max-w-none transition-opacity duration-300",
+    className ?? "h-9 sm:h-10",
+  );
   return (
     <span className="inline-grid">
       <img

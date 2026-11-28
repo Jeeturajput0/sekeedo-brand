@@ -10,21 +10,24 @@ import { faqs } from "@/data/content";
 export function FaqSection() {
   return (
     <section className="section-y bg-surface">
-      <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div className="container-page grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             eyebrow="Frequently asked questions"
             title="Answers for buyers and partners."
             description="The questions we hear most from procurement teams, safety officers and distributors."
           />
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center gap-4">
             <Button asChild variant="brand" size="pill">
               <Link to="/contact">
                 Contact Our Team
                 <ArrowRight />
               </Link>
             </Button>
-            <Link to="/faq" className="text-sm font-semibold text-foreground underline-offset-4 hover:text-primary-deep hover:underline">
+            <Link
+              to="/faq"
+              className="text-sm font-semibold text-foreground underline-offset-4 hover:text-primary-deep hover:underline"
+            >
               See all FAQs
             </Link>
           </div>

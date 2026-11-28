@@ -64,7 +64,7 @@ function BlogPage() {
             placeholder="Search articles"
           />
           {results.length > 0 ? (
-            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((p) => (
                 <li key={p.slug}>
                   <PostCard post={p} />
@@ -72,7 +72,7 @@ function BlogPage() {
               ))}
             </ul>
           ) : (
-            <p className="mt-10 rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground" role="status">
+            <p className="mt-5 rounded-3xl border border-dashed border-border bg-card px-6 py-8 text-center text-muted-foreground" role="status">
               No articles match your search. Try another topic or term.
             </p>
           )}

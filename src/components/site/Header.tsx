@@ -88,15 +88,13 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300",
-        solid
-          ? "border-b border-border bg-background/95 shadow-card backdrop-blur-md"
-          : "border-b border-transparent bg-linear-to-b from-ink/70 to-transparent",
+        "fixed inset-x-0 top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300",
+        solid ? "border-on-dark/15 bg-ink/85 shadow-card" : "border-transparent bg-ink/60",
       )}
     >
       <div className="container-page flex h-18 items-center justify-between gap-4">
         <Link to="/" aria-label="SKEEDO home" className="shrink-0">
-          <Logo tone={solid ? "dark" : "light"} />
+          <Logo tone="light" />
         </Link>
 
         <nav aria-label="Main" className="hidden xl:block">
@@ -106,8 +104,8 @@ export function Header() {
               const menu = "menu" in item ? item.menu : null;
               const linkClass = cn(
                 "relative inline-flex h-10 items-center whitespace-nowrap px-2.5 text-sm font-medium transition-colors",
-                solid ? "text-foreground hover:text-primary-deep" : "text-on-dark/90 hover:text-on-dark",
-                active && (solid ? "text-primary-deep" : "text-on-dark"),
+                "text-on-dark/90 hover:text-on-dark",
+                active && "text-on-dark",
               );
               const indicator = (
                 <span
@@ -146,10 +144,7 @@ export function Header() {
                       aria-label={`${item.label} menu`}
                       aria-expanded={open}
                       onClick={() => setOpenMenu(open ? null : menu)}
-                      className={cn(
-                        "grid size-6 cursor-pointer place-items-center rounded-full transition-colors",
-                        solid ? "text-foreground hover:bg-accent" : "text-on-dark hover:bg-on-dark/15",
-                      )}
+                      className="grid size-6 cursor-pointer place-items-center rounded-full text-on-dark transition-colors hover:bg-on-dark/15"
                     >
                       <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
                     </button>
@@ -173,12 +168,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             to="/distributor"
-            className={cn(
-              "hidden h-10 items-center whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors xl:inline-flex",
-              solid
-                ? "border-border text-foreground hover:border-foreground"
-                : "border-on-dark/35 text-on-dark hover:bg-on-dark hover:text-charcoal",
-            )}
+            className="hidden h-10 items-center whitespace-nowrap rounded-full border border-on-dark/35 px-4 text-sm font-semibold text-on-dark transition-colors hover:bg-on-dark hover:text-charcoal xl:inline-flex"
           >
             Become a Distributor
           </Link>
@@ -194,17 +184,14 @@ export function Header() {
               <button
                 type="button"
                 aria-label="Open menu"
-                className={cn(
-                  "grid size-10 cursor-pointer place-items-center rounded-full border transition-colors xl:hidden",
-                  solid ? "border-border text-foreground" : "border-on-dark/35 text-on-dark",
-                )}
+                className="grid size-10 cursor-pointer place-items-center rounded-full border border-on-dark/35 text-on-dark transition-colors xl:hidden"
               >
                 <Menu className="size-5" />
               </button>
             </SheetTrigger>
             <SheetContent side="right" className="flex w-[88vw] max-w-sm flex-col gap-0 overflow-y-auto p-0">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              <div className="border-b border-border px-6 py-5">
+              <div className="border-b border-border px-6 py-2.5">
                 <Logo />
               </div>
               <nav aria-label="Mobile" className="flex-1 px-3 py-4">

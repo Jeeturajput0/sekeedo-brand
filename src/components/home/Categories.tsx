@@ -27,9 +27,12 @@ export function Categories() {
           </Link>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
           {categories.map((c, i) => (
-            <li key={c.slug} className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2", i === 4 && "sm:col-span-2")}>
+            <li
+              key={c.slug}
+              className={cn(i < 2 ? "lg:col-span-3" : "lg:col-span-2", i === 4 && "sm:col-span-2")}
+            >
               <Reveal delay={0.06 * i} className="h-full">
                 <Link
                   to="/products"
@@ -54,9 +57,13 @@ export function Categories() {
                   <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-on-dark/10 text-on-dark backdrop-blur-sm transition-colors duration-300 group-hover:bg-primary">
                     <ArrowUpRight className="size-5" />
                   </span>
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-glow">0{i + 1}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-glow">
+                    0{i + 1}
+                  </p>
                   <h3 className="mt-2 text-2xl font-extrabold">{c.title}</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-on-dark-muted">{c.description}</p>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-on-dark-muted">
+                    {c.description}
+                  </p>
                   <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-on-dark">
                     Explore Collection
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />

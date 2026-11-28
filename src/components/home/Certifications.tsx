@@ -19,7 +19,10 @@ export function CertificateCards() {
     <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {certificates.map((c, i) => (
         <li key={c.id}>
-          <Reveal delay={0.06 * i} className="flex h-full flex-col rounded-2xl border border-sky-border bg-sky p-6 transition-shadow duration-300 hover:shadow-lift">
+          <Reveal
+            delay={0.06 * i}
+            className="flex h-full flex-col rounded-2xl border border-sky-border bg-sky p-6 transition-shadow duration-300 hover:shadow-lift"
+          >
             <div className="flex items-center justify-between">
               <span className="grid size-12 place-items-center rounded-xl bg-card text-sky-foreground shadow-card">
                 <FileText className="size-6" />
@@ -57,8 +60,9 @@ export function CertificateCards() {
                     <DialogHeader>
                       <DialogTitle>{c.title}</DialogTitle>
                       <DialogDescription>
-                        The verified document for {c.model} has not been published here yet. Send us an enquiry and we
-                        will share the available documentation for the model you need.
+                        The verified document for {c.model} has not been published here yet. Send us
+                        an enquiry and we will share the available documentation for the model you
+                        need.
                       </DialogDescription>
                     </DialogHeader>
                     <Button asChild variant="brand" size="pill" className="justify-self-start">
@@ -93,7 +97,7 @@ export function Certifications() {
             <SampleNote>Placeholders shown until verified documents are added</SampleNote>
           </Reveal>
         </div>
-        <div className="mt-12">
+        <div className="mt-6">
           <CertificateCards />
         </div>
       </div>

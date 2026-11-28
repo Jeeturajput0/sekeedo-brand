@@ -34,6 +34,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-glow: var(--primary-glow);
   --color-primary-deep: var(--primary-deep);
+  --color-whatsapp: var(--whatsapp);
   --color-safety-yellow: var(--safety-yellow);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -83,6 +84,7 @@
   --primary-foreground: oklch(1 0 0);
   --primary-glow: oklch(0.701 0.201 44.8); /* #FF6A00 */
   --primary-deep: oklch(0.553 0.182 34.2); /* accessible orange for text on light */
+  --whatsapp: oklch(0.686 0.152 155.4); /* #25D366, WhatsApp brand green */
   --safety-yellow: oklch(0.87 0.176 92); /* #FFC700, the yellow of the logo */
   /* Neutrals */
   --background: oklch(1 0 0);
@@ -188,9 +190,9 @@
 }
 
 @utility section-y {
-  padding-block: 4.5rem;
+  padding-block: 2.25rem;
   @media (min-width: 1024px) {
-    padding-block: 7rem;
+    padding-block: 3.5rem;
   }
 }
 

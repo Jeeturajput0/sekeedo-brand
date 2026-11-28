@@ -16,6 +16,11 @@ export const site = {
     address: "Registered office address to be added",
     hours: "Monday to Saturday, business hours",
     isPlaceholder: true,
+    /** PLACEHOLDER: replace with the verified SKEEDO WhatsApp business number. */
+    whatsapp: {
+      number: "+00 00000 00000",
+      isPlaceholder: true,
+    },
   },
   social: [
     { label: "LinkedIn", href: "#" },

@@ -21,7 +21,7 @@ export function Stats() {
             </Reveal>
           )}
         </div>
-        <dl className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={0.08 * i}>
               <div className="group h-full rounded-2xl border border-line-dark bg-on-dark/[0.03] p-8 transition-colors duration-300 hover:border-primary/60 hover:bg-on-dark/[0.06]">
@@ -29,8 +29,10 @@ export function Stats() {
                   <CountUp value={s.value} />
                   <span className="text-primary">{s.suffix}</span>
                 </dd>
-                <dt className="mt-6 border-t border-line-dark pt-5">
-                  <span className="block font-display text-lg font-bold text-on-dark">{s.label}</span>
+                <dt className="mt-3 border-t border-line-dark pt-5">
+                  <span className="block font-display text-lg font-bold text-on-dark">
+                    {s.label}
+                  </span>
                   <span className="mt-1 block text-sm text-on-dark-muted">{s.note}</span>
                 </dt>
               </div>

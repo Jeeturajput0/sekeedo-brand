@@ -6,7 +6,12 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
 import { products } from "@/data/products";
 
 const arrow =
@@ -45,16 +50,28 @@ export function FeaturedProducts() {
             />
           </Reveal>
           <div className="flex shrink-0 gap-2">
-            <button type="button" aria-label="Previous products" className={arrow} disabled={!canPrev} onClick={() => api?.scrollPrev()}>
+            <button
+              type="button"
+              aria-label="Previous products"
+              className={arrow}
+              disabled={!canPrev}
+              onClick={() => api?.scrollPrev()}
+            >
               <ArrowLeft className="size-5" />
             </button>
-            <button type="button" aria-label="Next products" className={arrow} disabled={!canNext} onClick={() => api?.scrollNext()}>
+            <button
+              type="button"
+              aria-label="Next products"
+              className={arrow}
+              disabled={!canNext}
+              onClick={() => api?.scrollNext()}
+            >
               <ArrowRight className="size-5" />
             </button>
           </div>
         </div>
 
-        <Reveal className="mt-12">
+        <Reveal className="mt-6">
           <Carousel setApi={setApi} opts={{ align: "start" }} aria-label="Featured products">
             <CarouselContent className="-ml-5 py-3">
               {featured.map((p) => (
@@ -66,7 +83,7 @@ export function FeaturedProducts() {
           </Carousel>
         </Reveal>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-5 flex justify-center">
           <Button asChild variant="dark" size="xl">
             <Link to="/products">
               View All Products

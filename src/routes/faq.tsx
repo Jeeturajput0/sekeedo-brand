@@ -66,7 +66,7 @@ function FaqPage() {
             />
 
             {groups.length > 0 ? (
-              <div className="mt-10 space-y-12">
+              <div className="mt-5 space-y-6">
                 {groups.map((g) => (
                   <section key={g.category} aria-labelledby={`faq-${g.category}`}>
                     <h2 id={`faq-${g.category}`} className="mb-5 text-2xl font-extrabold">
@@ -77,12 +77,12 @@ function FaqPage() {
                 ))}
               </div>
             ) : (
-              <p className="mt-10 rounded-3xl border border-dashed border-border bg-card px-6 py-16 text-center text-muted-foreground" role="status">
+              <p className="mt-5 rounded-3xl border border-dashed border-border bg-card px-6 py-8 text-center text-muted-foreground" role="status">
                 No questions match your search.
               </p>
             )}
 
-            <div className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-charcoal p-8 text-on-dark sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <div className="mt-7 flex flex-col items-start gap-5 rounded-3xl bg-charcoal p-8 text-on-dark sm:flex-row sm:items-center sm:justify-between sm:p-10">
               <div>
                 <h2 className="text-2xl font-extrabold">Still have a question?</h2>
                 <p className="mt-1 text-on-dark-muted">Our team answers business enquiries during working hours.</p>

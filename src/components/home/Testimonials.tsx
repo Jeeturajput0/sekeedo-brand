@@ -1,10 +1,19 @@
-import { ArrowLeft, ArrowRight, BadgeCheck, Pause, Play, Quote, Star, TrendingUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BadgeCheck,
+  Pause,
+  Play,
+  Quote,
+  Star,
+  TrendingUp,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/site/Reveal";
 import { SampleNote, SectionHeading } from "@/components/site/SectionHeading";
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
-import { testimonials, testimonialsAreSamples } from "@/data/content";
+import { profileImagesAreSamples, testimonials, testimonialsAreSamples } from "@/data/content";
 import { cn } from "@/lib/utils";
 
 const control =
@@ -15,58 +24,148 @@ const AUTOPLAY_MS = 5000;
 function initials(role: string) {
   return role
     .split(" ")
-    .map((w) => w[0] ?? "")
+    .map((word) => word[0] ?? "")
     .join("")
     .slice(0, 2)
     .toUpperCase();
 }
 
+/** Shortest signed distance around the carousel, so the first and last cards stay neighbours. */
+function fanOffset(index: number, active: number, total: number) {
+  let offset = index - active;
+  if (offset > total / 2) offset -= total;
+  if (offset < -total / 2) offset += total;
+  return offset;
+}
+
+function ProfileAvatar({
+  image,
+  role,
+  labelledSample,
+}: {
+  image?: string;
+  role: string;
+  labelledSample: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="relative size-[72px] shrink-0">
+      <div className="size-full overflow-hidden rounded-full border-2 border-primary/40 bg-surface shadow-card ring-4 ring-primary/10">
+        {image && !failed ? (
+          <img
+            src={image}
+            alt={`Illustrative portrait for the ${role} profile`}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="size-full object-cover"
+          />
+        ) : (
+          <span className="grid size-full place-items-center bg-brand-gradient font-display text-lg font-extrabold text-primary-foreground">
+            {initials(role)}
+          </span>
+        )}
+      </div>
+
+      {labelledSample ? (
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-primary px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-primary-foreground shadow-card">
+          Sample
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
 export function Testimonials() {
-  const [api, setApi] = useState<CarouselApi>();
   const [index, setIndex] = useState(0);
-  const [snaps, setSnaps] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
+  /** Start wide so server and first client render agree, then measure on mount. */
+  const [viewportWidth, setViewportWidth] = useState(1280);
+  const [stageHeight, setStageHeight] = useState<number | null>(null);
+  const activeCardRef = useRef<HTMLDivElement>(null);
+
+  const total = testimonials.length;
+
+  const layout = viewportWidth < 640 ? "mobile" : viewportWidth < 1024 ? "tablet" : "desktop";
+  // How many cards sit on each side of the centre card.
+  const visibleDepth = viewportWidth < 640 ? 0 : viewportWidth < 1280 ? 1 : 2;
+  const fanStep =
+    viewportWidth < 640
+      ? 0
+      : viewportWidth < 1024
+        ? Math.min(108, viewportWidth * 0.14)
+        : Math.min(190, viewportWidth * 0.148);
+  const scaleStep = layout === "tablet" ? 0.12 : 0.1;
+  const depthY = layout === "tablet" ? 10 : 14;
 
   useEffect(() => {
-    if (!api) return;
-    const update = () => {
-      setIndex(api.selectedScrollSnap());
-      setSnaps(api.scrollSnapList().length);
-    };
-    update();
-    api.on("select", update);
-    api.on("reInit", update);
-    return () => {
-      api.off("select", update);
-      api.off("reInit", update);
-    };
-  }, [api]);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Decided after mount: the server cannot read the visitor's motion setting.
-  useEffect(() => {
-    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setPlaying(!reducedMotion);
   }, []);
 
   useEffect(() => {
-    if (!api || !playing || hovered) return;
-    const id = setInterval(() => api.scrollNext(), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [api, playing, hovered]);
+    const update = () => setViewportWidth(window.innerWidth);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
 
-  const manual = (move: () => void) => {
+  /* Let the active card define the stage height, so the profile row is never clipped. */
+  useEffect(() => {
+    const node = activeCardRef.current;
+    if (!node) return;
+
+    const update = () =>
+      setStageHeight(Math.ceil(node.offsetHeight) + (layout === "mobile" ? 20 : 68));
+
+    update();
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [index, layout]);
+
+  useEffect(() => {
+    if (!playing || hovered || total <= 1) return;
+
+    const id = setInterval(() => {
+      setIndex((current) => (current + 1) % total);
+    }, AUTOPLAY_MS);
+
+    return () => clearInterval(id);
+  }, [playing, hovered, total]);
+
+  const goTo = (next: number) => {
+    if (!total) return;
+
     setPlaying(false);
-    move();
+    setIndex(((next % total) + total) % total);
   };
 
+  const step = (by: number) => {
+    goTo(index + by);
+  };
+
+  if (!total) return null;
+
   return (
-    <section className="relative isolate overflow-hidden bg-charcoal text-on-dark" aria-label="Customer reviews">
+    <section
+      className="relative isolate overflow-hidden bg-charcoal text-on-dark"
+      aria-label="Customer reviews"
+    >
+      {/* Existing background design */}
       <div className="grid-lines absolute inset-0 -z-10 opacity-40" aria-hidden="true" />
+
       <div
         className="absolute -left-40 top-0 -z-10 size-[32rem] rounded-full bg-primary/15 blur-[120px]"
         aria-hidden="true"
       />
+
       <div className="container-page section-y">
+        {/* Heading */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal>
             <SectionHeading
@@ -76,132 +175,217 @@ export function Testimonials() {
               description="Plant heads, safety officers and procurement teams on what matters when they choose safety footwear."
             />
           </Reveal>
-          {testimonialsAreSamples ? (
+
+          {testimonialsAreSamples && (
             <Reveal delay={0.1}>
-              <SampleNote tone="dark">Demonstration content, not genuine customer reviews</SampleNote>
+              <SampleNote tone="dark">
+                Demonstration content, not genuine customer reviews
+              </SampleNote>
             </Reveal>
-          ) : null}
+          )}
         </div>
 
-        <Reveal className="mt-12">
+        {/* 3D fan carousel */}
+        <Reveal className="mt-10 sm:mt-12">
           <div
+            className="relative [perspective:1400px]"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
-            onBlur={() => setHovered(false)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setHovered(false);
+              }
+            }}
           >
-            <Carousel setApi={setApi} opts={{ align: "start", loop: true }} aria-label="Reviews">
-              <CarouselContent className="-ml-5">
-                {testimonials.map((t, i) => (
-                  <CarouselItem key={t.role} className="pl-5 md:basis-1/2 lg:basis-1/3">
-                    <figure
-                      data-testid="review-card"
-                      className={cn(
-                        "group relative flex h-full cursor-grab flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,background-color] duration-500 active:cursor-grabbing sm:p-8",
-                        i === index
-                          ? "border-primary/60 bg-on-dark/[0.07] shadow-lift"
-                          : "border-line-dark bg-on-dark/[0.03] hover:border-on-dark/30",
-                      )}
+            <div
+              className="relative min-h-[540px] sm:min-h-[520px] lg:min-h-[560px]"
+              style={{ minHeight: stageHeight ?? undefined }}
+            >
+              {testimonials.map((t, i) => {
+                const offset = fanOffset(i, index, total);
+                const distance = Math.abs(offset);
+                const active = distance === 0;
+                const visible = distance <= visibleDepth;
+
+                return (
+                  <div
+                    key={`${t.role}-${t.company}`}
+                    className="absolute left-1/2 top-0 w-[88%] max-w-[26rem] -translate-x-1/2 [transform-style:preserve-3d] sm:w-[420px] lg:w-[448px]"
+                    style={{
+                      zIndex: 50 - distance,
+                      pointerEvents: visible ? "auto" : "none",
+                    }}
+                    aria-hidden={!visible}
+                  >
+                    <motion.div
+                      ref={active ? activeCardRef : undefined}
+                      initial={false}
+                      animate={{
+                        x: offset * fanStep,
+                        y: active ? 0 : distance * depthY,
+                        scale: active ? 1 : Math.max(0.6, 1 - distance * scaleStep),
+                        rotateY: active ? 0 : offset * -10,
+                        rotate: active ? 0 : offset * 1.2,
+                        opacity: !visible ? 0 : active ? 1 : Math.max(0.35, 1 - distance * 0.22),
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 130,
+                        damping: 24,
+                        mass: 0.9,
+                      }}
+                      className="will-change-transform"
                     >
-                      <Quote
-                        className="absolute -right-3 -top-3 size-28 text-on-dark/[0.05] transition-transform duration-500 group-hover:scale-110"
-                        aria-hidden="true"
-                      />
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="flex gap-0.5" role="img" aria-label={`${t.rating} out of 5 stars`}>
-                          {Array.from({ length: 5 }, (_, s) => (
-                            <Star
-                              key={s}
-                              className={cn(
-                                "size-4",
-                                s < t.rating ? "fill-safety-yellow text-safety-yellow" : "text-on-dark/20",
-                              )}
-                            />
-                          ))}
-                        </div>
-                        {t.verified ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-safety-yellow/15 px-3 py-1 text-xs font-semibold text-safety-yellow">
-                            <BadgeCheck className="size-3.5" />
-                            Verified B2B buyer
-                          </span>
-                        ) : (
-                          <span className="rounded-full border border-line-dark px-3 py-1 text-xs font-medium text-on-dark-muted">
-                            Sample review
-                          </span>
+                      <figure
+                        data-testid="review-card"
+                        role="button"
+                        tabIndex={visible ? 0 : -1}
+                        aria-label={`Show review ${i + 1}`}
+                        aria-current={active ? "true" : undefined}
+                        onClick={() => goTo(i)}
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            goTo(i);
+                          }
+                        }}
+                        className={cn(
+                          "group relative flex min-h-[520px] cursor-pointer flex-col overflow-hidden rounded-[28px] border bg-card p-7 text-card-foreground shadow-card sm:min-h-[520px] sm:p-8",
+                          active
+                            ? "border-primary shadow-lift"
+                            : "border-border hover:border-primary/60",
                         )}
-                      </div>
-
-                      <blockquote className="mt-6 flex-1 font-display text-lg font-semibold leading-relaxed text-on-dark sm:text-xl">
-                        “{t.quote}”
-                      </blockquote>
-
-                      <p className="mt-7 flex items-center gap-3 rounded-2xl border border-line-dark bg-ink/60 px-4 py-3 text-sm font-semibold text-on-dark">
-                        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary/20 text-primary-glow">
-                          <TrendingUp className="size-4" />
-                        </span>
-                        {t.highlight}
-                      </p>
-
-                      <figcaption className="mt-6 flex items-center gap-4 border-t border-line-dark pt-6">
+                      >
+                        {/* Brand accent + watermark */}
                         <span
-                          className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-gradient font-display text-sm font-extrabold text-primary-foreground"
+                          className="absolute inset-x-0 top-0 h-1 bg-brand-gradient"
                           aria-hidden="true"
-                        >
-                          {initials(t.role)}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-display font-bold text-on-dark">
-                            {t.role} <span className="font-medium text-on-dark-muted">· {t.industry}</span>
+                        />
+                        <Quote
+                          className="absolute -right-3 -top-3 size-28 text-ink/5 transition-transform duration-500 group-hover:scale-110"
+                          aria-hidden="true"
+                        />
+
+                        {/* Rating and badge */}
+                        <div className="relative flex items-center justify-between gap-3">
+                          <div
+                            className="flex gap-0.5"
+                            role="img"
+                            aria-label={`${t.rating} out of 5 stars`}
+                          >
+                            {Array.from({ length: 5 }, (_, star) => (
+                              <Star
+                                key={star}
+                                className={cn(
+                                  "size-4 sm:size-5",
+                                  star < t.rating
+                                    ? "fill-safety-yellow text-safety-yellow"
+                                    : "text-foreground/20",
+                                )}
+                              />
+                            ))}
+                          </div>
+
+                          {t.verified ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary-deep">
+                              <BadgeCheck className="size-4" />
+                              Verified B2B buyer
+                            </span>
+                          ) : (
+                            <span className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground">
+                              Sample review
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Review */}
+                        <blockquote className="relative mt-7 flex-1 font-display text-base font-semibold leading-relaxed sm:mt-8 sm:text-lg lg:text-xl">
+                          “{t.quote}”
+                        </blockquote>
+
+                        {/* Key highlight */}
+                        <div className="mt-7 flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3.5 text-sm font-semibold sm:px-5">
+                          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary/15 text-primary-deep">
+                            <TrendingUp className="size-5" />
                           </span>
-                          <span className="block truncate text-sm text-on-dark-muted">{t.company}</span>
-                        </span>
-                      </figcaption>
-                    </figure>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-            </Carousel>
+                          <span>{t.highlight}</span>
+                        </div>
+
+                        {/* Customer profile */}
+                        <figcaption className="mt-7 flex items-center gap-4 border-t border-border pt-6">
+                          <ProfileAvatar
+                            image={t.image}
+                            role={t.role}
+                            labelledSample={testimonialsAreSamples && profileImagesAreSamples}
+                          />
+
+                          <div className="min-w-0 flex-1">
+                            <p className="font-display text-base font-bold sm:text-lg">{t.role}</p>
+                            <p className="mt-1 text-sm text-muted-foreground">{t.industry}</p>
+                            <p className="mt-1 truncate text-sm font-medium text-muted-foreground">
+                              {t.company}
+                            </p>
+                          </div>
+                        </figcaption>
+                      </figure>
+                    </motion.div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-1">
-            {Array.from({ length: snaps }, (_, i) => (
+        {/* Navigation controls */}
+        <div className="mt-4 flex flex-col items-center justify-between gap-5 sm:flex-row">
+          {/* Pagination */}
+          <div className="flex items-center gap-2">
+            {testimonials.map((t, i) => (
               <button
-                key={i}
+                key={`${t.role}-${t.company}`}
                 type="button"
+                onClick={() => goTo(i)}
                 aria-label={`Go to review ${i + 1}`}
-                aria-current={i === index ? "true" : undefined}
-                onClick={() => manual(() => api?.scrollTo(i))}
-                className="group/dot grid h-8 cursor-pointer place-items-center px-1"
-              >
-                <span
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300",
-                    i === index ? "w-8 bg-primary" : "w-3 bg-on-dark/25 group-hover/dot:bg-on-dark/50",
-                  )}
-                />
-              </button>
+                aria-current={index === i ? "true" : undefined}
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300",
+                  index === i ? "w-8 bg-primary" : "w-2 bg-on-dark/30 hover:bg-on-dark/60",
+                )}
+              />
             ))}
           </div>
-          <div className="flex gap-2">
+
+          {/* Previous / Play / Next */}
+          <div className="flex items-center gap-3">
+            <span className="mr-2 text-sm font-semibold text-on-dark-muted tabular-nums">
+              {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+            </span>
+
             <button
               type="button"
-              aria-label={playing ? "Pause reviews" : "Play reviews"}
               className={control}
-              onClick={() => setPlaying((p) => !p)}
-            >
-              {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
-            </button>
-            <button
-              type="button"
+              onClick={() => step(-1)}
               aria-label="Previous review"
-              className={control}
-              onClick={() => manual(() => api?.scrollPrev())}
             >
               <ArrowLeft className="size-5" />
             </button>
-            <button type="button" aria-label="Next review" className={control} onClick={() => manual(() => api?.scrollNext())}>
+
+            <button
+              type="button"
+              className={control}
+              onClick={() => setPlaying((current) => !current)}
+              aria-label={playing ? "Pause autoplay" : "Play autoplay"}
+            >
+              {playing ? <Pause className="size-5" /> : <Play className="size-5" />}
+            </button>
+
+            <button
+              type="button"
+              className={control}
+              onClick={() => step(1)}
+              aria-label="Next review"
+            >
               <ArrowRight className="size-5" />
             </button>
           </div>

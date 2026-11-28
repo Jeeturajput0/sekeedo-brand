@@ -16,6 +16,7 @@ import { BackToTop } from "@/components/site/BackToTop";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { ScrollProgress } from "@/components/site/ScrollProgress";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -162,6 +163,9 @@ function RootComponent() {
           <Outlet />
         </main>
         <Footer />
+        <div className="fixed bottom-22 right-6 z-40">
+          <WhatsAppButton />
+        </div>
         <BackToTop />
         <Toaster position="bottom-center" />
       </MotionConfig>

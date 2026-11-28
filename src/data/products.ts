@@ -1,19 +1,19 @@
-import catBoots from "@/assets/cat-boots.jpg";
-import catHigh from "@/assets/cat-high.jpg";
-import catLow from "@/assets/cat-low.jpg";
-import catShoes from "@/assets/cat-shoes.jpg";
-import catSpecial from "@/assets/cat-special.jpg";
-import bastion from "@/assets/prod-bastion-high.jpg";
-import forge from "@/assets/prod-forge-mid.jpg";
-import hydro from "@/assets/prod-hydro.jpg";
-import rigger from "@/assets/prod-rigger.jpg";
-import sentinelLow from "@/assets/prod-sentinel-low.jpg";
-import sentinelSuede from "@/assets/prod-sentinel-suede.jpg";
-import terrain from "@/assets/prod-terrain.jpg";
-import volt from "@/assets/prod-volt.jpg";
-import techSole from "@/assets/tech-sole.jpg";
-import techToe from "@/assets/tech-toe.jpg";
-
+import { images } from "@/data/images";
+const catBoots = images.category.boots;
+const catHigh = images.category.high;
+const catLow = images.category.low;
+const catShoes = images.category.shoes;
+const catSpecial = images.category.special;
+const bastion = images.product.bastionHigh;
+const forge = images.product.forgeMid;
+const hydro = images.product.hydro;
+const rigger = images.product.rigger;
+const sentinelLow = images.product.sentinelLow;
+const sentinelSuede = images.product.sentinelSuede;
+const terrain = images.product.terrain;
+const volt = images.product.volt;
+const techSole = images.techSole;
+const techToe = images.techToe;
 export type Category = {
   slug: string;
   title: string;

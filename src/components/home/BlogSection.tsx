@@ -25,7 +25,7 @@ export function BlogSection() {
             </Link>
           </Button>
         </div>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {posts.map((p, i) => (
             <li key={p.slug}>
               <Reveal delay={0.06 * i} className="h-full">

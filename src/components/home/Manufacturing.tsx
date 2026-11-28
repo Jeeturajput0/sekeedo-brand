@@ -1,13 +1,23 @@
-import inspection from "@/assets/inspection.jpg";
-import line from "@/assets/manufacturing.jpg";
+import { images } from "@/data/images";
+const inspection = images.inspection;
+const line = images.factoryLine;
 import { Parallax } from "@/components/site/Parallax";
 import { Reveal, RevealImage } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const productionSteps = [
-  { title: "Cutting and stitching", text: "Upper components are cut and stitched, with reinforcement at stress points." },
-  { title: "Lasting and sole attachment", text: "The upper is shaped over a last and the sole unit is attached." },
-  { title: "Inspection and packing", text: "Pairs are checked for finish, bonding and sizing before they are packed." },
+  {
+    title: "Cutting and stitching",
+    text: "Upper components are cut and stitched, with reinforcement at stress points.",
+  },
+  {
+    title: "Lasting and sole attachment",
+    text: "The upper is shaped over a last and the sole unit is attached.",
+  },
+  {
+    title: "Inspection and packing",
+    text: "Pairs are checked for finish, bonding and sizing before they are packed.",
+  },
 ];
 
 export function Manufacturing() {
@@ -22,7 +32,7 @@ export function Manufacturing() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <RevealImage className="relative overflow-hidden rounded-3xl lg:col-span-2">
             <Parallax>
               <img
@@ -49,7 +59,9 @@ export function Manufacturing() {
               </Parallax>
             </RevealImage>
             <Reveal delay={0.15} className="rounded-3xl bg-charcoal p-7 text-on-dark">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-glow">Quality process</p>
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-glow">
+                Quality process
+              </p>
               <p className="mt-3 font-display text-xl font-bold leading-snug">
                 Checks at each stage, so issues are caught before a pair leaves the line.
               </p>
@@ -60,8 +72,13 @@ export function Manufacturing() {
         <ol className="mt-4 grid gap-4 md:grid-cols-3">
           {productionSteps.map((s, i) => (
             <li key={s.title}>
-              <Reveal delay={0.07 * i} className="h-full rounded-3xl border border-border bg-surface p-7">
-                <span className="font-display text-sm font-bold text-primary-deep">Stage 0{i + 1}</span>
+              <Reveal
+                delay={0.07 * i}
+                className="h-full rounded-3xl border border-border bg-surface p-7"
+              >
+                <span className="font-display text-sm font-bold text-primary-deep">
+                  Stage 0{i + 1}
+                </span>
                 <h3 className="mt-3 text-xl font-bold tracking-normal">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
               </Reveal>

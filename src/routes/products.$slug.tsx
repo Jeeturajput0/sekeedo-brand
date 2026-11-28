@@ -66,7 +66,7 @@ function ProductPage() {
 
   return (
     <>
-      <section className="bg-ink pb-10 pt-32 text-on-dark">
+      <section className="bg-ink pb-5 pt-16 text-on-dark">
         <div className="container-page">
           <Link to="/products" className="inline-flex items-center gap-2 text-sm font-semibold text-on-dark-muted hover:text-on-dark">
             <ArrowLeft className="size-4" />
@@ -75,8 +75,8 @@ function ProductPage() {
         </div>
       </section>
 
-      <section className="pb-20 pt-12 lg:pb-28">
-        <div className="container-page grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <section className="pb-10 pt-6 lg:pb-14">
+        <div className="container-page grid gap-6 lg:grid-cols-2 lg:gap-8">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-3xl border border-border bg-surface">
               {shown ? (
@@ -119,7 +119,7 @@ function ProductPage() {
             </p>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{product.description}</p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <Button asChild variant="brand" size="xl">
                 <a href="#quote">Request Bulk Quote</a>
               </Button>
@@ -130,7 +130,7 @@ function ProductPage() {
               </Button>
             </div>
 
-            <h2 className="mt-12 text-xl font-bold">Product features</h2>
+            <h2 className="mt-6 text-xl font-bold">Product features</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {product.features.map((f) => (
                 <li key={f} className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium">
@@ -140,7 +140,7 @@ function ProductPage() {
               ))}
             </ul>
 
-            <h2 className="mt-12 text-xl font-bold">Technical specifications</h2>
+            <h2 className="mt-6 text-xl font-bold">Technical specifications</h2>
             <dl className="mt-4 overflow-hidden rounded-2xl border border-border">
               {product.specs.map((s) => (
                 <div key={s.label} className="grid grid-cols-[40%_1fr] gap-4 px-5 py-3.5 text-sm odd:bg-surface">
@@ -150,7 +150,7 @@ function ProductPage() {
               ))}
             </dl>
 
-            <h2 className="mt-12 text-xl font-bold">Available variants</h2>
+            <h2 className="mt-6 text-xl font-bold">Available variants</h2>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <div className="rounded-2xl border border-border p-5">
                 <dt className="text-sm text-muted-foreground">Sizes</dt>
@@ -175,7 +175,7 @@ function ProductPage() {
       </section>
 
       <section id="quote" className="section-y bg-surface">
-        <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="container-page grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10">
           <Reveal>
             <SectionHeading
               eyebrow="Request bulk quote"
@@ -192,7 +192,7 @@ function ProductPage() {
       <section className="section-y">
         <div className="container-page">
           <SectionHeading eyebrow="Related products" title="You may also consider." />
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <li key={p.slug}>
                 <ProductCard product={p} />

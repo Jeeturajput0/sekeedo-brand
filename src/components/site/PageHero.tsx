@@ -33,7 +33,7 @@ export function PageHero({
         <div className="grid-lines absolute inset-0 -z-20 opacity-60" aria-hidden="true" />
       )}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/85 to-ink/30" aria-hidden="true" />
-      <div className="container-page pb-16 pt-36 lg:pb-24 lg:pt-44">
+      <div className="container-page pb-8 pt-18 lg:pb-12 lg:pt-22">
         <div className="max-w-3xl">
           <div className={enter}>
             <Eyebrow tone="dark">{eyebrow}</Eyebrow>

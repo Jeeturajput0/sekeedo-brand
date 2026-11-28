@@ -1,7 +1,4 @@
-import about from "@/assets/about-detail.jpg";
-import warehouse from "@/assets/ind-warehouse.jpg";
-import inspection from "@/assets/inspection.jpg";
-import techSole from "@/assets/tech-sole.jpg";
+import { images } from "@/data/images";
 
 /* ---------- Inside our safety shoes (model-specific, configurable) ---------- */
 export type ShoeFeature = {
@@ -74,10 +71,34 @@ export type CertificateDoc = {
 };
 
 export const certificates: CertificateDoc[] = [
-  { id: "c1", title: "Product Test Report", model: "SK-1101 Sentinel Low", authority: "To be added", documentUrl: null },
-  { id: "c2", title: "Product Test Report", model: "SK-2310 Bastion High", authority: "To be added", documentUrl: null },
-  { id: "c3", title: "Standard Conformity Certificate", model: "Applicable models to be listed", authority: "To be added", documentUrl: null },
-  { id: "c4", title: "Product Safety Information Sheet", model: "SK-4507 Volt Shield", authority: "To be added", documentUrl: null },
+  {
+    id: "c1",
+    title: "Product Test Report",
+    model: "SK-1101 Sentinel Low",
+    authority: "To be added",
+    documentUrl: null,
+  },
+  {
+    id: "c2",
+    title: "Product Test Report",
+    model: "SK-2310 Bastion High",
+    authority: "To be added",
+    documentUrl: null,
+  },
+  {
+    id: "c3",
+    title: "Standard Conformity Certificate",
+    model: "Applicable models to be listed",
+    authority: "To be added",
+    documentUrl: null,
+  },
+  {
+    id: "c4",
+    title: "Product Safety Information Sheet",
+    model: "SK-4507 Volt Shield",
+    authority: "To be added",
+    documentUrl: null,
+  },
 ];
 
 /* ---------- Testimonials (demonstration content) ----------
@@ -85,6 +106,8 @@ export const certificates: CertificateDoc[] = [
  * set `verified: true` only on reviews confirmed with the buyer, and set testimonialsAreSamples
  * to false. The "Verified B2B buyer" badge is shown only for verified entries. */
 export const testimonialsAreSamples = true;
+/** Portraits below are illustrative stock photography, not the reviewers in the quotes. */
+export const profileImagesAreSamples = true;
 export type Testimonial = {
   quote: string;
   role: string;
@@ -94,6 +117,8 @@ export type Testimonial = {
   /** Short headline outcome shown in the highlight strip. */
   highlight: string;
   verified: boolean;
+  /** Circular demonstration portrait. Replace with an approved customer photograph when available. */
+  image: string;
 };
 export const testimonials: Testimonial[] = [
   {
@@ -105,6 +130,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     highlight: "One supplier across three plants",
     verified: false,
+    image: images.profile.plantHead,
   },
   {
     quote:
@@ -115,6 +141,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     highlight: "Zero slip incidents in 12 months",
     verified: false,
+    image: images.profile.safetyOfficer,
   },
   {
     quote:
@@ -125,6 +152,7 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     highlight: "Faster approval cycle",
     verified: false,
+    image: images.profile.procurementLead,
   },
   {
     quote:
@@ -135,6 +163,7 @@ export const testimonials: Testimonial[] = [
     rating: 4,
     highlight: "15% lighter shift wear",
     verified: false,
+    image: images.profile.operationsHead,
   },
   {
     quote:
@@ -145,6 +174,51 @@ export const testimonials: Testimonial[] = [
     rating: 5,
     highlight: "Same-day answers on specifications",
     verified: false,
+    image: images.profile.distributor,
+  },
+  {
+    quote:
+      "Repeat orders arrive with the same fit and finish as the first sample, which keeps our line supervisors from chasing replacements.",
+    role: "Quality Manager",
+    company: "Sample precision engineering unit",
+    industry: "Precision Engineering",
+    rating: 5,
+    highlight: "Consistent pairs across repeat orders",
+    verified: false,
+    image: images.profile.qualityManager,
+  },
+  {
+    quote:
+      "We shortlisted models for welding and fabrication work using the model-wise specification sheets instead of guessing from photographs.",
+    role: "Site Procurement Officer",
+    company: "Sample steel fabrication company",
+    industry: "Steel Fabrication",
+    rating: 4,
+    highlight: "Clear specs for every model",
+    verified: false,
+    image: images.profile.siteProcurement,
+  },
+  {
+    quote:
+      "Our loading bays are wet through most of the shift. The tread options in the range gave our team a practical choice for those areas.",
+    role: "Warehouse Manager",
+    company: "Sample cold-chain logistics firm",
+    industry: "Cold Chain Logistics",
+    rating: 5,
+    highlight: "Grip that holds on wet floors",
+    verified: false,
+    image: images.profile.warehouseManager,
+  },
+  {
+    quote:
+      "New hires get condition guidance in the same pack as the footwear, so our toolbox talks start from a common reference.",
+    role: "Training Coordinator",
+    company: "Sample industrial training institute",
+    industry: "Industrial Training",
+    rating: 5,
+    highlight: "Easy fit guidance for new hires",
+    verified: false,
+    image: images.profile.trainingCoordinator,
   },
 ];
 
@@ -168,7 +242,7 @@ export const posts: Post[] = [
     date: "2026-11-12",
     excerpt:
       "Foot injuries are among the most preventable on any site. Here is what a sound footwear policy looks like.",
-    image: about,
+    image: images.blog.safety,
     readMinutes: 4,
     body: [
       "Most foot injuries at work come from a short list of causes: falling or rolling objects, sharp items underfoot, slips on wet or oily floors, and long-term strain from standing. Safety footwear addresses each of these in a different way, which is why a single style rarely suits a whole workforce.",
@@ -184,7 +258,7 @@ export const posts: Post[] = [
     date: "2026-10-28",
     excerpt:
       "A practical checklist for buyers comparing models across roles, floors and shift patterns.",
-    image: warehouse,
+    image: images.blog.choice,
     readMinutes: 5,
     body: [
       "Start with roles, not products. Group your workforce by what they do and where they stand: line operators, forklift drivers, maintenance crews, supervisors. Each group has its own mix of hazards and walking distance.",
@@ -200,7 +274,7 @@ export const posts: Post[] = [
     date: "2026-10-09",
     excerpt:
       "Toe protection gets the attention, but grip, support and upkeep prevent just as many incidents.",
-    image: inspection,
+    image: images.blog.protection,
     readMinutes: 4,
     body: [
       "The toe cap is the best-known part of a safety shoe, and for good reason. But slips, trips and falls account for a large share of workplace incidents, and those are decided by the outsole and the fit.",
@@ -216,7 +290,7 @@ export const posts: Post[] = [
     date: "2026-09-22",
     excerpt:
       "From toe cap to outsole: what each layer of a safety shoe does and why construction matters.",
-    image: techSole,
+    image: images.blog.technology,
     readMinutes: 6,
     body: [
       "A safety shoe is a stack of parts, each with a job. The upper holds the foot and resists abrasion. The toe cap protects the forefoot. The insole and midsole manage comfort and shock, and the outsole provides grip and wear resistance.",
@@ -230,9 +304,12 @@ export const posts: Post[] = [
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
-    new Date(iso),
-  );
+  new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(iso));
 
 /* ---------- FAQ ---------- */
 export type Faq = { q: string; a: string; category: string };

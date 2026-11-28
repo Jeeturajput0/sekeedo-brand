@@ -11,7 +11,7 @@ const linkClass = "text-sm text-on-dark-muted transition-colors hover:text-prima
 export function Footer() {
   return (
     <footer className="bg-charcoal text-on-dark">
-      <div className="container-page grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-20">
+      <div className="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-10">
         <div>
           <Logo tone="light" className="h-11 sm:h-12" />
           <p className="mt-4 max-w-xs font-display text-sm font-semibold leading-snug text-safety-yellow">{site.slogan}</p>
