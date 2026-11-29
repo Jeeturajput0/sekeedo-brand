@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 const control =
   "grid size-12 cursor-pointer place-items-center rounded-full border border-line-dark text-on-dark transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground";
 
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 2000;
 
 function initials(role: string) {
   return role

@@ -9,6 +9,7 @@ import { Difference } from "@/components/home/Difference";
 import { FaqSection } from "@/components/home/FaqSection";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
+import { ShoeImpactExperience } from "@/components/home/ShoeImpactExperience";
 import { Industries } from "@/components/home/Industries";
 import { InsideShoe } from "@/components/home/InsideShoe";
 import { Manufacturing } from "@/components/home/Manufacturing";
@@ -49,6 +50,7 @@ function Index() {
       <Hero />
       <Trust />
       <About />
+      <ShoeImpactExperience />
       <Stats />
       <WhyChoose />
       <Categories />

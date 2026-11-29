@@ -1,4 +1,10 @@
 import aboutDetail from "@/assets/about-detail.jpg";
+import impactComplete from "@/assets/impact/shoe-complete.png";
+import impactInsole from "@/assets/impact/shoe-insole.png";
+import impactMidsole from "@/assets/impact/shoe-midsole.png";
+import impactOutsole from "@/assets/impact/shoe-outsole.png";
+import impactToeCap from "@/assets/impact/shoe-toe-cap.png";
+import impactUpper from "@/assets/impact/shoe-upper.png";
 import avatarDistributor from "@/assets/avatar-distributor.jpg";
 import avatarElectricalSafety from "@/assets/avatar-electrical-safety.jpg";
 import avatarFoundrySupervisor from "@/assets/avatar-foundry-supervisor.jpg";
@@ -68,6 +74,21 @@ export const images = {
   exploded,
   techToe,
   techSole,
+
+  /**
+   * Transparent construction layers cut from `exploded.jpg` (illustrative stock
+   * artwork, not verified SKEEDO photography). Used only by the impact demo.
+   */
+  impact: {
+    complete: impactComplete,
+    upper: impactUpper,
+    toeCap: impactToeCap,
+    insole: impactInsole,
+    midsole: impactMidsole,
+    outsole: impactOutsole,
+    /** Uploaded 200KG weight used by the impact demonstration. */
+    anvil: "/impact/anvil-200kg.png",
+  },
 
   /* Catalogue (SKEEDO placeholder products) */
   category: {
