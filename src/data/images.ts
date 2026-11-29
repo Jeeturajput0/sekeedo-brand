@@ -90,6 +90,8 @@ export const images = {
     anvil: "/impact/anvil-200kg.png",
     penetrationNail: "/impact/penetration-nail.png",
     penetrationWeight: "/impact/industrial-weight.png",
+    uprightNailRow: "/impact/upright-nail-row.png",
+    walkingSafetyShoe: "/impact/walking-safety-shoe.png",
   },
 
   /* Catalogue (SKEEDO placeholder products) */
