@@ -88,6 +88,8 @@ export const images = {
     outsole: impactOutsole,
     /** Uploaded 200KG weight used by the impact demonstration. */
     anvil: "/impact/anvil-200kg.png",
+    penetrationNail: "/impact/penetration-nail.png",
+    penetrationWeight: "/impact/industrial-weight.png",
   },
 
   /* Catalogue (SKEEDO placeholder products) */
