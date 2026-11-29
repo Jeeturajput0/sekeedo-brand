@@ -10,6 +10,7 @@ import { FaqSection } from "@/components/home/FaqSection";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
 import { ShoeImpactExperience } from "@/components/home/ShoeImpactExperience";
+import { OutsoleProtection } from "@/components/home/OutsoleProtection";
 import { Industries } from "@/components/home/Industries";
 import { InsideShoe } from "@/components/home/InsideShoe";
 import { Manufacturing } from "@/components/home/Manufacturing";
@@ -52,6 +53,8 @@ function Index() {
       <About />
       <ShoeImpactExperience />
       <Stats />
+      <OutsoleProtection />
+      
       <WhyChoose />
       <Categories />
       <InsideShoe />
