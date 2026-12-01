@@ -10,10 +10,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { industries } from "@/data/industries";
+import { useCmsImageCatalog } from "@/hooks/use-cms-product-images";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function Industries() {
+  const cmsImages = useCmsImageCatalog();
   const sectionRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLUListElement | null>(null);
@@ -87,7 +89,7 @@ export function Industries() {
                 >
                   {/* Industry Image */}
                   <Image
-                    src={ind.image}
+                    src={cmsImages.industries[ind.slug]?.image || ind.image}
                     alt={`${ind.title} industrial workplace`}
                     fill
                     sizes="(max-width: 640px) 82vw, 420px"

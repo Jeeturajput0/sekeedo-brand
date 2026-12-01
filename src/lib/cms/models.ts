@@ -100,9 +100,10 @@ const settingsSchema = new Schema({
 }, options);
 
 const uploadedImageSchema = new Schema({
-  fileId: { type: String, required: true, unique: true, index: true },
+  fileId: { type: String, required: true, unique: true },
   url: { type: String, required: true },
   fileName: { type: String, required: true },
+  folder: { type: String, required: true },
   mimeType: { type: String, required: true },
   size: { type: Number, required: true },
   width: { type: Number, default: null },

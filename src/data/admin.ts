@@ -16,6 +16,7 @@ export type CmsField = {
   options?: string[];
   required?: boolean;
   hint?: string;
+  uploadFolder?: string;
 };
 
 export type CmsResource = {
@@ -53,7 +54,20 @@ export const cmsResources: CmsResource[] = [
       { key: "category", label: "Category slug", type: "text", required: true },
       { key: "summary", label: "Short description", type: "textarea", required: true },
       { key: "description", label: "Full description", type: "textarea", required: true },
-      { key: "image", label: "Primary image URL", type: "image", required: true },
+      {
+        key: "image",
+        label: "Primary image URL",
+        type: "image",
+        required: true,
+        uploadFolder: "products",
+      },
+      {
+        key: "gallery",
+        label: "Product gallery images",
+        type: "json",
+        uploadFolder: "product-gallery",
+        hint: "Select multiple images, preview them, then upload. Remove any image before saving to update the gallery.",
+      },
       { key: "features", label: "Safety features (one per line)", type: "list" },
       { key: "sizes", label: "Size range", type: "text" },
       { key: "colours", label: "Colours (one per line)", type: "list" },
@@ -73,7 +87,7 @@ export const cmsResources: CmsResource[] = [
       { key: "name", label: "Category name", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
       { key: "description", label: "Description", type: "textarea" },
-      { key: "image", label: "Category image URL", type: "image" },
+      { key: "image", label: "Category image URL", type: "image", uploadFolder: "categories" },
       ...seo,
       status,
     ],
@@ -88,7 +102,7 @@ export const cmsResources: CmsResource[] = [
       { key: "title", label: "Industry name", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
       { key: "description", label: "Description", type: "textarea", required: true },
-      { key: "image", label: "Industry image URL", type: "image" },
+      { key: "image", label: "Industry image URL", type: "image", uploadFolder: "industries" },
       { key: "needs", label: "Features (one per line)", type: "list" },
       ...seo,
       status,
@@ -107,7 +121,12 @@ export const cmsResources: CmsResource[] = [
       { key: "industry", label: "Industry", type: "text" },
       { key: "rating", label: "Rating (1 to 5)", type: "number" },
       { key: "highlight", label: "Highlight", type: "text" },
-      { key: "image", label: "Customer image URL", type: "image" },
+      {
+        key: "image",
+        label: "Customer image URL",
+        type: "image",
+        uploadFolder: "testimonials",
+      },
       {
         key: "verified",
         label: "Verified B2B buyer",
@@ -129,7 +148,7 @@ export const cmsResources: CmsResource[] = [
       { key: "category", label: "Category", type: "text", required: true },
       { key: "date", label: "Published date", type: "date" },
       { key: "excerpt", label: "Short description", type: "textarea", required: true },
-      { key: "image", label: "Featured image URL", type: "image" },
+      { key: "image", label: "Featured image URL", type: "image", uploadFolder: "blogs" },
       { key: "readMinutes", label: "Reading time (minutes)", type: "number" },
       {
         key: "body",
@@ -152,8 +171,19 @@ export const cmsResources: CmsResource[] = [
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "subtitle", label: "Subtitle", type: "textarea" },
-      { key: "desktopImage", label: "Desktop image URL", type: "image", required: true },
-      { key: "mobileImage", label: "Mobile image URL", type: "image" },
+      {
+        key: "desktopImage",
+        label: "Desktop image URL",
+        type: "image",
+        required: true,
+        uploadFolder: "banners",
+      },
+      {
+        key: "mobileImage",
+        label: "Mobile image URL",
+        type: "image",
+        uploadFolder: "banners",
+      },
       { key: "ctaText", label: "CTA text", type: "text" },
       { key: "ctaUrl", label: "CTA URL", type: "text" },
       { key: "order", label: "Display order", type: "number" },

@@ -14,8 +14,10 @@ import { industries } from "@/data/industries";
 import { products } from "@/data/products";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { useCmsImageCatalog } from "@/hooks/use-cms-product-images";
 
 function IndustriesPage() {
+  const cmsImages = useCmsImageCatalog();
   return (
     <>
       <PageHero
@@ -54,7 +56,7 @@ function IndustriesPage() {
                   className={cn("overflow-hidden rounded-3xl", i % 2 === 1 && "lg:order-2")}
                 >
                   <Image
-                    src={ind.image}
+                    src={cmsImages.industries[ind.slug]?.image || ind.image}
                     alt={`${ind.title} work environment`}
                     width={1200}
                     height={800}

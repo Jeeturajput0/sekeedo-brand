@@ -15,6 +15,16 @@ import {
 } from "@/lib/cms/models";
 
 const MAX_BYTES = 5 * 1024 * 1024;
+const uploadFolders = [
+  "products",
+  "product-gallery",
+  "categories",
+  "industries",
+  "testimonials",
+  "blogs",
+  "banners",
+] as const;
+const uploadFolderSchema = z.enum(uploadFolders);
 const deleteSchema = z.object({
   fileId: z
     .string()
@@ -117,18 +127,29 @@ export async function POST(request: Request) {
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return apiError("Choose an image to upload.", 400);
-    if (file.size <= 0 || file.size > MAX_BYTES)
-      return apiError("Images must be 5 MB or smaller.", 413);
+    if (file.size <= 0) return apiError("The selected image file is empty.", 400);
+    if (file.size > MAX_BYTES) return apiError("Images must be 5 MB or smaller.", 413);
 
     const buffer = Buffer.from(await file.arrayBuffer());
     const mime = sniffImage(buffer);
     if (!mime) return apiError("Only valid JPEG, PNG or WebP images are allowed.", 415);
+    const extension = file.name.split(".").at(-1)?.toLowerCase();
+    const validExtensions: Record<string, string[]> = {
+      "image/jpeg": ["jpg", "jpeg"],
+      "image/png": ["png"],
+      "image/webp": ["webp"],
+    };
+    if (!extension || !validExtensions[mime]?.includes(extension))
+      return apiError("The image extension does not match its file contents.", 415);
+    const requestedFolder = uploadFolderSchema.safeParse(form.get("folder") ?? "products");
+    if (!requestedFolder.success) return apiError("Choose a valid image upload folder.", 422);
 
     const fileName = file.name.replace(/[\\/]/g, "_").slice(0, 120) || "image";
+    const folder = `/skeedo/${requestedFolder.data}`;
     const result = await imageKit.upload({
       file: buffer,
       fileName,
-      folder: "/skeedo",
+      folder,
       useUniqueFileName: true,
     });
     if (!result.fileId || !result.url)
@@ -140,6 +161,7 @@ export async function POST(request: Request) {
         fileId: result.fileId,
         url: result.url,
         fileName,
+        folder,
         mimeType: mime,
         size: buffer.length,
         width: result.width,

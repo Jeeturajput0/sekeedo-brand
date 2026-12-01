@@ -10,9 +10,11 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { Button } from "@/components/ui/button";
 import { formatDate, getPost, posts } from "@/data/content";
 import { pageMeta } from "@/lib/seo";
+import { useCmsImageCatalog, withCmsContentImage } from "@/hooks/use-cms-product-images";
 
 export default function ArticlePage({ slug }: { slug: string }) {
-  const post = getPost(slug)!;
+  const cmsImages = useCmsImageCatalog();
+  const post = withCmsContentImage(getPost(slug)!, cmsImages.blogs);
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (

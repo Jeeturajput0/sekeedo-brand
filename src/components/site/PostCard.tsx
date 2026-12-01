@@ -3,10 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { formatDate, type Post } from "@/data/content";
+import { useCmsImageCatalog, withCmsContentImage } from "@/hooks/use-cms-product-images";
 
 export function PostCard({ post }: { post: Post }) {
+  const cmsImages = useCmsImageCatalog();
+  const displayedPost = withCmsContentImage(post, cmsImages.blogs);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => setImageFailed(false), [displayedPost.image]);
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
       <Link
@@ -16,11 +24,12 @@ export function PostCard({ post }: { post: Post }) {
         aria-hidden="true"
       >
         <Image
-          src={post.image}
+          src={imageFailed ? post.image : displayedPost.image}
           alt=""
           width={1200}
           height={800}
           className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          onError={() => setImageFailed(true)}
         />
       </Link>
       <div className="flex flex-1 flex-col p-6">

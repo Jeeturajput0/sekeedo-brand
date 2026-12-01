@@ -18,6 +18,7 @@ import { Reveal } from "@/components/site/Reveal";
 import { SampleNote, SectionHeading } from "@/components/site/SectionHeading";
 import { profileImagesAreSamples, testimonials, testimonialsAreSamples } from "@/data/content";
 import { cn } from "@/lib/utils";
+import { useCmsImageCatalog } from "@/hooks/use-cms-product-images";
 
 const control =
   "grid size-12 cursor-pointer place-items-center rounded-full border border-line-dark text-on-dark transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground";
@@ -82,6 +83,11 @@ function ProfileAvatar({
 }
 
 export function Testimonials() {
+  const cmsImages = useCmsImageCatalog();
+  const displayedTestimonials = cmsImages.testimonials.length
+    ? cmsImages.testimonials
+    : testimonials;
+  const showingSamples = cmsImages.testimonials.length === 0 && testimonialsAreSamples;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -90,7 +96,8 @@ export function Testimonials() {
   const [stageHeight, setStageHeight] = useState<number | null>(null);
   const activeCardRef = useRef<HTMLDivElement>(null);
 
-  const total = testimonials.length;
+  const total = displayedTestimonials.length;
+  const activeIndex = total ? index % total : 0;
 
   const layout = viewportWidth < 640 ? "mobile" : viewportWidth < 1024 ? "tablet" : "desktop";
   // Always show four cards on each side of the centre card (one card on mobile).
@@ -135,7 +142,7 @@ export function Testimonials() {
     const observer = new ResizeObserver(update);
     observer.observe(node);
     return () => observer.disconnect();
-  }, [index, layout]);
+  }, [activeIndex, layout]);
 
   useEffect(() => {
     if (!playing || hovered || total <= 1) return;
@@ -185,7 +192,7 @@ export function Testimonials() {
             />
           </Reveal>
 
-          {testimonialsAreSamples && (
+          {showingSamples && (
             <Reveal delay={0.1}>
               <SampleNote tone="dark">
                 Demonstration content, not genuine customer reviews
@@ -211,8 +218,8 @@ export function Testimonials() {
               className="relative min-h-[540px] sm:min-h-[520px] lg:min-h-[560px]"
               style={{ minHeight: stageHeight ?? undefined }}
             >
-              {testimonials.map((t, i) => {
-                const offset = fanOffset(i, index, total);
+              {displayedTestimonials.map((t, i) => {
+                const offset = fanOffset(i, activeIndex, total);
                 const distance = Math.abs(offset);
                 const active = distance === 0;
                 const visible = distance <= visibleDepth;
@@ -301,11 +308,11 @@ export function Testimonials() {
                               <BadgeCheck className="size-4" />
                               Verified B2B buyer
                             </span>
-                          ) : (
+                          ) : showingSamples ? (
                             <span className="rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground">
                               Sample review
                             </span>
-                          )}
+                          ) : null}
                         </div>
 
                         {/* Review */}
@@ -326,7 +333,7 @@ export function Testimonials() {
                           <ProfileAvatar
                             image={t.image}
                             role={t.role}
-                            labelledSample={testimonialsAreSamples && profileImagesAreSamples}
+                            labelledSample={showingSamples && profileImagesAreSamples}
                           />
 
                           <div className="min-w-0 flex-1">

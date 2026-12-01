@@ -7,9 +7,12 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { categories } from "@/data/products";
+import { useCmsImageCatalog } from "@/hooks/use-cms-product-images";
 import { cn } from "@/lib/utils";
 
 export function Categories() {
+  const cmsImages = useCmsImageCatalog();
+
   return (
     <section className="section-y bg-background">
       <div className="container-page">
@@ -46,7 +49,7 @@ export function Categories() {
                   )}
                 >
                   <Image
-                    src={c.image}
+                    src={cmsImages.categories[c.slug]?.image || c.image}
                     alt=""
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

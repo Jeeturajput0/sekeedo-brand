@@ -116,17 +116,22 @@ function ImageUrlField({
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState("");
+  const [previewFailed, setPreviewFailed] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const imageSource = previewUrl || value;
 
   useEffect(() => {
     if (!previewUrl.startsWith("blob:")) return;
     return () => URL.revokeObjectURL(previewUrl);
   }, [previewUrl]);
 
+  useEffect(() => setPreviewFailed(false), [imageSource]);
+
   const upload = async () => {
     if (!selectedFile) return;
     const form = new FormData();
     form.set("file", selectedFile);
+    form.set("folder", field.uploadFolder ?? "products");
     setUploading(true);
     setUploadProgress(0);
     try {
@@ -187,16 +192,23 @@ function ImageUrlField({
           </Button>
         ) : null}
       </div>
-      {previewUrl || value ? (
+      {imageSource ? (
         <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-2">
-          <Image
-            src={previewUrl || value}
-            alt={`${field.label} preview`}
-            width={112}
-            height={80}
-            unoptimized
-            className="h-20 w-28 rounded-md object-cover"
-          />
+          {previewFailed ? (
+            <div className="grid h-20 w-28 place-items-center rounded-md bg-muted px-2 text-center text-xs text-muted-foreground">
+              Preview unavailable
+            </div>
+          ) : (
+            <Image
+              src={imageSource}
+              alt={`${field.label} preview`}
+              width={112}
+              height={80}
+              unoptimized
+              onError={() => setPreviewFailed(true)}
+              className="h-20 w-28 rounded-md object-cover"
+            />
+          )}
           <div className="min-w-0 text-xs text-muted-foreground">
             <p className="font-semibold text-foreground">
               {selectedFile ? selectedFile.name : "Current image"}
@@ -227,6 +239,192 @@ function ImageUrlField({
   );
 }
 
+type GalleryImage = { src: string; alt: string };
+
+function parseGallery(value: string): GalleryImage[] {
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((item) => {
+      if (typeof item === "string" && item.trim()) return [{ src: item, alt: "" }];
+      if (typeof item === "object" && item !== null && "src" in item) {
+        const src = String(item.src ?? "").trim();
+        if (src) return [{ src, alt: String("alt" in item ? (item.alt ?? "") : "") }];
+      }
+      return [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+function ProductGalleryField({
+  value,
+  onChange,
+  error,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  error?: string | undefined;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const images = useMemo(() => parseGallery(value), [value]);
+
+  useEffect(() => () => previewUrls.forEach((url) => URL.revokeObjectURL(url)), [previewUrls]);
+
+  const upload = async () => {
+    if (!selectedFiles.length) return;
+    const files = [...selectedFiles];
+    let completed = 0;
+    const uploadedImages = parseGallery(value);
+    setUploading(true);
+    setUploadProgress(0);
+    try {
+      for (const [index, file] of files.entries()) {
+        const form = new FormData();
+        form.set("file", file);
+        form.set("folder", "product-gallery");
+        const response = await adminUpload("/api/admin/uploads", form, (percent) =>
+          setUploadProgress(Math.round(((index + percent / 100) / files.length) * 100)),
+        );
+        const body = (await response.json()) as {
+          data?: { url?: string };
+          error?: string;
+        };
+        if (!response.ok || !body.data?.url) throw new Error(body.error ?? adminCopy.uploadError);
+
+        uploadedImages.push({ src: body.data.url, alt: file.name });
+        onChange(JSON.stringify(uploadedImages, null, 2));
+        completed += 1;
+        setSelectedFiles((current) => current.slice(1));
+        setPreviewUrls((current) => {
+          const [preview, ...remaining] = current;
+          if (preview) URL.revokeObjectURL(preview);
+          return remaining;
+        });
+      }
+      toast.success(`${completed} gallery image${completed === 1 ? "" : "s"} uploaded.`);
+    } catch (cause) {
+      toast.error(cause instanceof Error ? cause.message : adminCopy.uploadError);
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  };
+
+  const removeImage = (index: number) => {
+    onChange(
+      JSON.stringify(
+        images.filter((_, imageIndex) => imageIndex !== index),
+        null,
+        2,
+      ),
+    );
+  };
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap gap-2">
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          className="sr-only"
+          onChange={(event) => {
+            const files = Array.from(event.target.files ?? []).slice(0, 100 - images.length);
+            if (files.length) {
+              setSelectedFiles(files);
+              setPreviewUrls(files.map((file) => URL.createObjectURL(file)));
+            }
+            if ((event.target.files?.length ?? 0) > files.length)
+              toast.error("A product gallery can contain up to 100 images.");
+            event.target.value = "";
+          }}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={uploading || images.length >= 100}
+          onClick={() => inputRef.current?.click()}
+        >
+          <ImagePlus />
+          Select gallery images
+        </Button>
+        {selectedFiles.length ? (
+          <Button type="button" variant="brand" disabled={uploading} onClick={() => void upload()}>
+            {uploading ? <LoaderCircle className="animate-spin" /> : <ImagePlus />}
+            {uploading
+              ? `${adminCopy.uploading} ${uploadProgress}%`
+              : `Upload ${selectedFiles.length} selected`}
+          </Button>
+        ) : null}
+      </div>
+
+      {selectedFiles.length ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {selectedFiles.map((file, index) => (
+            <div key={`${file.name}-${index}`} className="rounded-lg border border-border p-2">
+              <Image
+                src={previewUrls[index] ?? ""}
+                alt={`${file.name} preview`}
+                width={160}
+                height={120}
+                unoptimized
+                className="h-24 w-full rounded-md object-cover"
+              />
+              <p className="mt-1 truncate text-xs text-muted-foreground">{file.name}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      {images.length ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {images.map((image, index) => (
+            <div key={`${image.src}-${index}`} className="rounded-lg border border-border p-2">
+              <Image
+                src={image.src}
+                alt={image.alt || `Gallery image ${index + 1}`}
+                width={160}
+                height={120}
+                unoptimized
+                className="h-24 w-full rounded-md object-cover"
+              />
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <p className="truncate text-xs text-muted-foreground">Image {index + 1}</p>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  aria-label={`Remove gallery image ${index + 1}`}
+                  disabled={uploading}
+                  onClick={() => removeImage(index)}
+                >
+                  <X className="size-4" />
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-lg border border-dashed border-border px-4 py-5 text-center text-sm text-muted-foreground">
+          No gallery images added yet.
+        </p>
+      )}
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function FieldInput({
   field,
   register,
@@ -247,6 +445,15 @@ function FieldInput({
       <ImageUrlField
         field={field}
         value={String(value ?? "")}
+        onChange={(next) => setValue(field.key, next, { shouldValidate: true, shouldDirty: true })}
+        error={error}
+      />
+    );
+  }
+  if (field.key === "gallery" && field.type === "json") {
+    return (
+      <ProductGalleryField
+        value={String(value ?? "[]")}
         onChange={(next) => setValue(field.key, next, { shouldValidate: true, shouldDirty: true })}
         error={error}
       />

@@ -9,11 +9,17 @@ const hero = images.hero;
 import { Parallax } from "@/components/site/Parallax";
 import { Button } from "@/components/ui/button";
 import { site } from "@/data/site";
+import { useCmsImageCatalog } from "@/hooks/use-cms-product-images";
 
 const enter =
   "animate-in fade-in slide-in-from-bottom-6 fill-mode-both duration-1000 motion-reduce:animate-none";
 
 export function Hero() {
+  const cmsImages = useCmsImageCatalog();
+  const banner = cmsImages.banners[0];
+  const heroImage = banner?.desktopImage || hero;
+  const mobileHeroImage = banner?.mobileImage || heroImage;
+
   return (
     <section className="relative isolate flex min-h-[44rem] items-end overflow-hidden bg-ink text-on-dark lg:max-h-[62rem] lg:min-h-svh">
       <Parallax
@@ -25,13 +31,22 @@ export function Hero() {
         end="bottom top"
       >
         <Image
-          src={hero}
+          src={mobileHeroImage}
+          alt="Industrial workers in safety boots walking across a steel plant floor"
+          fetchPriority="high"
+          sizes="100vw"
+          width={900}
+          height={1200}
+          className="hero-settle size-full object-cover object-center sm:hidden"
+        />
+        <Image
+          src={heroImage}
           alt="Industrial workers in safety boots walking across a steel plant floor"
           fetchPriority="high"
           sizes="100vw"
           width={1536}
           height={1024}
-          className="hero-settle size-full object-cover object-[40%_center]"
+          className="hero-settle hidden size-full object-cover object-[40%_center] sm:block"
         />
       </Parallax>
       <div

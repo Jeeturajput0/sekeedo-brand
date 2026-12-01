@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import type { Testimonial } from "@/data/content";
 import type { Product } from "@/data/products";
 
 type CmsProductImage = {
@@ -9,45 +10,90 @@ type CmsProductImage = {
   gallery?: { src: string; alt?: string }[];
 };
 
-type ImageMap = Record<string, CmsProductImage>;
+type CmsContentImage = { image?: string };
+type CmsBannerImage = { desktopImage?: string; mobileImage?: string };
 
-let imageMapRequest: Promise<ImageMap> | null = null;
+type CmsImageCatalog = {
+  products: Record<string, CmsProductImage>;
+  categories: Record<string, CmsContentImage>;
+  industries: Record<string, CmsContentImage>;
+  blogs: Record<string, CmsContentImage>;
+  banners: CmsBannerImage[];
+  testimonials: Testimonial[];
+};
 
-function loadProductImages() {
-  if (!imageMapRequest) {
-    imageMapRequest = fetch("/api/catalog/images", { cache: "no-store" })
-      .then(async (response) => {
-        if (!response.ok) return {};
-        const result = (await response.json()) as {
-          data?: { slug: string; image?: string; gallery?: { src: string; alt?: string }[] }[];
-        };
-        return Object.fromEntries((result.data ?? []).map((item) => [item.slug, item]));
-      })
-      .catch(() => {
-        imageMapRequest = null;
-        return {};
-      });
-  }
-  return imageMapRequest;
+const emptyCatalog: CmsImageCatalog = {
+  products: {},
+  categories: {},
+  industries: {},
+  blogs: {},
+  banners: [],
+  testimonials: [],
+};
+
+let imageCatalogRequest: Promise<CmsImageCatalog> | null = null;
+
+function imageMap<T extends { slug: string }>(records: T[] | undefined) {
+  return Object.fromEntries((records ?? []).map((record) => [record.slug, record]));
 }
 
-export function useCmsProductImages() {
-  const [images, setImages] = useState<ImageMap>({});
+function loadCmsImageCatalog() {
+  if (!imageCatalogRequest) {
+    imageCatalogRequest = fetch("/api/catalog/images", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return emptyCatalog;
+        const result = (await response.json()) as {
+          data?: {
+            products?: {
+              slug: string;
+              image?: string;
+              gallery?: { src: string; alt?: string }[];
+            }[];
+            categories?: { slug: string; image?: string }[];
+            industries?: { slug: string; image?: string }[];
+            blogs?: { slug: string; image?: string }[];
+            banners?: CmsBannerImage[];
+            testimonials?: Testimonial[];
+          };
+        };
+        const data = result.data;
+        return {
+          products: imageMap(data?.products),
+          categories: imageMap(data?.categories),
+          industries: imageMap(data?.industries),
+          blogs: imageMap(data?.blogs),
+          banners: data?.banners ?? [],
+          testimonials: data?.testimonials ?? [],
+        };
+      })
+      .catch(() => {
+        imageCatalogRequest = null;
+        return emptyCatalog;
+      });
+  }
+  return imageCatalogRequest;
+}
+
+export function useCmsImageCatalog() {
+  const [catalog, setCatalog] = useState<CmsImageCatalog>(emptyCatalog);
 
   useEffect(() => {
     let active = true;
-    void loadProductImages().then((result) => {
-      if (active) setImages(result);
+    void loadCmsImageCatalog().then((result) => {
+      if (active) setCatalog(result);
     });
     return () => {
       active = false;
     };
   }, []);
 
-  return images;
+  return catalog;
 }
 
-export function withCmsProductImage(product: Product, images: ImageMap): Product {
+export function withCmsProductImage(
+  product: Product,
+  images: CmsImageCatalog["products"],
+): Product {
   const cmsImage = images[product.slug];
   if (!cmsImage) return product;
 
@@ -68,4 +114,11 @@ export function withCmsProductImage(product: Product, images: ImageMap): Product
     image: cmsImage.image || gallery[0]?.src || product.image,
     gallery,
   };
+}
+
+export function withCmsContentImage<T extends { slug: string; image: string }>(
+  content: T,
+  images: Record<string, CmsContentImage>,
+): T {
+  return { ...content, image: images[content.slug]?.image || content.image };
 }

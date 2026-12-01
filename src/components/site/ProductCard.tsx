@@ -3,14 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { categoryTitle, type Product } from "@/data/products";
-import { useCmsProductImages, withCmsProductImage } from "@/hooks/use-cms-product-images";
+import { useCmsImageCatalog, withCmsProductImage } from "@/hooks/use-cms-product-images";
 
 export function ProductCard({ product }: { product: Product }) {
-  const cmsImages = useCmsProductImages();
-  const displayedProduct = withCmsProductImage(product, cmsImages);
+  const cmsImages = useCmsImageCatalog();
+  const displayedProduct = withCmsProductImage(product, cmsImages.products);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => setImageFailed(false), [displayedProduct.image]);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lift">
@@ -20,11 +24,12 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={`${product.name} ${product.sku} details`}
       >
         <Image
-          src={displayedProduct.image}
+          src={imageFailed ? product.image : displayedProduct.image}
           alt={`${product.name} ${product.sku} safety footwear`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105"
+          onError={() => setImageFailed(true)}
         />
         <span className="absolute left-4 top-4 rounded-full bg-charcoal px-3 py-1 font-display text-xs font-bold tracking-wider text-on-dark">
           {product.sku}
