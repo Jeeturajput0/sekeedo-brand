@@ -1,6 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   Check,
   ChevronLeft,
@@ -39,6 +42,53 @@ function initialValue(field: CmsField, value?: unknown) {
   if (field.type === "json") return JSON.stringify(value, null, 2);
   if (field.type === "date" && typeof value === "string") return value.slice(0, 10);
   return value;
+}
+
+/** First usable image URL on a record across CMS image field names. */
+function imageSrc(record: RecordData): string | undefined {
+  const value = record["image"] ?? record["desktopImage"] ?? record["mobileImage"] ?? record["src"];
+  return typeof value === "string" && value.trim() ? value : undefined;
+}
+
+function recordAlt(record: RecordData): string {
+  const alt =
+    record["name"] ??
+    record["title"] ??
+    record["question"] ??
+    record["company"] ??
+    record["label"] ??
+    "";
+  return String(alt);
+}
+
+/** One image per listed row; placeholder when the resource has no image. */
+function ImageCell({ record }: { record: RecordData }) {
+  const src = imageSrc(record);
+  return (
+    <div className="relative size-14 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
+      {src ? (
+        <Image
+          src={src}
+          alt={recordAlt(record)}
+          width={56}
+          height={56}
+          unoptimized
+          className="size-full object-cover"
+        />
+      ) : (
+        <span className="grid size-full place-items-center px-1 text-center text-[9px] font-semibold uppercase tracking-wide text-muted-foreground">
+          No image
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** URL segment for editing a record: slug when present, else _id. */
+function recordParam(record: RecordData): string {
+  const slug = record["slug"];
+  if (typeof slug === "string" && slug.trim()) return slug;
+  return record._id ? String(record._id) : "";
 }
 
 function displayValue(value: unknown) {
@@ -221,16 +271,18 @@ function FieldInput({
   );
 }
 
-function RecordEditor({
+function RecordEditorForm({
   resource,
   record,
   onClose,
   onSaved,
+  embedded,
 }: {
   resource: CmsResourceKey;
   record: RecordData | null;
   onClose: () => void;
   onSaved: () => void;
+  embedded: boolean;
 }) {
   const definition = cmsResources.find((item) => item.key === resource)!;
   const schema = useMemo(
@@ -285,6 +337,90 @@ function RecordEditor({
     onSaved();
   });
 
+  const heading = (
+    <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
+      <div>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-deep">
+          {record ? adminCopy.edit : adminCopy.create}
+        </p>
+        <h2 id="editor-title" className="mt-1 text-xl font-extrabold">
+          {record
+            ? displayValue(
+                record["name"] ?? record["title"] ?? record["question"] ?? record["company"],
+              )
+            : `New ${definition.singular}`}
+        </h2>
+      </div>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={adminCopy.cancel}
+        className="grid size-10 place-items-center rounded-xl border border-border hover:bg-accent"
+      >
+        <X className="size-4" />
+      </button>
+    </header>
+  );
+
+  const form = (
+    <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
+      <div className="grid gap-x-5 gap-y-4 overflow-y-auto p-5 sm:grid-cols-2 sm:p-7">
+        {definition.fields.map((field) => (
+          <div
+            key={field.key}
+            className={cn(
+              field.type === "textarea" ||
+                field.type === "list" ||
+                field.type === "json" ||
+                field.type === "image" ||
+                field.type === "boolean"
+                ? "sm:col-span-2"
+                : "",
+            )}
+          >
+            {field.type !== "boolean" ? (
+              <label htmlFor={`field-${field.key}`} className="mb-2 block text-sm font-semibold">
+                {field.label}
+                {field.required ? (
+                  <span className="ml-1 text-primary" aria-hidden="true">
+                    *
+                  </span>
+                ) : null}
+              </label>
+            ) : null}
+            <FieldInput
+              field={field}
+              register={register}
+              setValue={setValue}
+              value={values[field.key]}
+              error={errors[field.key]?.message as string | undefined}
+            />
+          </div>
+        ))}
+      </div>
+      <footer className="flex flex-wrap justify-end gap-3 border-t border-border bg-surface px-5 py-4 sm:px-7">
+        <Button type="button" variant="outline" onClick={onClose}>
+          {adminCopy.cancel}
+        </Button>
+        <Button type="submit" variant="brand" disabled={isSubmitting}>
+          {isSubmitting ? adminCopy.saving : adminCopy.save}
+        </Button>
+      </footer>
+    </form>
+  );
+
+  if (embedded) {
+    return (
+      <section
+        aria-labelledby="editor-title"
+        className="overflow-hidden rounded-2xl border border-border bg-background shadow-card"
+      >
+        {heading}
+        {form}
+      </section>
+    );
+  }
+
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm sm:items-center sm:p-5"
@@ -299,84 +435,97 @@ function RecordEditor({
         aria-labelledby="editor-title"
         className="flex max-h-[94svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl border border-border bg-background shadow-2xl sm:rounded-3xl"
       >
-        <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-7">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-deep">
-              {record ? adminCopy.edit : adminCopy.create}
-            </p>
-            <h2 id="editor-title" className="mt-1 text-xl font-extrabold">
-              {record
-                ? displayValue(
-                    record["name"] ?? record["title"] ?? record["question"] ?? record["company"],
-                  )
-                : `New ${definition.singular}`}
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={adminCopy.cancel}
-            className="grid size-10 place-items-center rounded-xl border border-border hover:bg-accent"
-          >
-            <X className="size-4" />
-          </button>
-        </header>
-        <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
-          <div className="grid gap-x-5 gap-y-4 overflow-y-auto p-5 sm:grid-cols-2 sm:p-7">
-            {definition.fields.map((field) => (
-              <div
-                key={field.key}
-                className={cn(
-                  field.type === "textarea" ||
-                    field.type === "list" ||
-                    field.type === "json" ||
-                    field.type === "image" ||
-                    field.type === "boolean"
-                    ? "sm:col-span-2"
-                    : "",
-                )}
-              >
-                {field.type !== "boolean" ? (
-                  <label
-                    htmlFor={`field-${field.key}`}
-                    className="mb-2 block text-sm font-semibold"
-                  >
-                    {field.label}
-                    {field.required ? (
-                      <span className="ml-1 text-primary" aria-hidden="true">
-                        *
-                      </span>
-                    ) : null}
-                  </label>
-                ) : null}
-                <FieldInput
-                  field={field}
-                  register={register}
-                  setValue={setValue}
-                  value={values[field.key]}
-                  error={errors[field.key]?.message as string | undefined}
-                />
-              </div>
-            ))}
-          </div>
-          <footer className="flex flex-wrap justify-end gap-3 border-t border-border bg-surface px-5 py-4 sm:px-7">
-            <Button type="button" variant="outline" onClick={onClose}>
-              {adminCopy.cancel}
-            </Button>
-            <Button type="submit" variant="brand" disabled={isSubmitting}>
-              {isSubmitting ? adminCopy.saving : adminCopy.save}
-            </Button>
-          </footer>
-        </form>
+        {heading}
+        {form}
       </section>
     </div>
+  );
+}
+
+/** Full-page editor wrapper (no popup). Resolves `recordId` (slug or _id) then renders `RecordEditorForm`. */
+export function RecordEditor({
+  resource,
+  record,
+  recordId,
+  embedded = false,
+  onClose,
+  onSaved,
+}: {
+  resource: CmsResourceKey;
+  record?: RecordData | null;
+  recordId?: string;
+  embedded?: boolean;
+  onClose?: () => void;
+  onSaved?: () => void;
+}) {
+  const router = useRouter();
+  const [resolved, setResolved] = useState<RecordData | null | undefined>(record ?? null);
+  const [loading, setLoading] = useState(Boolean(recordId) && record == null);
+  const id = recordId ?? "";
+
+  useEffect(() => {
+    if (!id || record != null) return;
+    let active = true;
+    void (async () => {
+      try {
+        const response = await adminFetch(`/api/admin/${resource}?page=1&limit=100`);
+        const body = (await response.json().catch(() => null)) as {
+          data?: { records?: RecordData[] };
+        } | null;
+        const list = body?.data?.records ?? [];
+        const found = list.find(
+          (item) =>
+            (item._id ? String(item._id) === id : false) ||
+            (typeof item["slug"] === "string" && item["slug"] === id),
+        );
+        if (active) setResolved(found ?? null);
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [id, record, resource]);
+
+  const listPath = `/admin/${resource}`;
+  const handleClose =
+    onClose ??
+    (() => {
+      router.push(listPath);
+    });
+  const handleSaved =
+    onSaved ??
+    (() => {
+      router.push(listPath);
+      router.refresh();
+    });
+
+  if (loading) {
+    return (
+      <p role="status" className="text-sm text-muted-foreground">
+        {adminCopy.loading}
+      </p>
+    );
+  }
+
+  const rec = resolved ?? null;
+  return (
+    <RecordEditorForm
+      key={rec?._id ? String(rec._id) : "new"}
+      resource={resource}
+      record={rec}
+      embedded={embedded}
+      onClose={handleClose}
+      onSaved={handleSaved}
+    />
   );
 }
 
 export function AdminResourceManager({ resource }: { resource: CmsResourceKey }) {
   const definition = cmsResources.find((item) => item.key === resource)!;
   const [records, setRecords] = useState<RecordData[]>([]);
-  const [selected, setSelected] = useState<RecordData | null | undefined>(undefined);
+  // Edit/create now navigate to dedicated pages (no popup dialog).
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
@@ -424,10 +573,7 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
     void load();
   };
 
-  const newRecord = () => {
-    if (resource === "settings" && records[0]) setSelected(records[0]);
-    else setSelected(null);
-  };
+  const addHref = `/admin/${resource}/add`;
 
   return (
     <section className="space-y-6">
@@ -439,9 +585,11 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
           </p>
         </div>
         {resource !== "settings" || records.length === 0 ? (
-          <Button variant="brand" onClick={newRecord}>
-            <Plus />
-            {adminCopy.create} {definition.singular}
+          <Button variant="brand" asChild>
+            <Link href={addHref}>
+              <Plus />
+              {adminCopy.create} {definition.singular}
+            </Link>
           </Button>
         ) : null}
       </div>
@@ -492,6 +640,7 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
           <table className="w-full min-w-[680px] border-collapse text-left text-sm">
             <thead className="bg-surface text-xs uppercase tracking-[0.12em] text-muted-foreground">
               <tr>
+                <th className="px-5 py-4 font-bold">Image</th>
                 {definition.columns.map((key) => (
                   <th key={key} className="px-5 py-4 font-bold">
                     {definition.fields.find((field) => field.key === key)?.label ?? key}
@@ -504,7 +653,7 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
               {loading ? (
                 <tr>
                   <td
-                    colSpan={definition.columns.length + 1}
+                    colSpan={definition.columns.length + 2}
                     className="px-5 py-12 text-center text-muted-foreground"
                   >
                     <LoaderCircle className="mx-auto size-5 animate-spin" />
@@ -515,7 +664,7 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
               {!loading && records.length === 0 ? (
                 <tr>
                   <td
-                    colSpan={definition.columns.length + 1}
+                    colSpan={definition.columns.length + 2}
                     className="px-5 py-12 text-center text-muted-foreground"
                   >
                     {query || status
@@ -529,6 +678,9 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
               {!loading
                 ? records.map((record) => (
                     <tr key={record._id} className="transition-colors hover:bg-surface/70">
+                      <td className="px-5 py-4 align-middle">
+                        <ImageCell record={record} />
+                      </td>
                       {definition.columns.map((key) => {
                         const value = record[key];
                         const statusCell = key === "status";
@@ -555,14 +707,13 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
                       })}
                       <td className="px-5 py-4 text-right">
                         <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setSelected(record)}
+                          <Link
+                            href={`/admin/${resource}/${recordParam(record)}/edit`}
                             aria-label={`${adminCopy.edit} record`}
                             className="grid size-9 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
                           >
                             <Pencil className="size-4" />
-                          </button>
+                          </Link>
                           {resource !== "settings" ? (
                             <button
                               type="button"
@@ -609,18 +760,6 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
           </div>
         </div>
       </div>
-
-      {selected !== undefined ? (
-        <RecordEditor
-          resource={resource}
-          record={selected}
-          onClose={() => setSelected(undefined)}
-          onSaved={() => {
-            setSelected(undefined);
-            void load();
-          }}
-        />
-      ) : null}
     </section>
   );
 }

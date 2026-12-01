@@ -54,19 +54,7 @@ export const cmsResources: CmsResource[] = [
       { key: "summary", label: "Short description", type: "textarea", required: true },
       { key: "description", label: "Full description", type: "textarea", required: true },
       { key: "image", label: "Primary image URL", type: "image", required: true },
-      {
-        key: "gallery",
-        label: "Image gallery (JSON)",
-        type: "json",
-        hint: 'Example: [{"src":"/assets/photo.jpg","alt":"Side view"}]',
-      },
       { key: "features", label: "Safety features (one per line)", type: "list" },
-      {
-        key: "specs",
-        label: "Specifications (JSON)",
-        type: "json",
-        hint: 'Example: [{"label":"Upper","value":"Leather"}]',
-      },
       { key: "sizes", label: "Size range", type: "text" },
       { key: "colours", label: "Colours (one per line)", type: "list" },
       { key: "industries", label: "Industry slugs (one per line)", type: "list" },
@@ -129,7 +117,7 @@ export const cmsResources: CmsResource[] = [
       status,
     ],
   },
-    {
+  {
     key: "blogs",
     label: "Blogs",
     singular: "blog post",
@@ -155,7 +143,7 @@ export const cmsResources: CmsResource[] = [
       status,
     ],
   },
-   {
+  {
     key: "banners",
     label: "Banners & sliders",
     singular: "banner",
@@ -174,7 +162,7 @@ export const cmsResources: CmsResource[] = [
       status,
     ],
   },
-   {
+  {
     key: "faqs",
     label: "FAQs",
     singular: "FAQ",

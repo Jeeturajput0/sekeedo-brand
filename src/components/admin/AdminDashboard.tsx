@@ -29,6 +29,8 @@ import {
   YAxis,
 } from "recharts";
 
+import Image from "next/image";
+
 import { adminCopy, adminDashboardCards, cmsResources } from "@/data/admin";
 import { Button } from "@/components/ui/button";
 import { adminFetch } from "@/lib/cms/client";
@@ -46,7 +48,13 @@ type DashboardData = {
     createdAt: string;
   }>;
   recentProducts: Array<{ _id: string; name: string; sku: string; status: string; image: string }>;
-  recentBlogs: Array<{ _id: string; title: string; category: string; status: string }>;
+  recentBlogs: Array<{
+    _id: string;
+    title: string;
+    category: string;
+    status: string;
+    image: string;
+  }>;
   enquiryStatuses: Array<{ status: string; count: number }>;
   monthlyEnquiries: Array<{ month: string; count: number }>;
 };
@@ -343,9 +351,27 @@ export function AdminDashboard() {
             <ul className="divide-y divide-border">
               {data.recentProducts.map((item) => (
                 <li key={item._id} className="flex items-center justify-between gap-4 px-5 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-bold">{item.name}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{item.sku}</p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
+                      {item.image ? (
+                        <Image
+                          src={item.image}
+                          alt=""
+                          width={40}
+                          height={40}
+                          unoptimized
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <span className="grid size-full place-items-center text-[9px] font-semibold uppercase text-muted-foreground">
+                          No image
+                        </span>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold">{item.name}</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">{item.sku}</p>
+                    </div>
                   </div>
                   <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                     {item.status}
@@ -373,9 +399,27 @@ export function AdminDashboard() {
             <ul className="divide-y divide-border">
               {data.recentBlogs.map((item) => (
                 <li key={item._id} className="flex items-center justify-between gap-4 px-5 py-3">
-                  <div className="min-w-0">
-                    <p className="line-clamp-2 text-sm font-bold">{item.title}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{item.category}</p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-border bg-surface">
+                      {item.image ? (
+                        <Image
+                          src={item.image}
+                          alt=""
+                          width={40}
+                          height={40}
+                          unoptimized
+                          className="size-full object-cover"
+                        />
+                      ) : (
+                        <span className="grid size-full place-items-center text-[9px] font-semibold uppercase text-muted-foreground">
+                          No image
+                        </span>
+                      )}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="line-clamp-2 text-sm font-bold">{item.title}</p>
+                      <p className="mt-0.5 text-xs text-muted-foreground">{item.category}</p>
+                    </div>
                   </div>
                   <span className="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[10px] font-bold text-muted-foreground">
                     {item.status}
