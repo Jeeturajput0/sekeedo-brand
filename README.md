@@ -10,7 +10,7 @@ npm test        # Vitest
 npm run lint
 ```
 
-# MASTER PROMPT — SEKEEDO PREMIUM INDUSTRIAL SAFETY FOOTWEAR WEBSITE
+# Project Brief — SEKEEDO Premium Industrial Safety Footwear Website
 
 ## 1. PROJECT OVERVIEW
 
@@ -880,18 +880,6 @@ MOST IMPORTANT:
 10. Perform all four design review passes before finalizing.
 
 Build the complete SEKEEDO website as one cohesive premium brand experience, not as a collection of unrelated templates.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://sekeedo-safety-footwear-hub.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ac67ecfc-0b0e-4308-a7ad-258eb47a12f9).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
