@@ -12,7 +12,17 @@ export type CmsResourceKey =
 export type CmsField = {
   key: string;
   label: string;
-  type: "text" | "textarea" | "number" | "boolean" | "select" | "list" | "json" | "image" | "date";
+  type:
+    | "text"
+    | "textarea"
+    | "number"
+    | "boolean"
+    | "select"
+    | "list"
+    | "json"
+    | "image"
+    | "date"
+    | "richtext";
   options?: string[];
   required?: boolean;
   hint?: string;
@@ -68,10 +78,8 @@ export const cmsResources: CmsResource[] = [
         uploadFolder: "product-gallery",
         hint: "Select multiple images, preview them, then upload. Remove any image before saving to update the gallery.",
       },
-      { key: "features", label: "Safety features (one per line)", type: "list" },
       { key: "sizes", label: "Size range", type: "text" },
       { key: "colours", label: "Colours (one per line)", type: "list" },
-      { key: "industries", label: "Industry slugs (one per line)", type: "list" },
       { key: "featured", label: "Featured product", type: "boolean" },
       ...seo,
       status,
@@ -120,7 +128,6 @@ export const cmsResources: CmsResource[] = [
       { key: "company", label: "Company", type: "text" },
       { key: "industry", label: "Industry", type: "text" },
       { key: "rating", label: "Rating (1 to 5)", type: "number" },
-      { key: "highlight", label: "Highlight", type: "text" },
       {
         key: "image",
         label: "Customer image URL",
@@ -145,19 +152,16 @@ export const cmsResources: CmsResource[] = [
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
-      { key: "category", label: "Category", type: "text", required: true },
+      { key: "category", label: "Category", type: "select", required: true, options: [] },
       { key: "date", label: "Published date", type: "date" },
       { key: "excerpt", label: "Short description", type: "textarea", required: true },
       { key: "image", label: "Featured image URL", type: "image", uploadFolder: "blogs" },
-      { key: "readMinutes", label: "Reading time (minutes)", type: "number" },
       {
         key: "body",
-        label: "Article paragraphs (one paragraph per line)",
-        type: "list",
+        label: "Article content",
+        type: "richtext",
         required: true,
       },
-      { key: "author", label: "Author", type: "text" },
-      { key: "tags", label: "Tags (one per line)", type: "list" },
       ...seo,
       status,
     ],
@@ -202,7 +206,6 @@ export const cmsResources: CmsResource[] = [
       { key: "question", label: "Question", type: "text", required: true },
       { key: "answer", label: "Answer", type: "textarea", required: true },
       { key: "category", label: "Category", type: "text", required: true },
-      { key: "order", label: "Display order", type: "number" },
       status,
     ],
   },
@@ -257,6 +260,7 @@ export const adminCopy = {
   newEnquiries: "new enquiries",
   create: "Create",
   edit: "Edit",
+  view: "View",
   save: "Save changes",
   cancel: "Cancel",
   delete: "Delete",

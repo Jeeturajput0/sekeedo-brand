@@ -53,7 +53,7 @@ const faqSchema = new Schema({
 const blogSchema = new Schema({
   title: { type: String, required: true }, slug: { type: String, required: true, unique: true, index: true },
   category: { type: String, required: true }, date: { type: String, default: "" }, excerpt: { type: String, required: true },
-  image: { type: String, default: "" }, readMinutes: { type: Number, default: 1 }, body: strings,
+  image: { type: String, default: "" }, readMinutes: { type: Number, default: 1 }, body: { type: String, default: "" },
   author: { type: String, default: "SKEEDO Editorial" }, tags: strings,
   seoTitle: { type: String, default: "" }, seoDescription: { type: String, default: "" }, status,
 }, options);
@@ -128,6 +128,14 @@ type CmsModel = {
 };
 
 function model(name: string, schema: Schema): CmsModel {
+  const existingModel = mongoose.models[name];
+  if (
+    name === "BlogPost" &&
+    existingModel &&
+    existingModel.schema.path("body")?.instance !== "String"
+  ) {
+    mongoose.deleteModel(name);
+  }
   return (mongoose.models[name] ?? mongoose.model(name, schema)) as unknown as CmsModel;
 }
 

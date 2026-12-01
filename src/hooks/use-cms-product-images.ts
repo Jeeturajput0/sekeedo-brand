@@ -10,7 +10,15 @@ type CmsProductImage = {
   gallery?: { src: string; alt?: string }[];
 };
 
-type CmsContentImage = { image?: string };
+type CmsContentImage = {
+  image?: string;
+  title?: string;
+  category?: string;
+  date?: string;
+  excerpt?: string;
+  readMinutes?: number;
+  body?: string;
+};
 type CmsBannerImage = { desktopImage?: string; mobileImage?: string };
 
 type CmsImageCatalog = {
@@ -51,7 +59,7 @@ function loadCmsImageCatalog() {
             }[];
             categories?: { slug: string; image?: string }[];
             industries?: { slug: string; image?: string }[];
-            blogs?: { slug: string; image?: string }[];
+            blogs?: ({ slug: string } & CmsContentImage)[];
             banners?: CmsBannerImage[];
             testimonials?: Testimonial[];
           };

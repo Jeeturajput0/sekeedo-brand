@@ -23,14 +23,18 @@ export function PostCard({ post }: { post: Post }) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        <Image
-          src={imageFailed ? post.image : displayedPost.image}
-          alt=""
-          width={1200}
-          height={800}
-          className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          onError={() => setImageFailed(true)}
-        />
+        {(imageFailed ? post.image : displayedPost.image) ? (
+          <Image
+            src={(imageFailed ? post.image : displayedPost.image)!}
+            alt=""
+            width={1200}
+            height={800}
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <div className="aspect-[16/10] bg-surface" />
+        )}
       </Link>
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-deep">
@@ -43,9 +47,13 @@ export function PostCard({ post }: { post: Post }) {
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
         <div className="mt-auto flex items-center justify-between pt-6 text-sm">
-          <time dateTime={post.date} className="text-muted-foreground">
-            {formatDate(post.date)}
-          </time>
+          {post.date ? (
+            <time dateTime={post.date} className="text-muted-foreground">
+              {formatDate(post.date)}
+            </time>
+          ) : (
+            <span />
+          )}
           <Link
             href={`/blog/${post.slug}`}
             aria-label={`Read article: ${post.title}`}

@@ -8,6 +8,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Eye,
   ImagePlus,
   LoaderCircle,
   Pencil,
@@ -23,7 +24,16 @@ import { z } from "zod";
 
 import { adminCopy, cmsResources, type CmsField, type CmsResourceKey } from "@/data/admin";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { adminFetch, adminUpload } from "@/lib/cms/client";
+import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { normalizeBlogBody, sanitizeHtml } from "@/lib/cms/sanitize-html";
 import { cn } from "@/lib/utils";
 
 type RecordData = Record<string, unknown> & { _id?: string; status?: string; updatedAt?: string };
@@ -39,6 +49,7 @@ function initialValue(field: CmsField, value?: unknown) {
     return "";
   }
   if (field.type === "list" && Array.isArray(value)) return value.join("\n");
+  if (field.type === "richtext") return normalizeBlogBody(value);
   if (field.type === "json") return JSON.stringify(value, null, 2);
   if (field.type === "date" && typeof value === "string") return value.slice(0, 10);
   return value;
@@ -99,6 +110,143 @@ function displayValue(value: unknown) {
       .map((item) => (typeof item === "object" ? JSON.stringify(item) : String(item)))
       .join(", ");
   return String(value);
+}
+
+/** Render a field value inside the read-only details popup. */
+function renderDetailValue(field: CmsField, value: unknown) {
+  if (field.type === "richtext") {
+    const html = normalizeBlogBody(value);
+    return html ? (
+      <div className="rich-text-preview" dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
+    ) : null;
+  }
+  if (field.type === "image" && typeof value === "string" && value.trim()) {
+    return (
+      <div className="relative mt-1 aspect-video w-full overflow-hidden rounded-lg border border-border bg-surface">
+        <Image
+          src={value}
+          alt={field.label}
+          fill
+          unoptimized
+          sizes="(max-width: 768px) 100vw, 400px"
+          className="object-cover"
+        />
+      </div>
+    );
+  }
+  return <span className="whitespace-pre-wrap break-words">{displayValue(value)}</span>;
+}
+
+/** Read-only details popup for a listed record (not the edit form). */
+function RecordDetails({
+  resource,
+  record,
+  onClose,
+}: {
+  resource: CmsResourceKey;
+  record: RecordData;
+  onClose: () => void;
+}) {
+  const definition = cmsResources.find((item) => item.key === resource)!;
+  const title = displayValue(
+    record["name"] ?? record["title"] ?? record["question"] ?? record["company"] ?? record["key"],
+  );
+  const heroImage = imageSrc(record);
+
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <DialogContent className="max-h-[90svh] max-w-3xl overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{definition.description}</DialogDescription>
+        </DialogHeader>
+
+        {heroImage ? (
+          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border bg-surface">
+            <Image
+              src={heroImage}
+              alt={recordAlt(record)}
+              fill
+              unoptimized
+              sizes="(max-width: 768px) 100vw, 600px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+
+        <dl className="grid gap-3 sm:grid-cols-2">
+          {definition.fields.map((field) => (
+            <div
+              key={field.key}
+              className={cn(
+                field.type === "textarea" ||
+                  field.type === "list" ||
+                  field.type === "json" ||
+                  field.type === "image" ||
+                  field.type === "richtext"
+                  ? "sm:col-span-2"
+                  : "",
+              )}
+            >
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                {field.label}
+              </dt>
+              <dd className="mt-1 text-sm text-foreground">
+                {renderDetailValue(field, record[field.key])}
+              </dd>
+            </div>
+          ))}
+          {record._id ? (
+            <div className="sm:col-span-2">
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                ID
+              </dt>
+              <dd className="mt-1 break-all font-mono text-xs text-muted-foreground">
+                {record._id}
+              </dd>
+            </div>
+          ) : null}
+          {record["slug"] ? (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                Slug
+              </dt>
+              <dd className="mt-1 text-sm">{displayValue(record["slug"])}</dd>
+            </div>
+          ) : null}
+          {record.status ? (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                Status
+              </dt>
+              <dd className="mt-1 text-sm">{displayValue(record.status)}</dd>
+            </div>
+          ) : null}
+          {record["createdAt"] ? (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                Created
+              </dt>
+              <dd className="mt-1 text-sm">{displayValue(record["createdAt"])}</dd>
+            </div>
+          ) : null}
+          {record.updatedAt ? (
+            <div>
+              <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                Updated
+              </dt>
+              <dd className="mt-1 text-sm">{displayValue(record.updatedAt)}</dd>
+            </div>
+          ) : null}
+        </dl>
+      </DialogContent>
+    </Dialog>
+  );
 }
 
 function ImageUrlField({
@@ -450,6 +598,15 @@ function FieldInput({
       />
     );
   }
+  if (field.type === "richtext") {
+    return (
+      <RichTextEditor
+        value={String(value ?? "")}
+        onChange={(next) => setValue(field.key, next, { shouldValidate: true, shouldDirty: true })}
+        error={error}
+      />
+    );
+  }
   if (field.key === "gallery" && field.type === "json") {
     return (
       <ProductGalleryField
@@ -566,6 +723,33 @@ function RecordEditorForm({
   });
   const values = watch();
 
+  // Blog `category` dropdown: populate options from existing blogs + known values.
+  const [categoryOptions, setCategoryOptions] = useState<string[]>([]);
+  const recordCategory = typeof record?.["category"] === "string" ? record["category"].trim() : "";
+
+  useEffect(() => {
+    if (resource !== "blogs") return;
+    let active = true;
+    void (async () => {
+      try {
+        const response = await adminFetch("/api/admin/blogs?page=1&limit=100");
+        const body = (await response.json().catch(() => null)) as {
+          data?: { records?: RecordData[] };
+        } | null;
+        const list = body?.data?.records ?? [];
+        const options = list
+          .map((item) => (typeof item["category"] === "string" ? item["category"].trim() : ""))
+          .filter(Boolean);
+        if (active) setCategoryOptions(Array.from(new Set(options)));
+      } catch {
+        // Keep the field usable even if existing categories can't be loaded.
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [resource]);
+
   const submit = handleSubmit(async (formValues) => {
     const payload = Object.fromEntries(
       definition.fields.map((field) => {
@@ -618,38 +802,54 @@ function RecordEditorForm({
   const form = (
     <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col">
       <div className="grid gap-x-5 gap-y-4 overflow-y-auto p-5 sm:grid-cols-2 sm:p-7">
-        {definition.fields.map((field) => (
-          <div
-            key={field.key}
-            className={cn(
-              field.type === "textarea" ||
-                field.type === "list" ||
-                field.type === "json" ||
-                field.type === "image" ||
-                field.type === "boolean"
-                ? "sm:col-span-2"
-                : "",
-            )}
-          >
-            {field.type !== "boolean" ? (
-              <label htmlFor={`field-${field.key}`} className="mb-2 block text-sm font-semibold">
-                {field.label}
-                {field.required ? (
-                  <span className="ml-1 text-primary" aria-hidden="true">
-                    *
-                  </span>
-                ) : null}
-              </label>
-            ) : null}
-            <FieldInput
-              field={field}
-              register={register}
-              setValue={setValue}
-              value={values[field.key]}
-              error={errors[field.key]?.message as string | undefined}
-            />
-          </div>
-        ))}
+        {definition.fields.map((field) => {
+          const renderField =
+            resource === "blogs" && field.key === "category"
+              ? {
+                  ...field,
+                  type: "select" as const,
+                  options: Array.from(
+                    new Set(
+                      [...(field.options ?? []), ...categoryOptions, recordCategory]
+                        .map((option) => option.trim())
+                        .filter(Boolean),
+                    ),
+                  ),
+                }
+              : field;
+          return (
+            <div
+              key={field.key}
+              className={cn(
+                renderField.type === "textarea" ||
+                  renderField.type === "list" ||
+                  renderField.type === "json" ||
+                  renderField.type === "image" ||
+                  renderField.type === "boolean"
+                  ? "sm:col-span-2"
+                  : "",
+              )}
+            >
+              {renderField.type !== "boolean" ? (
+                <label htmlFor={`field-${field.key}`} className="mb-2 block text-sm font-semibold">
+                  {renderField.label}
+                  {renderField.required ? (
+                    <span className="ml-1 text-primary" aria-hidden="true">
+                      *
+                    </span>
+                  ) : null}
+                </label>
+              ) : null}
+              <FieldInput
+                field={renderField}
+                register={register}
+                setValue={setValue}
+                value={values[field.key]}
+                error={errors[field.key]?.message as string | undefined}
+              />
+            </div>
+          );
+        })}
       </div>
       <footer className="flex flex-wrap justify-end gap-3 border-t border-border bg-surface px-5 py-4 sm:px-7">
         <Button type="button" variant="outline" onClick={onClose}>
@@ -785,6 +985,8 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
   const [pages, setPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  // Read-only details popup (separate from edit page / delete).
+  const [viewing, setViewing] = useState<RecordData | null>(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
@@ -960,6 +1162,14 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
                       })}
                       <td className="px-5 py-4 text-right">
                         <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setViewing(record)}
+                            aria-label={`${adminCopy.view} record`}
+                            className="grid size-9 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground"
+                          >
+                            <Eye className="size-4" />
+                          </button>
                           <Link
                             href={`/admin/${resource}/${recordParam(record)}/edit`}
                             aria-label={`${adminCopy.edit} record`}
@@ -1013,6 +1223,10 @@ export function AdminResourceManager({ resource }: { resource: CmsResourceKey })
           </div>
         </div>
       </div>
+
+      {viewing ? (
+        <RecordDetails resource={resource} record={viewing} onClose={() => setViewing(null)} />
+      ) : null}
     </section>
   );
 }
