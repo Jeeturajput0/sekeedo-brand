@@ -19,11 +19,11 @@ const icons = {
   products: Package,
   categories: Boxes,
   faqs: HelpCircle,
-  blogs: FileText,
   industries: Building2,
   enquiries: ClipboardList,
   banners: ImageIcon,
   testimonials: MessageSquareQuote,
+  blogs: FileText,
   settings: Settings,
 } as const;
 

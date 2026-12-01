@@ -27,7 +27,13 @@ export type CmsResource = {
   fields: CmsField[];
 };
 
-const status: CmsField = { key: "status", label: "Publishing status", type: "select", options: ["draft", "published"], required: true };
+const status: CmsField = {
+  key: "status",
+  label: "Publishing status",
+  type: "select",
+  options: ["draft", "published"],
+  required: true,
+};
 const seo: CmsField[] = [
   { key: "seoTitle", label: "SEO title", type: "text" },
   { key: "seoDescription", label: "SEO description", type: "textarea" },
@@ -35,7 +41,11 @@ const seo: CmsField[] = [
 
 export const cmsResources: CmsResource[] = [
   {
-    key: "products", label: "Products", singular: "product", description: "Manage catalogue entries and model details.", columns: ["name", "sku", "category", "status"],
+    key: "products",
+    label: "Products",
+    singular: "product",
+    description: "Manage catalogue entries and model details.",
+    columns: ["name", "sku", "category", "status"],
     fields: [
       { key: "name", label: "Product name", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
@@ -44,37 +54,87 @@ export const cmsResources: CmsResource[] = [
       { key: "summary", label: "Short description", type: "textarea", required: true },
       { key: "description", label: "Full description", type: "textarea", required: true },
       { key: "image", label: "Primary image URL", type: "image", required: true },
-      { key: "gallery", label: "Image gallery (JSON)", type: "json", hint: 'Example: [{"src":"/assets/photo.jpg","alt":"Side view"}]' },
+      {
+        key: "gallery",
+        label: "Image gallery (JSON)",
+        type: "json",
+        hint: 'Example: [{"src":"/assets/photo.jpg","alt":"Side view"}]',
+      },
       { key: "features", label: "Safety features (one per line)", type: "list" },
-      { key: "specs", label: "Specifications (JSON)", type: "json", hint: 'Example: [{"label":"Upper","value":"Leather"}]' },
+      {
+        key: "specs",
+        label: "Specifications (JSON)",
+        type: "json",
+        hint: 'Example: [{"label":"Upper","value":"Leather"}]',
+      },
       { key: "sizes", label: "Size range", type: "text" },
       { key: "colours", label: "Colours (one per line)", type: "list" },
       { key: "industries", label: "Industry slugs (one per line)", type: "list" },
       { key: "featured", label: "Featured product", type: "boolean" },
-      ...seo, status,
+      ...seo,
+      status,
     ],
   },
   {
-    key: "categories", label: "Categories", singular: "category", description: "Group products into catalogue categories.", columns: ["name", "slug", "status"],
+    key: "categories",
+    label: "Categories",
+    singular: "category",
+    description: "Group products into catalogue categories.",
+    columns: ["name", "slug", "status"],
     fields: [
       { key: "name", label: "Category name", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
       { key: "description", label: "Description", type: "textarea" },
       { key: "image", label: "Category image URL", type: "image" },
-      ...seo, status,
+      ...seo,
+      status,
     ],
   },
   {
-    key: "faqs", label: "FAQs", singular: "FAQ", description: "Manage customer questions and answers.", columns: ["question", "category", "status"],
+    key: "industries",
+    label: "Industries",
+    singular: "industry",
+    description: "Manage industry copy, needs and photography.",
+    columns: ["title", "slug", "status"],
     fields: [
-      { key: "question", label: "Question", type: "text", required: true },
-      { key: "answer", label: "Answer", type: "textarea", required: true },
-      { key: "category", label: "Category", type: "text", required: true },
-      { key: "order", label: "Display order", type: "number" }, status,
+      { key: "title", label: "Industry name", type: "text", required: true },
+      { key: "slug", label: "URL slug", type: "text", required: true },
+      { key: "description", label: "Description", type: "textarea", required: true },
+      { key: "image", label: "Industry image URL", type: "image" },
+      { key: "needs", label: "Features (one per line)", type: "list" },
+      ...seo,
+      status,
     ],
   },
   {
-    key: "blogs", label: "Blogs", singular: "blog post", description: "Edit and publish editorial content.", columns: ["title", "category", "status"],
+    key: "testimonials",
+    label: "Testimonials",
+    singular: "testimonial",
+    description: "Manage testimonials. Verification appears only when explicitly confirmed.",
+    columns: ["company", "role", "verified", "status"],
+    fields: [
+      { key: "quote", label: "Testimonial", type: "textarea", required: true },
+      { key: "role", label: "Role", type: "text" },
+      { key: "company", label: "Company", type: "text" },
+      { key: "industry", label: "Industry", type: "text" },
+      { key: "rating", label: "Rating (1 to 5)", type: "number" },
+      { key: "highlight", label: "Highlight", type: "text" },
+      { key: "image", label: "Customer image URL", type: "image" },
+      {
+        key: "verified",
+        label: "Verified B2B buyer",
+        type: "boolean",
+        hint: "Turn on only for a confirmed buyer.",
+      },
+      status,
+    ],
+  },
+    {
+    key: "blogs",
+    label: "Blogs",
+    singular: "blog post",
+    description: "Edit and publish editorial content.",
+    columns: ["title", "category", "status"],
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
@@ -83,25 +143,24 @@ export const cmsResources: CmsResource[] = [
       { key: "excerpt", label: "Short description", type: "textarea", required: true },
       { key: "image", label: "Featured image URL", type: "image" },
       { key: "readMinutes", label: "Reading time (minutes)", type: "number" },
-      { key: "body", label: "Article paragraphs (one paragraph per line)", type: "list", required: true },
+      {
+        key: "body",
+        label: "Article paragraphs (one paragraph per line)",
+        type: "list",
+        required: true,
+      },
       { key: "author", label: "Author", type: "text" },
       { key: "tags", label: "Tags (one per line)", type: "list" },
-      ...seo, status,
+      ...seo,
+      status,
     ],
   },
-  {
-    key: "industries", label: "Industries", singular: "industry", description: "Manage industry copy, needs and photography.", columns: ["title", "slug", "status"],
-    fields: [
-      { key: "title", label: "Industry name", type: "text", required: true },
-      { key: "slug", label: "URL slug", type: "text", required: true },
-      { key: "description", label: "Description", type: "textarea", required: true },
-      { key: "image", label: "Industry image URL", type: "image" },
-      { key: "needs", label: "Features (one per line)", type: "list" },
-      ...seo, status,
-    ],
-  },
-  {
-    key: "banners", label: "Banners & sliders", singular: "banner", description: "Schedule active homepage banners and calls to action.", columns: ["title", "order", "status"],
+   {
+    key: "banners",
+    label: "Banners & sliders",
+    singular: "banner",
+    description: "Schedule active homepage banners and calls to action.",
+    columns: ["title", "order", "status"],
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
       { key: "subtitle", label: "Subtitle", type: "textarea" },
@@ -111,25 +170,30 @@ export const cmsResources: CmsResource[] = [
       { key: "ctaUrl", label: "CTA URL", type: "text" },
       { key: "order", label: "Display order", type: "number" },
       { key: "startDate", label: "Start date", type: "date" },
-      { key: "endDate", label: "End date", type: "date" }, status,
+      { key: "endDate", label: "End date", type: "date" },
+      status,
     ],
   },
-  {
-    key: "testimonials", label: "Testimonials", singular: "testimonial", description: "Manage testimonials. Verification appears only when explicitly confirmed.", columns: ["company", "role", "verified", "status"],
+   {
+    key: "faqs",
+    label: "FAQs",
+    singular: "FAQ",
+    description: "Manage customer questions and answers.",
+    columns: ["question", "category", "status"],
     fields: [
-      { key: "quote", label: "Testimonial", type: "textarea", required: true },
-      { key: "role", label: "Role", type: "text" },
-      { key: "company", label: "Company", type: "text" },
-      { key: "industry", label: "Industry", type: "text" },
-      { key: "rating", label: "Rating (1 to 5)", type: "number" },
-      { key: "highlight", label: "Highlight", type: "text" },
-      { key: "image", label: "Customer image URL", type: "image" },
-      { key: "verified", label: "Verified B2B buyer", type: "boolean", hint: "Turn on only for a confirmed buyer." },
+      { key: "question", label: "Question", type: "text", required: true },
+      { key: "answer", label: "Answer", type: "textarea", required: true },
+      { key: "category", label: "Category", type: "text", required: true },
+      { key: "order", label: "Display order", type: "number" },
       status,
     ],
   },
   {
-    key: "settings", label: "Settings", singular: "settings", description: "Manage public contact details and homepage copy.", columns: ["name", "contactEmail"],
+    key: "settings",
+    label: "Settings",
+    singular: "settings",
+    description: "Manage public contact details and homepage copy.",
+    columns: ["name", "contactEmail"],
     fields: [
       { key: "name", label: "Brand name", type: "text" },
       { key: "slogan", label: "Slogan", type: "text" },
@@ -148,7 +212,11 @@ export const cmsResources: CmsResource[] = [
 
 export const adminNavigation = [
   { key: "overview", label: "Overview", href: "/admin" },
-  ...cmsResources.map((resource) => ({ key: resource.key, label: resource.label, href: `/admin/${resource.key}` })),
+  ...cmsResources.map((resource) => ({
+    key: resource.key,
+    label: resource.label,
+    href: `/admin/${resource.key}`,
+  })),
 ] as const;
 
 export const adminCopy = {
@@ -189,7 +257,7 @@ export const adminCopy = {
   recordSaved: "Changes saved.",
   recordDeleted: "Record deleted.",
   deleteConfirm: "Delete this record? This action cannot be undone.",
-  uploadError: "Image upload failed. Check Cloudinary configuration or paste an image URL.",
+  uploadError: "Image upload failed. Check ImageKit configuration or paste an image URL.",
   pageLabel: "Page",
   ofLabel: "of",
   resultLabel: "records",
@@ -198,7 +266,15 @@ export const adminCopy = {
   statusLabel: "Status",
   notesLabel: "Internal notes",
   verifiedOnly: "Verified B2B buyer",
-  enquiryStatuses: ["New", "Contacted", "In Progress", "Qualified", "Converted", "Closed", "Rejected"],
+  enquiryStatuses: [
+    "New",
+    "Contacted",
+    "In Progress",
+    "Qualified",
+    "Converted",
+    "Closed",
+    "Rejected",
+  ],
 } as const;
 
 export const adminDashboardCards = [
@@ -207,7 +283,12 @@ export const adminDashboardCards = [
   { key: "blogs", label: "Blog posts", href: "/admin/blogs", icon: "blogs" },
   { key: "enquiries", label: "Total enquiries", href: "/admin/enquiries", icon: "enquiries" },
   { key: "newEnquiries", label: "New enquiries", href: "/admin/enquiries?status=New", icon: "new" },
-  { key: "pendingEnquiries", label: "Pending enquiries", href: "/admin/enquiries?status=In%20Progress", icon: "pending" },
+  {
+    key: "pendingEnquiries",
+    label: "Pending enquiries",
+    href: "/admin/enquiries?status=In%20Progress",
+    icon: "pending",
+  },
   { key: "testimonials", label: "Testimonials", href: "/admin/testimonials", icon: "testimonials" },
   { key: "banners", label: "Published banners", href: "/admin/banners", icon: "banners" },
 ] as const;

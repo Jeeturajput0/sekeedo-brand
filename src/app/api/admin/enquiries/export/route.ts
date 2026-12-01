@@ -13,8 +13,31 @@ export async function GET() {
   try {
     await connectToDatabase();
     const rows = await Enquiry.find().select("-ipHash").sort({ createdAt: -1 }).limit(5000).lean();
-    const fields = ["createdAt", "status", "name", "company", "email", "phone", "country", "city", "type", "subject", "product", "quantity", "region", "source", "message", "notes"] as const;
-    const content = [fields.map(csv).join(","), ...rows.map((row) => fields.map((field) => csv(row[field])).join(","))].join("\r\n");
+    const fields = [
+      "createdAt",
+      "status",
+      "name",
+      "company",
+      "email",
+      "phone",
+      "country",
+      "city",
+      "type",
+      "subject",
+      "product",
+      "quantity",
+      "region",
+      "source",
+      "message",
+      "notes",
+    ] as const;
+    type EnquiryExportRow = Partial<Record<(typeof fields)[number], unknown>>;
+    const content = [
+      fields.map(csv).join(","),
+      ...(rows as unknown as EnquiryExportRow[]).map((row) =>
+        fields.map((field) => csv(row[field])).join(","),
+      ),
+    ].join("\r\n");
     return new Response(`\uFEFF${content}`, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",

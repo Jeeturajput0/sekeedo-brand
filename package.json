@@ -9,6 +9,10 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
+    "db:check": "node scripts/check-db.mjs",
+    "setup:env": "node scripts/setup-env.mjs",
+    "seed:admin": "node --env-file-if-exists=.env.local scripts/seed-admin.mjs",
+    "reset:admin": "node --env-file-if-exists=.env.local scripts/seed-admin.mjs --reset",
     "test": "vitest run",
     "test:watch": "vitest"
   },
