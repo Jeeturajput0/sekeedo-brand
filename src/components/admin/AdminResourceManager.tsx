@@ -23,7 +23,7 @@ import { z } from "zod";
 
 import { adminCopy, cmsResources, type CmsField, type CmsResourceKey } from "@/data/admin";
 import { Button } from "@/components/ui/button";
-import { adminFetch } from "@/lib/cms/client";
+import { adminFetch, adminUpload } from "@/lib/cms/client";
 import { cn } from "@/lib/utils";
 
 type RecordData = Record<string, unknown> & { _id?: string; status?: string; updatedAt?: string };
@@ -114,17 +114,31 @@ function ImageUrlField({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [uploadProgress, setUploadProgress] = useState(0);
 
-  const upload = async (file?: File) => {
-    if (!file) return;
+  useEffect(() => {
+    if (!previewUrl.startsWith("blob:")) return;
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [previewUrl]);
+
+  const upload = async () => {
+    if (!selectedFile) return;
     const form = new FormData();
-    form.set("file", file);
+    form.set("file", selectedFile);
     setUploading(true);
+    setUploadProgress(0);
     try {
-      const response = await adminFetch("/api/admin/uploads", { method: "POST", body: form });
-      const body = (await response.json()) as { data?: { url?: string }; error?: string };
+      const response = await adminUpload("/api/admin/uploads", form, setUploadProgress);
+      const body = (await response.json()) as {
+        data?: { url?: string; fileId?: string };
+        error?: string;
+      };
       if (!response.ok || !body.data?.url) throw new Error(body.error ?? adminCopy.uploadError);
       onChange(body.data.url);
+      setSelectedFile(null);
+      setPreviewUrl("");
       toast.success("Image uploaded.");
     } catch (cause) {
       toast.error(cause instanceof Error ? cause.message : adminCopy.uploadError);
@@ -149,7 +163,13 @@ function ImageUrlField({
           type="file"
           accept="image/jpeg,image/png,image/webp"
           className="sr-only"
-          onChange={(event) => void upload(event.target.files?.[0])}
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            setSelectedFile(file);
+            setPreviewUrl(URL.createObjectURL(file));
+            event.target.value = "";
+          }}
         />
         <Button
           type="button"
@@ -157,19 +177,45 @@ function ImageUrlField({
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
         >
-          {uploading ? <LoaderCircle className="animate-spin" /> : <ImagePlus />}
-          {uploading ? adminCopy.uploading : adminCopy.uploadImage}
+          <ImagePlus />
+          {selectedFile ? "Choose another image" : adminCopy.uploadImage}
         </Button>
+        {selectedFile ? (
+          <Button type="button" variant="brand" disabled={uploading} onClick={() => void upload()}>
+            {uploading ? <LoaderCircle className="animate-spin" /> : <ImagePlus />}
+            {uploading ? `${adminCopy.uploading} ${uploadProgress}%` : "Upload selected"}
+          </Button>
+        ) : null}
       </div>
-      {value ? (
-        <a
-          href={value}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-primary-deep underline-offset-4 hover:underline"
-        >
-          Image URL set <Check className="size-3.5" aria-hidden="true" />
-        </a>
+      {previewUrl || value ? (
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-surface p-2">
+          <Image
+            src={previewUrl || value}
+            alt={`${field.label} preview`}
+            width={112}
+            height={80}
+            unoptimized
+            className="h-20 w-28 rounded-md object-cover"
+          />
+          <div className="min-w-0 text-xs text-muted-foreground">
+            <p className="font-semibold text-foreground">
+              {selectedFile ? selectedFile.name : "Current image"}
+            </p>
+            {selectedFile ? (
+              <p>{(selectedFile.size / 1024 / 1024).toFixed(2)} MB · preview before upload</p>
+            ) : null}
+            {value ? (
+              <a
+                href={value}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-primary-deep underline-offset-4 hover:underline"
+              >
+                Image URL set <Check className="size-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {field.hint ? <p className="text-xs text-muted-foreground">{field.hint}</p> : null}
       {error ? (

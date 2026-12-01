@@ -6,8 +6,12 @@ import { ArrowUpRight, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { categoryTitle, type Product } from "@/data/products";
+import { useCmsProductImages, withCmsProductImage } from "@/hooks/use-cms-product-images";
 
 export function ProductCard({ product }: { product: Product }) {
+  const cmsImages = useCmsProductImages();
+  const displayedProduct = withCmsProductImage(product, cmsImages);
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lift">
       <Link
@@ -16,7 +20,7 @@ export function ProductCard({ product }: { product: Product }) {
         aria-label={`${product.name} ${product.sku} details`}
       >
         <Image
-          src={product.image}
+          src={displayedProduct.image}
           alt={`${product.name} ${product.sku} safety footwear`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

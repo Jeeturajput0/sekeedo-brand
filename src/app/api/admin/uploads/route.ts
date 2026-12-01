@@ -1,4 +1,5 @@
 import { z } from "zod";
+import ImageKit from "imagekit";
 
 import { connectToDatabase } from "@/lib/db";
 import { apiError, isApiError, isSameOrigin, jsonData, requireAdminApi } from "@/lib/cms/http";
@@ -10,6 +11,7 @@ import {
   Product,
   SiteSettings,
   Testimonial,
+  UploadedImage,
 } from "@/lib/cms/models";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -22,14 +24,23 @@ const deleteSchema = z.object({
     .regex(/^[a-zA-Z0-9_-]+$/),
 });
 
-function imageKitPrivateKey() {
+function imageKitClient() {
+  const publicKey = process.env["IMAGEKIT_PUBLIC_KEY"];
   const privateKey = process.env["IMAGEKIT_PRIVATE_KEY"];
-  if (!privateKey) throw new Error("ImageKit is not configured.");
-  return privateKey;
-}
-
-function imageKitAuthorization(privateKey: string) {
-  return `Basic ${Buffer.from(`${privateKey}:`).toString("base64")}`;
+  const urlEndpoint = process.env["IMAGEKIT_URL_ENDPOINT"];
+  if (!publicKey) throw new Error("Missing IMAGEKIT_PUBLIC_KEY in the server environment.");
+  if (!privateKey) throw new Error("Missing IMAGEKIT_PRIVATE_KEY in the server environment.");
+  if (!urlEndpoint) throw new Error("Missing IMAGEKIT_URL_ENDPOINT in the server environment.");
+  let endpoint: URL;
+  try {
+    endpoint = new URL(urlEndpoint);
+  } catch {
+    throw new Error("IMAGEKIT_URL_ENDPOINT must be a valid HTTPS URL.");
+  }
+  if (endpoint.protocol !== "https:") {
+    throw new Error("IMAGEKIT_URL_ENDPOINT must use HTTPS.");
+  }
+  return new ImageKit({ publicKey, privateKey, urlEndpoint: endpoint.toString() });
 }
 
 function sniffImage(buffer: Buffer) {
@@ -53,13 +64,56 @@ function escapeRegex(value: string) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function imageKitFailure(status: number, message?: string) {
+  if (status === 400)
+    return apiError(
+      message || "ImageKit rejected the upload. Check the image and upload settings.",
+      400,
+    );
+  if (status === 401)
+    return apiError("ImageKit rejected the private key. Verify IMAGEKIT_PRIVATE_KEY.", 502);
+  if (status === 403)
+    return apiError(
+      "ImageKit denied this upload. Check the private key permissions and account limits.",
+      502,
+    );
+  if (status === 413) return apiError("ImageKit rejected the image because it is too large.", 413);
+  if (status === 429)
+    return apiError("ImageKit is rate limiting uploads. Wait a moment and try again.", 503);
+  return apiError("ImageKit could not complete the upload. Try again shortly.", 502);
+}
+
+async function deleteImageKitFile(fileId: string, client: ImageKit) {
+  await client.deleteFile(fileId);
+}
+
+function imageKitErrorDetails(error: unknown) {
+  const value = (error ?? {}) as {
+    message?: string;
+    help?: string;
+    status?: number;
+    statusCode?: number;
+    $ResponseMetadata?: { statusCode?: number };
+    response?: { status?: number; data?: { message?: string; help?: string } };
+  };
+  return {
+    status:
+      value.status ??
+      value.statusCode ??
+      value.$ResponseMetadata?.statusCode ??
+      value.response?.status,
+    message:
+      value.response?.data?.message ?? value.response?.data?.help ?? value.message ?? value.help,
+  };
+}
+
 export async function POST(request: Request) {
   const admin = await requireAdminApi();
   if (isApiError(admin)) return admin;
   if (!isSameOrigin(request)) return apiError("Invalid request origin.", 403);
 
   try {
-    const privateKey = imageKitPrivateKey();
+    const imageKit = imageKitClient();
     const form = await request.formData();
     const file = form.get("file");
     if (!(file instanceof File)) return apiError("Choose an image to upload.", 400);
@@ -70,37 +124,64 @@ export async function POST(request: Request) {
     const mime = sniffImage(buffer);
     if (!mime) return apiError("Only valid JPEG, PNG or WebP images are allowed.", 415);
 
-    const payload = new FormData();
     const fileName = file.name.replace(/[\\/]/g, "_").slice(0, 120) || "image";
-    payload.set("file", new Blob([buffer], { type: mime }), fileName);
-    payload.set("fileName", fileName);
-    payload.set("folder", "/skeedo");
-    payload.set("useUniqueFileName", "true");
-
-    const response = await fetch("https://upload.imagekit.io/api/v1/files/upload", {
-      method: "POST",
-      headers: { Authorization: imageKitAuthorization(privateKey) },
-      body: payload,
-      signal: AbortSignal.timeout(30_000),
+    const result = await imageKit.upload({
+      file: buffer,
+      fileName,
+      folder: "/skeedo",
+      useUniqueFileName: true,
     });
-    if (!response.ok)
-      return apiError("Image upload failed. Check the ImageKit key and try again.", 502);
-
-    const result = (await response.json()) as {
-      fileId?: string;
-      url?: string;
-      width?: number;
-      height?: number;
-    };
     if (!result.fileId || !result.url)
       return apiError("ImageKit returned an invalid upload response.", 502);
+
+    try {
+      await connectToDatabase();
+      await UploadedImage.create({
+        fileId: result.fileId,
+        url: result.url,
+        fileName,
+        mimeType: mime,
+        size: buffer.length,
+        width: result.width,
+        height: result.height,
+        uploadedBy: admin.id,
+      });
+    } catch (error) {
+      try {
+        await deleteImageKitFile(result.fileId, imageKit);
+      } catch (cleanupError) {
+        console.error("Could not remove an upload after its database save failed.", {
+          message: imageKitErrorDetails(cleanupError).message,
+        });
+      }
+      console.error("Could not save ImageKit upload metadata in MongoDB.", error);
+      return apiError(
+        "ImageKit received the image, but MongoDB could not save its file details. Try again.",
+        503,
+      );
+    }
 
     return jsonData(
       { url: result.url, fileId: result.fileId, width: result.width, height: result.height },
       201,
     );
-  } catch {
-    return apiError("Image upload is unavailable. Check ImageKit configuration.", 503);
+  } catch (error) {
+    const failure = imageKitErrorDetails(error);
+    if (failure.status) {
+      console.error("ImageKit upload rejected the request.", { status: failure.status });
+      return imageKitFailure(failure.status, failure.status === 400 ? failure.message : undefined);
+    }
+    console.error("ImageKit upload could not be completed.", { message: failure.message });
+    const configurationMessage =
+      failure.message?.startsWith("Missing IMAGEKIT_") ||
+      failure.message?.includes("IMAGEKIT_URL_ENDPOINT")
+        ? failure.message
+        : null;
+    return apiError(
+      configurationMessage ??
+        "Could not connect to ImageKit. Check server network access and try again.",
+      configurationMessage ? 503 : 502,
+    );
   }
 }
 
@@ -113,17 +194,8 @@ export async function DELETE(request: Request) {
   if (!input.success) return apiError("A valid ImageKit file ID is required.", 422);
 
   try {
-    const privateKey = imageKitPrivateKey();
-    const authorization = imageKitAuthorization(privateKey);
-    const fileId = encodeURIComponent(input.data.fileId);
-    const detailsResponse = await fetch(`https://api.imagekit.io/v1/files/${fileId}/details`, {
-      headers: { Authorization: authorization },
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (detailsResponse.status === 404) return apiError("ImageKit file was not found.", 404);
-    if (!detailsResponse.ok) return apiError("Could not verify the ImageKit file.", 502);
-
-    const details = (await detailsResponse.json()) as { url?: string };
+    const imageKit = imageKitClient();
+    const details = await imageKit.getFileDetails(input.data.fileId);
     if (!details.url) return apiError("ImageKit returned invalid file details.", 502);
 
     await connectToDatabase();
@@ -140,14 +212,18 @@ export async function DELETE(request: Request) {
     if (references.some(Boolean))
       return apiError("This image is still used by published or draft content.", 409);
 
-    const response = await fetch(`https://api.imagekit.io/v1/files/${fileId}`, {
-      method: "DELETE",
-      headers: { Authorization: authorization },
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!response.ok) return apiError("Image deletion failed. Try again later.", 502);
+    await imageKit.deleteFile(input.data.fileId);
+    await UploadedImage.deleteOne({ fileId: input.data.fileId });
     return jsonData({ deleted: true });
-  } catch {
-    return apiError("Image deletion is unavailable. Check ImageKit configuration.", 503);
+  } catch (error) {
+    const failure = imageKitErrorDetails(error);
+    if (failure.status === 404) return apiError("ImageKit file was not found.", 404);
+    console.error("Image deletion failed.", { status: failure.status, message: failure.message });
+    return apiError(
+      failure.message?.startsWith("Missing IMAGEKIT_")
+        ? failure.message
+        : "Image deletion is unavailable. Check ImageKit configuration and connectivity.",
+      503,
+    );
   }
 }

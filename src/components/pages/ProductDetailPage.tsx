@@ -14,9 +14,11 @@ import { Button } from "@/components/ui/button";
 import { categoryTitle, getProduct, products } from "@/data/products";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { useCmsProductImages, withCmsProductImage } from "@/hooks/use-cms-product-images";
 
 export default function ProductPage({ slug }: { slug: string }) {
-  const product = getProduct(slug)!;
+  const cmsImages = useCmsProductImages();
+  const product = withCmsProductImage(getProduct(slug)!, cmsImages);
   const [activeImage, setActiveImage] = useState(0);
   const shown = product.gallery[activeImage] ?? product.gallery[0];
   const sameCategory = products.filter(

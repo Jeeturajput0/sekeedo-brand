@@ -99,6 +99,17 @@ const settingsSchema = new Schema({
   social: { type: [{ label: String, href: String }], default: [] },
 }, options);
 
+const uploadedImageSchema = new Schema({
+  fileId: { type: String, required: true, unique: true, index: true },
+  url: { type: String, required: true },
+  fileName: { type: String, required: true },
+  mimeType: { type: String, required: true },
+  size: { type: Number, required: true },
+  width: { type: Number, default: null },
+  height: { type: Number, default: null },
+  uploadedBy: { type: Schema.Types.ObjectId, ref: "Admin", required: true, index: true },
+}, options);
+
 /** Loosely typed handle so CMS routes can build filters/chains without fighting mongoose's overloads. */
 type CmsModel = {
   find: (...args: any[]) => any;
@@ -131,6 +142,7 @@ export const Enquiry = model("Enquiry", enquirySchema);
 export const Banner = model("Banner", bannerSchema);
 export const Testimonial = model("Testimonial", testimonialSchema);
 export const SiteSettings = model("SiteSettings", settingsSchema);
+export const UploadedImage = model("UploadedImage", uploadedImageSchema);
 
 export const cmsModels = {
   products: Product,
