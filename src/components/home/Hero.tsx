@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
@@ -23,10 +24,11 @@ export function Hero() {
         start="top top"
         end="bottom top"
       >
-        <img
+        <Image
           src={hero}
           alt="Industrial workers in safety boots walking across a steel plant floor"
           fetchPriority="high"
+          sizes="100vw"
           width={1536}
           height={1024}
           className="hero-settle size-full object-cover object-[40%_center]"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 const logoDark = images.logoDark;
 const logoLight = images.logoLight;
@@ -23,7 +24,7 @@ export function Logo({
   );
   return (
     <span className="inline-grid">
-      <img
+      <Image
         src={logoDark}
         alt={tone === "dark" ? "SKEEDO" : ""}
         aria-hidden={tone === "dark" ? undefined : true}
@@ -31,7 +32,7 @@ export function Logo({
         height={120}
         className={cn(img, tone === "dark" ? "opacity-100" : "opacity-0")}
       />
-      <img
+      <Image
         src={logoLight}
         alt={tone === "light" ? "SKEEDO" : ""}
         aria-hidden={tone === "light" ? undefined : true}

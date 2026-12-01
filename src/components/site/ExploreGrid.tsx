@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -38,13 +39,12 @@ export function ExploreGrid({
                 href={item.to}
                 className="group relative block h-72 overflow-hidden rounded-3xl bg-charcoal shadow-card"
               >
-                <img
+                <Image
                   src={item.image}
                   alt=""
-                  loading="lazy"
-                  width={800}
-                  height={600}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span
                   className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-transparent"

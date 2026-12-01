@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 
 import { BackToTop } from "@/components/site/BackToTop";
@@ -12,10 +13,21 @@ import { Toaster } from "@/components/ui/sonner";
 
 /** Client shell shared by every route; the root layout itself stays a server component. */
 export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+
   useEffect(() => {
     // Marks the document once client code is interactive (used by browser checks).
     document.documentElement.dataset["hydrated"] = "true";
   }, []);
+
+  if (pathname?.startsWith("/admin")) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <Toaster position="bottom-center" />
+        {children}
+      </MotionConfig>
+    );
+  }
 
   return (
     <MotionConfig reducedMotion="user">

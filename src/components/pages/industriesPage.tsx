@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -52,10 +53,9 @@ function IndustriesPage() {
                 <RevealImage
                   className={cn("overflow-hidden rounded-3xl", i % 2 === 1 && "lg:order-2")}
                 >
-                  <img
+                  <Image
                     src={ind.image}
                     alt={`${ind.title} work environment`}
-                    loading="lazy"
                     width={1200}
                     height={800}
                     className="aspect-[3/2] w-full object-cover"
@@ -92,10 +92,9 @@ function IndustriesPage() {
                           href={`/products/${p.slug}`}
                           className="inline-flex items-center gap-2 rounded-full border border-border bg-card py-1.5 pl-1.5 pr-4 text-sm font-semibold transition-colors hover:border-primary"
                         >
-                          <img
+                          <Image
                             src={p.image}
                             alt=""
-                            loading="lazy"
                             width={64}
                             height={64}
                             className="size-8 rounded-full bg-surface object-cover"

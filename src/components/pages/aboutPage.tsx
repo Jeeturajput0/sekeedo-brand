@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import {
@@ -84,10 +85,9 @@ function AboutPage() {
             </Button>
           </Reveal>
           <RevealImage className="overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={worker}
               alt="Technician in workwear and safety boots"
-              loading="lazy"
               width={800}
               height={1200}
               className="aspect-[4/3] w-full object-cover object-top"
@@ -99,10 +99,9 @@ function AboutPage() {
       <section className="section-y bg-surface">
         <div className="container-page grid gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           <RevealImage className="overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={detail}
               alt="Leather safety boots on a steel floor"
-              loading="lazy"
               width={1024}
               height={1024}
               className="aspect-square w-full object-cover"
@@ -281,10 +280,9 @@ function AboutPage() {
             </ol>
           </div>
           <RevealImage className="overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={inspection}
               alt="Inspector checking a safety boot"
-              loading="lazy"
               width={1200}
               height={800}
               className="aspect-[4/5] w-full object-cover"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -55,10 +56,12 @@ function ProfileAvatar({
     <div className="relative size-[72px] shrink-0">
       <div className="size-full overflow-hidden rounded-full border-2 border-primary/40 bg-surface shadow-card ring-4 ring-primary/10">
         {image && !failed ? (
-          <img
+          <Image
             src={image}
             alt={`Illustrative portrait for the ${role} profile`}
-            loading="lazy"
+            width={72}
+            height={72}
+            sizes="72px"
             onError={() => setFailed(true)}
             className="size-full object-cover"
           />

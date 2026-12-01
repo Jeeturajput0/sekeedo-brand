@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 const inspection = images.inspection;
 const line = images.factoryLine;
@@ -37,10 +38,9 @@ export function Manufacturing() {
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
           <RevealImage className="relative overflow-hidden rounded-3xl lg:col-span-2">
             <Parallax>
-              <img
+              <Image
                 src={line}
                 alt="Safety boot uppers moving along a footwear production line"
-                loading="lazy"
                 width={1536}
                 height={1024}
                 className="aspect-[4/3] size-full object-cover lg:aspect-auto lg:h-[30rem]"
@@ -50,10 +50,9 @@ export function Manufacturing() {
           <div className="grid gap-4">
             <RevealImage delay={0.1} className="overflow-hidden rounded-3xl">
               <Parallax>
-                <img
+                <Image
                   src={inspection}
                   alt="Inspector checking the stitching of a safety boot"
-                  loading="lazy"
                   width={1200}
                   height={800}
                   className="aspect-[16/10] size-full object-cover"

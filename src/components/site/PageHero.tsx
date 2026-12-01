@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { Eyebrow } from "@/components/site/SectionHeading";
@@ -24,13 +25,13 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-ink text-on-dark">
       {image ? (
-        <img
+        <Image
           src={image}
           alt=""
+          fill
           fetchPriority="high"
-          width={1600}
-          height={900}
-          className="absolute inset-0 -z-20 size-full object-cover opacity-45"
+          sizes="100vw"
+          className="-z-20 object-cover opacity-45"
         />
       ) : (
         <div className="grid-lines absolute inset-0 -z-20 opacity-60" aria-hidden="true" />

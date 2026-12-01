@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 const boots = images.category.boots;
 import { Reveal, RevealImage } from "@/components/site/Reveal";
@@ -54,10 +55,9 @@ export function Difference() {
 
         <div className="mt-7 grid gap-5 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
           <RevealImage className="relative overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={boots}
               alt="Tan leather safety work boots on concrete"
-              loading="lazy"
               width={800}
               height={1200}
               className="aspect-[4/5] size-full object-cover lg:aspect-auto"

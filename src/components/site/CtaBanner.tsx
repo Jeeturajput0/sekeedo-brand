@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -13,14 +14,7 @@ import { Button } from "@/components/ui/button";
 export function CtaBanner() {
   return (
     <section className="relative isolate overflow-hidden bg-ink text-on-dark">
-      <img
-        src={cta}
-        alt=""
-        loading="lazy"
-        width={1536}
-        height={1024}
-        className="absolute inset-0 -z-20 size-full object-cover opacity-55"
-      />
+      <Image src={cta} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-55" />
       <div
         className="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/80 to-ink/20"
         aria-hidden="true"
