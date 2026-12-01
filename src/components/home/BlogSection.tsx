@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { PostCard } from "@/components/site/PostCard";
@@ -19,7 +21,7 @@ export function BlogSection() {
             />
           </Reveal>
           <Button asChild variant="soft" size="pill" className="shrink-0 self-start sm:self-auto">
-            <Link to="/blog">
+            <Link href="/blog">
               Explore All Insights
               <ArrowRight />
             </Link>

@@ -1,5 +1,7 @@
+"use client";
+
 import { images } from "@/data/images";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
 const hero = images.hero;
@@ -65,15 +67,13 @@ export function Hero() {
           </p>
           <div className={`mt-5 flex flex-col gap-3 sm:flex-row ${enter} delay-500`}>
             <Button asChild variant="brand" size="xl">
-              <Link to="/products">
+              <Link href="/products">
                 Explore Our Products
                 <ArrowRight />
               </Link>
             </Button>
             <Button asChild variant="onDark" size="xl">
-              <Link to="/contact" search={{ type: "bulk" }}>
-                Request Bulk Enquiry
-              </Link>
+              <Link href="/contact?type=bulk">Request Bulk Enquiry</Link>
             </Button>
           </div>
         </div>

@@ -1,12 +1,16 @@
-/** Per-route head metadata. Share images are left to hosting unless a route has an absolute image URL. */
-export function pageMeta(title: string, description: string, type: "website" | "article" = "website") {
-  const full = `${title} | SKEEDO`;
-  return [
-    { title: full },
-    { name: "description", content: description },
-    { property: "og:title", content: full },
-    { property: "og:description", content: description },
-    { property: "og:type", content: type },
-    { name: "twitter:card", content: "summary_large_image" },
-  ];
+import type { Metadata } from "next";
+
+/** Per-route metadata. Share images are left to hosting (no og:image placeholders). */
+export function pageMeta(
+  title: string,
+  description: string,
+  type: "website" | "article" = "website",
+): Metadata {
+  const full = title.startsWith("SKEEDO") ? title : `${title} | SKEEDO`;
+  return {
+    title: full,
+    description,
+    openGraph: { title: full, description, type },
+    twitter: { card: "summary_large_image", title: full, description },
+  };
 }

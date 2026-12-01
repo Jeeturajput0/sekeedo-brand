@@ -1,3 +1,5 @@
+"use client";
+
 import { images } from "@/data/images";
 const boots = images.category.boots;
 import { Reveal, RevealImage } from "@/components/site/Reveal";

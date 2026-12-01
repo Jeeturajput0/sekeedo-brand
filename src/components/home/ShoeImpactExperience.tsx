@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
@@ -396,7 +398,7 @@ export function ShoeImpactExperience() {
           Explore the details behind SEKEEDO industrial safety footwear.
         </p>
         <Link
-          to="/products"
+          href="/products"
           className="pointer-events-auto mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-[#f4512c] px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-on-dark transition-colors duration-300 hover:bg-[#ff6a00] sm:text-sm"
         >
           Explore our products

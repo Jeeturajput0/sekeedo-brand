@@ -1,5 +1,7 @@
+"use client";
+
 import { images } from "@/data/images";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowRight, Feather, Hammer, Layers, Shield, Waves } from "lucide-react";
 
 const sole = images.techSole;
@@ -66,7 +68,7 @@ export function Technology() {
           </ul>
           <Reveal className="mt-9 flex flex-wrap items-center gap-5">
             <Button asChild variant="brand" size="pill">
-              <Link to="/technology">
+              <Link href="/technology">
                 Explore Technology
                 <ArrowRight />
               </Link>

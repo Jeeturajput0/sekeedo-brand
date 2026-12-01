@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
@@ -50,17 +52,22 @@ export function OutsoleProtection() {
               onUpdate: (self) => {
                 if (progressRef.current) gsap.set(progressRef.current, { scaleX: self.progress });
                 if (labelRef.current) {
-                  labelRef.current.textContent = self.progress < 0.28
-                    ? "01 / 03 · THE NAIL ROW"
-                    : self.progress < 0.76
-                      ? "02 / 03 · THE STEP"
-                      : "03 / 03 · THE OUTSOLE";
+                  labelRef.current.textContent =
+                    self.progress < 0.28
+                      ? "01 / 03 · THE NAIL ROW"
+                      : self.progress < 0.76
+                        ? "02 / 03 · THE STEP"
+                        : "03 / 03 · THE OUTSOLE";
                 }
               },
             },
           });
 
-          tl.to(nailsRef.current, { autoAlpha: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" }, 0)
+          tl.to(
+            nailsRef.current,
+            { autoAlpha: 1, x: 0, y: 0, duration: 0.4, ease: "power3.out" },
+            0,
+          )
             .to(shoeRef.current, { autoAlpha: 1, duration: 0.18 }, 0.34)
             .to(
               shoeRef.current,
@@ -75,13 +82,31 @@ export function OutsoleProtection() {
               0.42,
             )
             // Hold the planted shoe over the nail points; the tread remains rigid.
-            .to(shoeRef.current, { y: 2, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.15)
+            .to(
+              shoeRef.current,
+              { y: 2, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" },
+              1.15,
+            )
             // Lift off the nail row and continue diagonally beyond the top-left.
-            .to(shoeRef.current, { x: () => -stage.clientWidth * 0.92, y: () => -stage.clientHeight * 0.92, rotation: -5, duration: 0.72, ease: "power2.inOut" }, 1.55)
+            .to(
+              shoeRef.current,
+              {
+                x: () => -stage.clientWidth * 0.92,
+                y: () => -stage.clientHeight * 0.92,
+                rotation: -5,
+                duration: 0.72,
+                ease: "power2.inOut",
+              },
+              1.55,
+            )
             .to(nailsRef.current, { autoAlpha: 0.72, duration: 0.2 }, 1.98)
             .to(shoeRef.current, { autoAlpha: 0, duration: 0.1 }, 2.1)
             .to(nailsRef.current, { autoAlpha: 0, duration: 0.25 }, 2.12)
-            .to(outsoleRef.current, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 2.2)
+            .to(
+              outsoleRef.current,
+              { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" },
+              2.2,
+            )
             .to(copyRef.current, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power2.out" }, 2.48);
         }, sectionRef);
 
@@ -104,22 +129,38 @@ export function OutsoleProtection() {
       aria-labelledby="outsole-protection-heading"
       className="relative isolate h-svh min-h-[600px] overflow-hidden bg-ink text-on-dark"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-charcoal-soft)_0%,var(--color-ink)_72%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/90 to-transparent" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-charcoal-soft)_0%,var(--color-ink)_72%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/90 to-transparent"
+      />
 
       <div className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-5 pt-5 sm:px-10 sm:pt-8">
         <div>
-          <p className="font-display text-[10px] font-extrabold uppercase tracking-[0.34em]">SKEEDO</p>
-          <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-on-dark-muted">Outsole protection / visual study</p>
+          <p className="font-display text-[10px] font-extrabold uppercase tracking-[0.34em]">
+            SKEEDO
+          </p>
+          <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-on-dark-muted">
+            Outsole protection / visual study
+          </p>
         </div>
-        <p ref={labelRef} className="text-right text-[9px] font-bold uppercase tracking-[0.2em] text-primary-glow motion-reduce:hidden">
+        <p
+          ref={labelRef}
+          className="text-right text-[9px] font-bold uppercase tracking-[0.2em] text-primary-glow motion-reduce:hidden"
+        >
           01 / 03 · THE NAIL ROW
         </p>
       </div>
 
       <div className="absolute inset-0 grid place-items-center px-3 pb-10 pt-16 sm:px-8">
         <div ref={stageRef} className="relative h-full max-h-[760px] w-full max-w-[1240px]">
-          <div aria-hidden="true" className="absolute bottom-[15%] left-1/2 h-7 w-[72%] -translate-x-1/2 rounded-full bg-background/20 blur-2xl" />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-[15%] left-1/2 h-7 w-[72%] -translate-x-1/2 rounded-full bg-background/20 blur-2xl"
+          />
 
           <img
             ref={nailsRef}
@@ -148,18 +189,30 @@ export function OutsoleProtection() {
         </div>
       </div>
 
-      <div ref={copyRef} className="absolute inset-x-0 bottom-[7%] z-30 flex flex-col items-center px-5 text-center motion-reduce:opacity-100">
-        <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.3em] text-primary-glow">Outsole nail resistance</p>
-        <h2 id="outsole-protection-heading" className="font-display text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+      <div
+        ref={copyRef}
+        className="absolute inset-x-0 bottom-[7%] z-30 flex flex-col items-center px-5 text-center motion-reduce:opacity-100"
+      >
+        <p className="mb-3 text-[10px] font-extrabold uppercase tracking-[0.3em] text-primary-glow">
+          Outsole nail resistance
+        </p>
+        <h2
+          id="outsole-protection-heading"
+          className="font-display text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl"
+        >
           Step with Confidence. Built for Protection.
         </h2>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-on-dark-muted sm:text-sm">
           Engineered outsole protection for demanding industrial environments.
         </p>
         <p className="mt-2 text-[10px] text-on-dark-muted/75">
-          Illustrative visual only; the shoe is representative, not a model-specific product photo. This is not a test result or certification.
+          Illustrative visual only; the shoe is representative, not a model-specific product photo.
+          This is not a test result or certification.
         </p>
-        <Link to="/products" className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary-glow sm:text-sm">
+        <Link
+          href="/products"
+          className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-6 py-3 font-display text-xs font-extrabold uppercase tracking-[0.16em] text-primary-foreground transition-colors hover:bg-primary-glow sm:text-sm"
+        >
           Explore our safety footwear <ArrowRight size={17} aria-hidden="true" />
         </Link>
       </div>

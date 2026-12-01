@@ -1,3 +1,5 @@
+"use client";
+
 import { Search, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -21,7 +23,11 @@ export function FilterBar({
 }) {
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-      <div role="group" aria-label={label} className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div
+        role="group"
+        aria-label={label}
+        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+      >
         {options.map((o) => {
           const active = o.value === value;
           return (

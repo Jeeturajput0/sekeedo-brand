@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { formatDate, type Post } from "@/data/content";
@@ -6,7 +8,12 @@ import { formatDate, type Post } from "@/data/content";
 export function PostCard({ post }: { post: Post }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <Link to="/blog/$slug" params={{ slug: post.slug }} className="block overflow-hidden" tabIndex={-1} aria-hidden="true">
+      <Link
+        href={`/blog/${post.slug}`}
+        className="block overflow-hidden"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <img
           src={post.image}
           alt=""
@@ -17,9 +24,11 @@ export function PostCard({ post }: { post: Post }) {
         />
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-deep">{post.category}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary-deep">
+          {post.category}
+        </p>
         <h3 className="mt-3 text-lg font-bold leading-snug tracking-normal">
-          <Link to="/blog/$slug" params={{ slug: post.slug }} className="hover:text-primary-deep">
+          <Link href={`/blog/${post.slug}`} className="hover:text-primary-deep">
             {post.title}
           </Link>
         </h3>
@@ -29,8 +38,7 @@ export function PostCard({ post }: { post: Post }) {
             {formatDate(post.date)}
           </time>
           <Link
-            to="/blog/$slug"
-            params={{ slug: post.slug }}
+            href={`/blog/${post.slug}`}
             aria-label={`Read article: ${post.title}`}
             className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-primary-deep"
           >

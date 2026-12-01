@@ -1,3 +1,5 @@
+"use client";
+
 import { images } from "@/data/images";
 const rnd = images.rnd;
 import { Reveal, RevealImage } from "@/components/site/Reveal";

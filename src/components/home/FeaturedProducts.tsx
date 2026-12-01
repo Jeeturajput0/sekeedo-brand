@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -85,7 +87,7 @@ export function FeaturedProducts() {
 
         <div className="mt-5 flex justify-center">
           <Button asChild variant="dark" size="xl">
-            <Link to="/products">
+            <Link href="/products">
               View All Products
               <ArrowRight />
             </Link>

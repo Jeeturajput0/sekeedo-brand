@@ -1,5 +1,7 @@
+"use client";
+
 import { images } from "@/data/images";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
@@ -215,7 +217,7 @@ export function InsideShoe() {
             </div>
 
             <Link
-              to="/technology"
+              href="/technology"
               className="group inline-flex min-h-11 shrink-0 items-center justify-center gap-3 rounded-lg bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-all duration-300 hover:-translate-y-1 hover:bg-primary-glow"
             >
               Explore Shoe Technology

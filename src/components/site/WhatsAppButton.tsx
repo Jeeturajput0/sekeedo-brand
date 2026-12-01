@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 
 import { site } from "@/data/site";
 
@@ -23,8 +25,8 @@ export function WhatsAppButton() {
   if (isPlaceholder) {
     return (
       <Link
-        to="/contact"
-        search={{ type: "general" }}
+        href="/contact?type=general"
+
         aria-label="Contact SKEEDO"
         title="WhatsApp chat link will be added once the number is confirmed"
         className={className}

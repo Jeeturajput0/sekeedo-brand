@@ -1,3 +1,5 @@
+"use client";
+
 import { CountUp, Reveal } from "@/components/site/Reveal";
 import { SampleNote, SectionHeading } from "@/components/site/SectionHeading";
 import { stats, statsVerified } from "@/data/site";

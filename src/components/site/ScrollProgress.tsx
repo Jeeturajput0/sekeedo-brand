@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useScroll, useSpring } from "framer-motion";
 
 /** Thin brand-colored bar along the top edge showing how far the page has been scrolled. */

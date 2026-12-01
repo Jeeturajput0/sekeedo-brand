@@ -1,4 +1,11 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+"use client";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import type { Faq } from "@/data/content";
 
 export function FaqList({ items }: { items: Faq[] }) {
@@ -13,7 +20,9 @@ export function FaqList({ items }: { items: Faq[] }) {
           <AccordionTrigger className="py-2.5 font-display text-base font-bold hover:no-underline sm:text-lg [&>svg]:size-5 [&>svg]:text-primary">
             {f.q}
           </AccordionTrigger>
-          <AccordionContent className="pb-6 text-base leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+          <AccordionContent className="pb-6 text-base leading-relaxed text-muted-foreground">
+            {f.a}
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

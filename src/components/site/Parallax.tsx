@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
@@ -31,18 +33,25 @@ export function Parallax({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
     let revert: (() => void) | undefined;
-    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ gsap }, { ScrollTrigger }]) => {
-      if (cancelled || !frame.current || !layer.current) return;
-      gsap.registerPlugin(ScrollTrigger);
-      const ctx = gsap.context(() => {
-        gsap.fromTo(
-          layer.current,
-          { yPercent: from, scale },
-          { yPercent: to, scale, ease: "none", scrollTrigger: { trigger: frame.current, start, end, scrub: 0.6 } },
-        );
-      });
-      revert = () => ctx.revert();
-    });
+    void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+      ([{ gsap }, { ScrollTrigger }]) => {
+        if (cancelled || !frame.current || !layer.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        const ctx = gsap.context(() => {
+          gsap.fromTo(
+            layer.current,
+            { yPercent: from, scale },
+            {
+              yPercent: to,
+              scale,
+              ease: "none",
+              scrollTrigger: { trigger: frame.current, start, end, scrub: 0.6 },
+            },
+          );
+        });
+        revert = () => ctx.revert();
+      },
+    );
     return () => {
       cancelled = true;
       revert?.();

@@ -1,4 +1,7 @@
-import { Link, useLocation } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -25,7 +28,15 @@ function isActive(pathname: string, to: string) {
   return to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
 }
 
-function MenuLinks({ menu, onNavigate, dense }: { menu: MenuId; onNavigate?: () => void; dense?: boolean }) {
+function MenuLinks({
+  menu,
+  onNavigate,
+  dense,
+}: {
+  menu: MenuId;
+  onNavigate?: () => void;
+  dense?: boolean;
+}) {
   const itemClass = cn(
     "block rounded-lg text-sm transition-colors hover:bg-accent hover:text-accent-foreground",
     dense ? "px-3 py-2 text-muted-foreground" : "px-3 py-2.5 font-medium text-foreground",
@@ -34,11 +45,20 @@ function MenuLinks({ menu, onNavigate, dense }: { menu: MenuId; onNavigate?: () 
     return (
       <>
         {categories.map((c) => (
-          <Link key={c.slug} to="/products" search={{ category: c.slug }} className={itemClass} onClick={onNavigate}>
+          <Link
+            key={c.slug}
+            href={{ pathname: "/products", query: { category: c.slug } }}
+            className={itemClass}
+            {...(onNavigate ? { onClick: onNavigate } : {})}
+          >
             {c.title}
           </Link>
         ))}
-        <Link to="/products" className={cn(itemClass, "text-primary-deep")} onClick={onNavigate}>
+        <Link
+          href="/products"
+          className={cn(itemClass, "text-primary-deep")}
+          {...(onNavigate ? { onClick: onNavigate } : {})}
+        >
           View all products
         </Link>
       </>
@@ -47,7 +67,12 @@ function MenuLinks({ menu, onNavigate, dense }: { menu: MenuId; onNavigate?: () 
   return (
     <>
       {industries.map((i) => (
-        <Link key={i.slug} to="/industries" hash={i.slug} className={itemClass} onClick={onNavigate}>
+        <Link
+          key={i.slug}
+          href={`/industries#${i.slug}`}
+          className={itemClass}
+          {...(onNavigate ? { onClick: onNavigate } : {})}
+        >
           {i.title}
         </Link>
       ))}
@@ -56,7 +81,7 @@ function MenuLinks({ menu, onNavigate, dense }: { menu: MenuId; onNavigate?: () 
 }
 
 export function Header() {
-  const { pathname } = useLocation();
+  const pathname = usePathname() ?? "/";
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -93,7 +118,7 @@ export function Header() {
       )}
     >
       <div className="container-page flex h-18 items-center justify-between gap-4">
-        <Link to="/" aria-label="SKEEDO home" className="shrink-0">
+        <Link href="/" aria-label="SKEEDO home" className="shrink-0">
           <Logo tone="light" />
         </Link>
 
@@ -119,7 +144,11 @@ export function Header() {
               if (!menu) {
                 return (
                   <li key={item.to}>
-                    <Link to={item.to} className={linkClass} aria-current={active ? "page" : undefined}>
+                    <Link
+                      href={item.to}
+                      className={linkClass}
+                      aria-current={active ? "page" : undefined}
+                    >
                       {item.label}
                       {indicator}
                     </Link>
@@ -135,7 +164,11 @@ export function Header() {
                   onMouseLeave={() => setOpenMenu(null)}
                 >
                   <div className="flex items-center">
-                    <Link to={item.to} className={cn(linkClass, "pr-1")} aria-current={active ? "page" : undefined}>
+                    <Link
+                      href={item.to}
+                      className={cn(linkClass, "pr-1")}
+                      aria-current={active ? "page" : undefined}
+                    >
                       {item.label}
                       {indicator}
                     </Link>
@@ -146,13 +179,20 @@ export function Header() {
                       onClick={() => setOpenMenu(open ? null : menu)}
                       className="grid size-6 cursor-pointer place-items-center rounded-full text-on-dark transition-colors hover:bg-on-dark/15"
                     >
-                      <ChevronDown className={cn("size-4 transition-transform duration-200", open && "rotate-180")} />
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform duration-200",
+                          open && "rotate-180",
+                        )}
+                      />
                     </button>
                   </div>
                   <div
                     className={cn(
                       "absolute left-0 top-full w-72 pt-3 transition-all duration-200",
-                      open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
+                      open
+                        ? "visible translate-y-0 opacity-100"
+                        : "invisible -translate-y-1 opacity-0",
                     )}
                   >
                     <div className="rounded-2xl border border-border bg-popover p-2 shadow-lift">
@@ -167,13 +207,13 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            to="/distributor"
+            href="/distributor"
             className="hidden h-10 items-center whitespace-nowrap rounded-full border border-on-dark/35 px-4 text-sm font-semibold text-on-dark transition-colors hover:bg-on-dark hover:text-charcoal xl:inline-flex"
           >
             Become a Distributor
           </Link>
           <Button asChild variant="brand" size="pill" className="hidden h-10 px-5 sm:inline-flex">
-            <Link to="/contact" search={{ type: "bulk" }}>
+            <Link href="/contact?type=bulk">
               Request a Quote
               <ArrowRight />
             </Link>
@@ -189,7 +229,10 @@ export function Header() {
                 <Menu className="size-5" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="flex w-[88vw] max-w-sm flex-col gap-0 overflow-y-auto p-0">
+            <SheetContent
+              side="right"
+              className="flex w-[88vw] max-w-sm flex-col gap-0 overflow-y-auto p-0"
+            >
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="border-b border-border px-6 py-2.5">
                 <Logo />
@@ -205,7 +248,7 @@ export function Header() {
                         <div className="flex items-center">
                           <SheetClose asChild>
                             <Link
-                              to={item.to}
+                              href={item.to}
                               className={cn(
                                 "flex-1 rounded-lg px-3 py-3 font-display text-lg font-bold transition-colors",
                                 active ? "text-primary-deep" : "text-foreground hover:bg-accent",
@@ -222,7 +265,12 @@ export function Header() {
                               onClick={() => setMobileSub(subOpen ? null : menu)}
                               className="grid size-10 cursor-pointer place-items-center rounded-full text-foreground hover:bg-accent"
                             >
-                              <ChevronDown className={cn("size-5 transition-transform", subOpen && "rotate-180")} />
+                              <ChevronDown
+                                className={cn(
+                                  "size-5 transition-transform",
+                                  subOpen && "rotate-180",
+                                )}
+                              />
                             </button>
                           ) : null}
                         </div>
@@ -238,12 +286,12 @@ export function Header() {
               </nav>
               <div className="grid gap-3 border-t border-border p-6">
                 <Button asChild variant="brand" size="pill">
-                  <Link to="/contact" search={{ type: "bulk" }} onClick={() => setDrawerOpen(false)}>
+                  <Link href="/contact?type=bulk" onClick={() => setDrawerOpen(false)}>
                     Request a Quote
                   </Link>
                 </Button>
                 <Button asChild variant="soft" size="pill">
-                  <Link to="/distributor" onClick={() => setDrawerOpen(false)}>
+                  <Link href="/distributor" onClick={() => setDrawerOpen(false)}>
                     Become a Distributor
                   </Link>
                 </Button>

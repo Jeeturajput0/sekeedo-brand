@@ -1,3 +1,5 @@
+"use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Send } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -110,11 +112,15 @@ export function EnquiryForm({
 
   if (sent) {
     return (
-      <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-surface p-8" role="status">
+      <div
+        className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-surface p-8"
+        role="status"
+      >
         <CheckCircle2 className="size-10 text-primary" />
         <h3 className="text-2xl font-extrabold">Your details look good.</h3>
         <p className="text-muted-foreground">
-          This is a demo of the enquiry form. Sending is not connected yet, so nothing has been sent to SKEEDO.
+          This is a demo of the enquiry form. Sending is not connected yet, so nothing has been sent
+          to SKEEDO.
         </p>
         <Button
           variant="soft"
@@ -133,7 +139,13 @@ export function EnquiryForm({
   return (
     <form onSubmit={handleSubmit(onValid)} noValidate className="grid gap-5 sm:grid-cols-2">
       <Field id="name" label="Full name" error={errors.name?.message}>
-        <Input id="name" autoComplete="name" className={control} aria-invalid={!!errors.name} {...register("name")} />
+        <Input
+          id="name"
+          autoComplete="name"
+          className={control}
+          aria-invalid={!!errors.name}
+          {...register("name")}
+        />
       </Field>
       <Field id="company" label="Company" error={errors.company?.message}>
         <Input
@@ -184,19 +196,39 @@ export function EnquiryForm({
       {type === "bulk" ? (
         <>
           <Field id="product" label="Product or model (optional)">
-            <Input id="product" className={control} placeholder="e.g. Sentinel Low SK-1101" {...register("product")} />
+            <Input
+              id="product"
+              className={control}
+              placeholder="e.g. Sentinel Low SK-1101"
+              {...register("product")}
+            />
           </Field>
           <Field id="quantity" label="Approximate quantity (optional)">
-            <Input id="quantity" className={control} placeholder="e.g. 500 pairs" {...register("quantity")} />
+            <Input
+              id="quantity"
+              className={control}
+              placeholder="e.g. 500 pairs"
+              {...register("quantity")}
+            />
           </Field>
         </>
       ) : null}
       {type === "distributor" ? (
         <Field id="region" label="Region you cover (optional)" className="sm:col-span-2">
-          <Input id="region" className={control} placeholder="City, state or territory" {...register("region")} />
+          <Input
+            id="region"
+            className={control}
+            placeholder="City, state or territory"
+            {...register("region")}
+          />
         </Field>
       ) : null}
-      <Field id="message" label="Your requirement" error={errors.message?.message} className="sm:col-span-2">
+      <Field
+        id="message"
+        label="Your requirement"
+        error={errors.message?.message}
+        className="sm:col-span-2"
+      >
         <Textarea
           id="message"
           rows={5}

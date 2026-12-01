@@ -1,5 +1,7 @@
+"use client";
+
 import { images } from "@/data/images";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowRight, BadgeCheck, HardHat, Headset } from "lucide-react";
 
 const detail = images.aboutDetail;
@@ -89,7 +91,7 @@ export function About() {
           </ul>
           <Reveal delay={0.2} className="mt-9">
             <Button asChild variant="dark" size="pill">
-              <Link to="/about">
+              <Link href="/about">
                 Discover Our Story
                 <ArrowRight />
               </Link>

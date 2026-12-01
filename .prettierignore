@@ -1,6 +1,8 @@
 node_modules
 dist
+.next
 .output
+.tanstack
 .vinxi
 pnpm-lock.yaml
 package-lock.json

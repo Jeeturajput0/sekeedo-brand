@@ -1,3 +1,5 @@
+"use client";
+
 import { images } from "@/data/images";
 const inspection = images.inspection;
 const line = images.factoryLine;

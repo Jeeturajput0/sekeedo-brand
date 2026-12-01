@@ -1,3 +1,5 @@
+"use client";
+
 import { images } from "@/data/images";
 const logoDark = images.logoDark;
 const logoLight = images.logoLight;

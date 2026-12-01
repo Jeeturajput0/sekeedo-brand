@@ -1,8 +1,16 @@
+"use client";
+
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+export function Eyebrow({
+  children,
+  tone = "light",
+}: {
+  children: ReactNode;
+  tone?: "light" | "dark";
+}) {
   return (
     <p
       className={cn(
@@ -57,7 +65,13 @@ export function SectionHeading({
 }
 
 /** Small banner that flags demonstration content awaiting verified company data. */
-export function SampleNote({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+export function SampleNote({
+  children,
+  tone = "light",
+}: {
+  children: ReactNode;
+  tone?: "light" | "dark";
+}) {
   return (
     <p
       className={cn(

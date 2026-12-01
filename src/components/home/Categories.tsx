@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/site/Reveal";
@@ -19,7 +21,7 @@ export function Categories() {
             />
           </Reveal>
           <Link
-            to="/products"
+            href="/products"
             className="group inline-flex shrink-0 items-center gap-2 font-semibold text-foreground hover:text-primary-deep"
           >
             View full catalogue
@@ -35,8 +37,8 @@ export function Categories() {
             >
               <Reveal delay={0.06 * i} className="h-full">
                 <Link
-                  to="/products"
-                  search={{ category: c.slug }}
+                  href={{ pathname: "/products", query: { category: c.slug } }}
+
                   className={cn(
                     "group relative isolate flex h-80 flex-col justify-end overflow-hidden rounded-3xl bg-charcoal p-7 text-on-dark",
                     i < 2 ? "lg:h-[26rem]" : "lg:h-96",

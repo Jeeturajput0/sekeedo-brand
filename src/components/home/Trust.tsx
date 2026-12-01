@@ -1,3 +1,5 @@
+"use client";
+
 import { Briefcase, Handshake, Layers, ShieldCheck } from "lucide-react";
 
 import { Reveal } from "@/components/site/Reveal";

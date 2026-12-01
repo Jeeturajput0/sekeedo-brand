@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { FaqList } from "@/components/site/FaqList";
@@ -19,13 +21,13 @@ export function FaqSection() {
           />
           <div className="mt-4 flex flex-wrap items-center gap-4">
             <Button asChild variant="brand" size="pill">
-              <Link to="/contact">
+              <Link href="/contact">
                 Contact Our Team
                 <ArrowRight />
               </Link>
             </Button>
             <Link
-              to="/faq"
+              href="/faq"
               className="text-sm font-semibold text-foreground underline-offset-4 hover:text-primary-deep hover:underline"
             >
               See all FAQs

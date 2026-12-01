@@ -1,5 +1,7 @@
+"use client";
+
 import { images } from "@/data/images";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const cta = images.cta;
@@ -35,13 +37,13 @@ export function CtaBanner() {
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             <Button asChild variant="brand" size="xl">
-              <Link to="/contact" search={{ type: "bulk" }}>
+              <Link href="/contact?type=bulk">
                 Request a Bulk Quote
                 <ArrowRight />
               </Link>
             </Button>
             <Button asChild variant="onDark" size="xl">
-              <Link to="/distributor">Become a Distributor</Link>
+              <Link href="/distributor">Become a Distributor</Link>
             </Button>
             <Button
               asChild
@@ -49,7 +51,7 @@ export function CtaBanner() {
               size="xl"
               className="px-2 text-on-dark hover:text-primary-glow"
             >
-              <Link to="/contact">Contact Our Team</Link>
+              <Link href="/contact">Contact Our Team</Link>
             </Button>
           </div>
         </Reveal>

@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -8,8 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lift">
       <Link
-        to="/products/$slug"
-        params={{ slug: product.slug }}
+        href={`/products/${product.slug}`}
         className="relative block aspect-[4/3] overflow-hidden bg-surface"
         aria-label={`${product.name} ${product.sku} details`}
       >
@@ -26,9 +27,11 @@ export function ProductCard({ product }: { product: Product }) {
         </span>
       </Link>
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-deep">{categoryTitle(product.category)}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary-deep">
+          {categoryTitle(product.category)}
+        </p>
         <h3 className="mt-2 text-xl font-extrabold text-foreground">
-          <Link to="/products/$slug" params={{ slug: product.slug }} className="hover:text-primary-deep">
+          <Link href={`/products/${product.slug}`} className="hover:text-primary-deep">
             {product.name}
           </Link>
         </h3>
@@ -43,13 +46,18 @@ export function ProductCard({ product }: { product: Product }) {
         </ul>
         <div className="mt-auto grid grid-cols-2 gap-2 pt-6">
           <Button asChild variant="soft" className="h-10 px-3">
-            <Link to="/products/$slug" params={{ slug: product.slug }}>
+            <Link href={`/products/${product.slug}`}>
               View Details
               <ArrowUpRight />
             </Link>
           </Button>
           <Button asChild variant="brand" className="h-10 px-3 shadow-none">
-            <Link to="/contact" search={{ type: "bulk", product: `${product.name} ${product.sku}` }}>
+            <Link
+              href={{
+                pathname: "/contact",
+                query: { type: "bulk", product: `${product.name} ${product.sku}` },
+              }}
+            >
               Bulk Quote
             </Link>
           </Button>

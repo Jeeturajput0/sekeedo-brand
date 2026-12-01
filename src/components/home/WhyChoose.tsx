@@ -1,3 +1,5 @@
+"use client";
+
 import { images } from "@/data/images";
 import { Footprints, Handshake, Headset, Layers, PackageCheck, Sparkles } from "lucide-react";
 

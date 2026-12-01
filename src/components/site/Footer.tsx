@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Youtube } from "lucide-react";
 
 import { Logo } from "@/components/site/Logo";
@@ -14,10 +16,12 @@ export function Footer() {
       <div className="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] lg:py-10">
         <div>
           <Logo tone="light" className="h-11 sm:h-12" />
-          <p className="mt-4 max-w-xs font-display text-sm font-semibold leading-snug text-safety-yellow">{site.slogan}</p>
+          <p className="mt-4 max-w-xs font-display text-sm font-semibold leading-snug text-safety-yellow">
+            {site.slogan}
+          </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-on-dark-muted">
-            Industrial safety footwear for businesses, bulk buyers and distributors. Built for the people who keep
-            industry moving.
+            Industrial safety footwear for businesses, bulk buyers and distributors. Built for the
+            people who keep industry moving.
           </p>
           <ul className="mt-6 flex gap-2">
             {site.social.map((s) => {
@@ -38,33 +42,81 @@ export function Footer() {
         </div>
 
         <nav aria-label="Company">
-          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">Company</h2>
+          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">
+            Company
+          </h2>
           <ul className="mt-5 space-y-3">
-            <li><Link to="/" className={linkClass}>Home</Link></li>
-            <li><Link to="/about" className={linkClass}>About Us</Link></li>
-            <li><Link to="/products" className={linkClass}>Our Products</Link></li>
-            <li><Link to="/technology" className={linkClass}>Technology &amp; Safety</Link></li>
-            <li><Link to="/industries" className={linkClass}>Industries</Link></li>
+            <li>
+              <Link href="/" className={linkClass}>
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className={linkClass}>
+                About Us
+              </Link>
+            </li>
+            <li>
+              <Link href="/products" className={linkClass}>
+                Our Products
+              </Link>
+            </li>
+            <li>
+              <Link href="/technology" className={linkClass}>
+                Technology &amp; Safety
+              </Link>
+            </li>
+            <li>
+              <Link href="/industries" className={linkClass}>
+                Industries
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <nav aria-label="Business">
-          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">Business</h2>
+          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">
+            Business
+          </h2>
           <ul className="mt-5 space-y-3">
-            <li><Link to="/distributor" className={linkClass}>Become a Distributor</Link></li>
-            <li><Link to="/contact" search={{ type: "bulk" }} className={linkClass}>Bulk Enquiry</Link></li>
-            <li><Link to="/blog" className={linkClass}>Blog</Link></li>
-            <li><Link to="/faq" className={linkClass}>FAQ</Link></li>
-            <li><Link to="/contact" className={linkClass}>Contact Us</Link></li>
+            <li>
+              <Link href="/distributor" className={linkClass}>
+                Become a Distributor
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact?type=bulk" className={linkClass}>
+                Bulk Enquiry
+              </Link>
+            </li>
+            <li>
+              <Link href="/blog" className={linkClass}>
+                Blog
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className={linkClass}>
+                FAQ
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className={linkClass}>
+                Contact Us
+              </Link>
+            </li>
           </ul>
         </nav>
 
         <div>
-          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">Business Enquiries</h2>
+          <h2 className="font-display text-sm font-bold uppercase tracking-[0.16em] text-on-dark">
+            Business Enquiries
+          </h2>
           <ul className="mt-5 space-y-4 text-sm text-on-dark-muted">
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-primary-glow" />
-              <a href={`mailto:${site.contact.email}`} className="break-all hover:text-on-dark">{site.contact.email}</a>
+              <a href={`mailto:${site.contact.email}`} className="break-all hover:text-on-dark">
+                {site.contact.email}
+              </a>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-primary-glow" />
@@ -85,8 +137,16 @@ export function Footer() {
         <div className="container-page flex flex-col gap-3 py-6 text-sm text-on-dark-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} SKEEDO. All rights reserved.</p>
           <ul className="flex gap-6 pr-16">
-            <li><Link to="/privacy" className="hover:text-on-dark">Privacy Policy</Link></li>
-            <li><Link to="/terms" className="hover:text-on-dark">Terms &amp; Conditions</Link></li>
+            <li>
+              <Link href="/privacy" className="hover:text-on-dark">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-on-dark">
+                Terms &amp; Conditions
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

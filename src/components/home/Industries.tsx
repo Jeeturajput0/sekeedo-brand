@@ -1,6 +1,7 @@
+"use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,9 +13,9 @@ import { industries } from "@/data/industries";
 gsap.registerPlugin(ScrollTrigger);
 
 export function Industries() {
-  const sectionRef = useRef(null);
-  const viewportRef = useRef(null);
-  const trackRef = useRef(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLUListElement | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -29,8 +30,7 @@ export function Industries() {
     }
 
     const ctx = gsap.context(() => {
-      const getDistance = () =>
-        Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
 
       gsap.to(track, {
         x: () => -getDistance(),
@@ -58,12 +58,8 @@ export function Industries() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative isolate overflow-hidden bg-background"
-    >
+    <section ref={sectionRef} className="relative isolate overflow-hidden bg-background">
       <div className="flex min-h-screen flex-col justify-center py-16 lg:py-20">
-
         {/* Section Heading */}
         <div className="container-page">
           <Reveal>
@@ -81,18 +77,11 @@ export function Industries() {
           ref={viewportRef}
           className="mt-10 w-full overflow-hidden motion-reduce:overflow-x-auto"
         >
-          <ul
-            ref={trackRef}
-            className="flex w-max gap-5 px-5 sm:gap-6 sm:px-8 lg:gap-7 lg:px-12"
-          >
+          <ul ref={trackRef} className="flex w-max gap-5 px-5 sm:gap-6 sm:px-8 lg:gap-7 lg:px-12">
             {industries.map((ind, i) => (
-              <li
-                key={ind.slug}
-                className="w-[82vw] max-w-[420px] shrink-0 sm:w-[420px]"
-              >
+              <li key={ind.slug} className="w-[82vw] max-w-[420px] shrink-0 sm:w-[420px]">
                 <Link
-                  to="/industries"
-                  hash={ind.slug}
+                  href="/industries"
                   className="group relative isolate flex h-[390px] flex-col justify-end overflow-hidden rounded-3xl bg-charcoal p-6 text-on-dark shadow-lg sm:h-[440px] sm:p-8 lg:h-[460px]"
                 >
                   {/* Industry Image */}
@@ -139,7 +128,6 @@ export function Industries() {
 
                   {/* Card Content */}
                   <div className="translate-y-3 transition-transform duration-500 group-hover:translate-y-0">
-
                     <span className="mb-3 inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-md">
                       Industry Solutions
                     </span>
@@ -154,12 +142,10 @@ export function Industries() {
 
                     <span className="mt-6 inline-flex items-center gap-3 text-sm font-bold text-primary-glow">
                       Explore Industry
-
                       <span className="grid size-10 place-items-center rounded-full border border-white/30 transition-all duration-300 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
                         <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
                       </span>
                     </span>
-
                   </div>
                 </Link>
               </li>
@@ -176,14 +162,11 @@ export function Industries() {
           <div className="flex items-center gap-3">
             <span className="h-px w-10 bg-border sm:w-20" />
 
-            <span className="text-xs font-medium text-muted-foreground">
-              Scroll to explore
-            </span>
+            <span className="text-xs font-medium text-muted-foreground">Scroll to explore</span>
 
             <ArrowRight className="size-4 text-primary" />
           </div>
         </div>
-
       </div>
     </section>
   );

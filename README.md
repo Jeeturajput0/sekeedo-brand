@@ -1,5 +1,15 @@
 # Sekeedo Safety Footwear Hub
 
+Frontend-only B2B catalogue site built with **Next.js 16 (App Router) + TypeScript**, Tailwind CSS v4, Framer Motion and GSAP. All copy and mock data live in `src/data`; pages live in `src/app`.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm test        # Vitest
+npm run lint
+```
+
 # MASTER PROMPT — SEKEEDO PREMIUM INDUSTRIAL SAFETY FOOTWEAR WEBSITE
 
 ## 1. PROJECT OVERVIEW
@@ -11,6 +21,7 @@ SEKEEDO is a company-focused industrial safety footwear brand. It showcases and 
 This is NOT a normal e-commerce website.
 
 The website must communicate:
+
 - Industrial safety and protection.
 - Premium product quality.
 - Professional manufacturing identity.
@@ -27,6 +38,7 @@ The final website should look like a professionally designed international indus
 Build ONLY the frontend UI.
 
 Technology:
+
 - React / Next.js compatible frontend.
 - TypeScript where supported.
 - Tailwind CSS.
@@ -37,6 +49,7 @@ Technology:
 - Clean and maintainable code.
 
 Important:
+
 - No backend development.
 - No database.
 - No authentication APIs.
@@ -89,11 +102,13 @@ Avoid using orange in every section.
 ### Typography
 
 Use a premium modern font such as:
+
 - Manrope
 - Inter
 - Plus Jakarta Sans
 
 Typography must have:
+
 - Strong hero headlines.
 - Excellent readability.
 - Professional heading hierarchy.
@@ -103,6 +118,7 @@ Typography must have:
 ### Design Direction
 
 Create a premium combination of:
+
 - Modern industrial branding.
 - Minimal corporate design.
 - High-quality product presentation.
@@ -114,6 +130,7 @@ Create a premium combination of:
 - Beautiful spacing and alignment.
 
 Avoid:
+
 - Generic templates.
 - Excessive gradients.
 - Too many floating elements.
@@ -130,9 +147,11 @@ Every section must have a clear visual purpose.
 Create a premium sticky navigation header.
 
 Left:
+
 - SEKEEDO logo.
 
 Center:
+
 - Home
 - About Us
 - Products
@@ -142,10 +161,12 @@ Center:
 - Contact
 
 Right:
+
 - Become a Distributor.
 - Request a Quote.
 
 Features:
+
 - Transparent header over hero image.
 - Solid white background on scroll.
 - Smooth transition.
@@ -166,6 +187,7 @@ Create a visually stunning premium hero section.
 Use a full-width industrial photography background featuring workers wearing safety footwear in a real industrial environment.
 
 Design:
+
 - Dark charcoal overlay.
 - Strong headline.
 - Short supporting description.
@@ -183,6 +205,7 @@ Supporting text:
 "Discover dependable industrial safety footwear designed to support professionals and businesses across demanding work environments."
 
 CTA:
+
 - Explore Our Products.
 - Request Bulk Enquiry.
 
@@ -196,6 +219,7 @@ The hero should immediately explain what SEKEEDO does.
 Create a clean horizontal trust section.
 
 Include:
+
 - Industrial Safety Focus.
 - Business-Oriented Solutions.
 - Product Range.
@@ -210,6 +234,7 @@ Do not invent customer numbers, certifications or achievements.
 Create a premium company introduction section.
 
 Layout:
+
 - Left: Large industrial worker or company image collage.
 - Right: Company introduction and content.
 - Small orange eyebrow label.
@@ -222,6 +247,7 @@ Headline:
 "Built for People Who Build the World."
 
 Brand values:
+
 1. Workplace Safety.
 2. Reliable Quality.
 3. Business Support.
@@ -236,6 +262,7 @@ Keep the layout balanced, clean and editorial.
 Create a premium statistics section.
 
 Use four attractive stat cards:
+
 - Years of Experience.
 - Product Styles.
 - Industries Served.
@@ -253,6 +280,7 @@ Create a visually engaging section explaining why businesses should consider SEK
 Use a premium asymmetric layout with a large industrial image and supporting feature cards.
 
 Features:
+
 1. Workplace-Focused Footwear.
 2. Product Range.
 3. Comfort-Oriented Design.
@@ -267,6 +295,7 @@ Use icons, subtle hover effects and clean typography.
 Create a premium product category showcase.
 
 Show categories using large image cards:
+
 - Industrial Safety Shoes.
 - Safety Boots.
 - Low Ankle Safety Shoes.
@@ -274,6 +303,7 @@ Show categories using large image cards:
 - Specialized Safety Footwear.
 
 Each category card should include:
+
 - High-quality image.
 - Category title.
 - Short description.
@@ -288,6 +318,7 @@ Create an interactive footwear technology section.
 Show a large exploded-view or technical footwear infographic.
 
 Highlight relevant product features such as:
+
 - Protective Toe Cap.
 - Upper Material.
 - Sole Construction.
@@ -310,6 +341,7 @@ SEKEEDO has its OWN safety footwear products. Showcase these products as the bra
 Create premium product cards.
 
 Each card should include:
+
 - Large professional shoe image.
 - Product name.
 - Model number / SKU.
@@ -320,6 +352,7 @@ Each card should include:
 - Request Bulk Quote button.
 
 Card design:
+
 - White background.
 - Subtle border.
 - Beautiful image presentation.
@@ -335,6 +368,7 @@ Add:
 
 IMPORTANT:
 Do not create:
+
 - Add to Cart.
 - Buy Now.
 - Shopping Cart.
@@ -349,6 +383,7 @@ This is a B2B product catalogue, not an e-commerce store.
 Create a premium technology section showcasing product design and safety-related features.
 
 Use:
+
 - Large product photography.
 - Technical close-up images.
 - Feature cards.
@@ -356,6 +391,7 @@ Use:
 - Strong section heading.
 
 Possible content:
+
 - Durable Construction.
 - Protective Design.
 - Sole Technology.
@@ -372,6 +408,7 @@ CTA:
 Create a premium industry showcase.
 
 Include:
+
 1. Manufacturing.
 2. Construction.
 3. Warehousing & Logistics.
@@ -382,6 +419,7 @@ Include:
 8. Chemical Industries.
 
 Design:
+
 - Premium industrial images.
 - Image overlay.
 - Industry title.
@@ -395,6 +433,7 @@ Use a modern responsive grid with alternating image layouts where appropriate.
 Create an elegant brand differentiation section.
 
 Explain:
+
 - Product-focused approach.
 - Industrial understanding.
 - Quality attention.
@@ -408,6 +447,7 @@ Use a strong headline and premium visual storytelling.
 Show the company's manufacturing and production-related presentation.
 
 Use:
+
 - Large manufacturing imagery.
 - Product inspection visuals.
 - Footwear production details.
@@ -420,11 +460,13 @@ Avoid making unverified manufacturing capacity or factory ownership claims.
 Create a premium R&D and product development section.
 
 Layout:
+
 - Large image on one side.
 - Heading and content on the other.
 - Small process cards.
 
 Possible steps:
+
 1. Understanding Workplace Requirements.
 2. Product Design Considerations.
 3. Material Selection.
@@ -437,11 +479,13 @@ Keep the section modern and visually interesting.
 Create a clean professional certifications section.
 
 Include space for:
+
 - Verified certificates.
 - Relevant compliance documents.
 - Product-specific safety information.
 
 Use premium document cards with:
+
 - Certificate title.
 - Relevant product/model.
 - Issuing authority.
@@ -457,6 +501,7 @@ Only use verified information. Use placeholders when documents are unavailable.
 Create a premium testimonial section.
 
 Design:
+
 - Modern testimonial cards.
 - Customer/company name.
 - Industry.
@@ -475,12 +520,14 @@ Create a premium blog section.
 Show three or four article cards.
 
 Topics:
+
 - Industrial Footwear Safety.
 - Choosing Safety Footwear.
 - Workplace Protection.
 - Safety Footwear Technology.
 
 Each card:
+
 - Featured image.
 - Category.
 - Publication date.
@@ -496,6 +543,7 @@ CTA:
 Create a premium FAQ section with a two-column layout.
 
 Left:
+
 - Eyebrow label.
 - Large headline.
 - Supporting text.
@@ -505,6 +553,7 @@ Right:
 Interactive accordion questions.
 
 Suggested FAQs:
+
 1. What types of safety footwear does SEKEEDO offer?
 2. How can businesses request bulk quotations?
 3. Does SEKEEDO work with distributors?
@@ -529,6 +578,7 @@ Description:
 "Connect with SEKEEDO for industrial safety footwear, bulk requirements and distributor opportunities."
 
 Buttons:
+
 - Request a Bulk Quote.
 - Become a Distributor.
 - Contact Our Team.
@@ -542,11 +592,13 @@ Create a complete professional corporate footer.
 Include:
 
 Column 1:
+
 - SEKEEDO logo.
 - Short company description.
 - Social media links.
 
 Column 2:
+
 - Home.
 - About Us.
 - Our Products.
@@ -554,6 +606,7 @@ Column 2:
 - Industries.
 
 Column 3:
+
 - Become a Distributor.
 - Bulk Enquiry.
 - Blog.
@@ -561,12 +614,14 @@ Column 3:
 - Contact Us.
 
 Column 4:
+
 - Email.
 - Phone.
 - Address.
 - Business enquiry details.
 
 Bottom:
+
 - Copyright.
 - Privacy Policy.
 - Terms & Conditions.
@@ -578,6 +633,7 @@ Use a premium dark charcoal footer with orange highlights.
 Create consistent UI for the following pages:
 
 ### About Us
+
 - Company introduction.
 - Company story.
 - Mission and vision.
@@ -587,6 +643,7 @@ Create consistent UI for the following pages:
 - CTA.
 
 ### Products
+
 - Product catalogue.
 - Category filters.
 - Search.
@@ -595,6 +652,7 @@ Create consistent UI for the following pages:
 - Request quotation actions.
 
 ### Product Details
+
 - Large product gallery.
 - Product name and SKU.
 - Product description.
@@ -605,6 +663,7 @@ Create consistent UI for the following pages:
 - Request Bulk Quote form.
 
 ### Technology & Safety
+
 - Footwear construction.
 - Product technology.
 - Material details.
@@ -612,24 +671,28 @@ Create consistent UI for the following pages:
 - Verified certifications.
 
 ### Industries
+
 - Industry overview.
 - Industry-specific footwear needs.
 - Relevant product recommendations.
 - Enquiry CTA.
 
 ### Become a Distributor
+
 - Partnership introduction.
 - Distributor benefits.
 - Partnership process.
 - Distributor enquiry form.
 
 ### Blog / Insights
+
 - Blog listing.
 - Categories.
 - Search.
 - Article details.
 
 ### Contact Us
+
 - Contact information.
 - Business enquiry form.
 - Bulk enquiry option.
@@ -637,6 +700,7 @@ Create consistent UI for the following pages:
 - Map placeholder.
 
 ### FAQ
+
 - Searchable FAQ.
 - Category-based accordion.
 - Contact CTA.
@@ -646,6 +710,7 @@ Create consistent UI for the following pages:
 Use Framer Motion thoughtfully.
 
 Implement:
+
 - Smooth page entrance animations.
 - Fade-in on scroll.
 - Text reveal animation.
@@ -660,6 +725,7 @@ Implement:
 - Back-to-top button.
 
 Animations must be:
+
 - Smooth.
 - Lightweight.
 - Professional.
@@ -672,12 +738,14 @@ Respect prefers-reduced-motion.
 ## 8. RESPONSIVE DESIGN
 
 The complete website must work perfectly on:
+
 - Desktop.
 - Laptop.
 - Tablet.
 - Mobile.
 
 Pay special attention to:
+
 - Mobile navigation.
 - Hero image cropping.
 - Product card stacking.
@@ -692,6 +760,7 @@ No horizontal overflow or broken layouts.
 ## 9. IMAGE & ASSET GUIDELINES
 
 Use high-quality relevant images of:
+
 - Industrial safety footwear.
 - Safety shoe close-ups.
 - Factory workers.
@@ -732,7 +801,9 @@ Avoid generic marketing filler and exaggerated claims.
 Before considering the website complete, perform these four review passes:
 
 ### Review 1 — Visual Design
+
 Check:
+
 - Premium appearance.
 - Typography.
 - Color consistency.
@@ -742,7 +813,9 @@ Check:
 - Section hierarchy.
 
 ### Review 2 — UX & Clarity
+
 Check:
+
 - Is SEKEEDO's business purpose immediately clear?
 - Can visitors find products easily?
 - Are business CTAs visible?
@@ -750,7 +823,9 @@ Check:
 - Is the content easy to understand?
 
 ### Review 3 — Frontend Functionality
+
 Check:
+
 - Navigation links.
 - Dropdowns.
 - Mobile menu.
@@ -762,7 +837,9 @@ Check:
 - Buttons and hover states.
 
 ### Review 4 — Responsive & Performance
+
 Check:
+
 - Mobile layouts.
 - Tablet layouts.
 - Desktop layouts.
@@ -778,6 +855,7 @@ Fix issues identified during all four reviews.
 The final result must feel like a premium, professionally art-directed corporate website for an international industrial safety footwear brand.
 
 The design must be:
+
 - Modern.
 - Attractive.
 - Premium.

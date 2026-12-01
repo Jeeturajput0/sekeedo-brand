@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { Reveal } from "@/components/site/Reveal";
@@ -33,7 +35,7 @@ export function ExploreGrid({
           {items.map((item, i) => (
             <Reveal key={item.title} delay={0.07 * i}>
               <Link
-                to={item.to}
+                href={item.to}
                 className="group relative block h-72 overflow-hidden rounded-3xl bg-charcoal shadow-card"
               >
                 <img

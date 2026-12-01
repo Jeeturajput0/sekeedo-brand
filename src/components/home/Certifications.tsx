@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -87,9 +89,7 @@ export function CertificateCards() {
                       </DialogDescription>
                     </DialogHeader>
                     <Button asChild variant="brand" size="pill" className="justify-self-start">
-                      <Link to="/contact" search={{ type: "general" }}>
-                        Request documentation
-                      </Link>
+                      <Link href="/contact?type=general">Request documentation</Link>
                     </Button>
                   </DialogContent>
                 </Dialog>
@@ -121,9 +121,7 @@ function DocumentDialog({ item }: { item: CertificationHighlight }) {
           </DialogDescription>
         </DialogHeader>
         <Button asChild variant="brand" size="pill" className="justify-self-start">
-          <Link to="/contact" search={{ type: "general" }}>
-            Request documentation
-          </Link>
+          <Link href="/contact?type=general">Request documentation</Link>
         </Button>
       </DialogContent>
     </Dialog>
@@ -172,7 +170,7 @@ function HighlightCard({ item, index }: { item: CertificationHighlight; index: n
         <div className="mt-6">
           {item.action === "process" ? (
             <Button asChild variant="dark" className="h-11 w-full justify-center">
-              <Link to="/technology">
+              <Link href="/technology">
                 {item.actionLabel}
                 <ArrowRight className="size-4" />
               </Link>
