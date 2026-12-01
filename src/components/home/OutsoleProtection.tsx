@@ -31,8 +31,8 @@ export function OutsoleProtection() {
           gsap.set(shoeRef.current, {
             autoAlpha: 0,
             x: () => stage.clientWidth * 0.82,
-            y: -34,
-            rotation: 5,
+            y: () => -stage.clientHeight * 0.82,
+            rotation: 8,
           });
           gsap.set(outsoleRef.current, { autoAlpha: 0, y: 30, scale: 0.9 });
           gsap.set(copyRef.current, { autoAlpha: 0, y: 22 });
@@ -66,17 +66,18 @@ export function OutsoleProtection() {
               shoeRef.current,
               {
                 x: 0,
-                y: 0,
+                // Drop the sole to the visible nail tips at the stage bottom.
+                y: () => stage.clientHeight * 0.1,
                 rotation: 0,
                 duration: 0.72,
-                ease: "power2.out",
+                ease: "power2.in",
               },
               0.42,
             )
             // Hold the planted shoe over the nail points; the tread remains rigid.
             .to(shoeRef.current, { y: 2, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 1.15)
-            // Lift slightly and walk out of frame to the left.
-            .to(shoeRef.current, { x: () => -stage.clientWidth * 1.3, y: -38, rotation: -4, duration: 0.72, ease: "power2.inOut" }, 1.55)
+            // Lift off the nail row and continue diagonally beyond the top-left.
+            .to(shoeRef.current, { x: () => -stage.clientWidth * 0.92, y: () => -stage.clientHeight * 0.92, rotation: -5, duration: 0.72, ease: "power2.inOut" }, 1.55)
             .to(nailsRef.current, { autoAlpha: 0.72, duration: 0.2 }, 1.98)
             .to(shoeRef.current, { autoAlpha: 0, duration: 0.1 }, 2.1)
             .to(nailsRef.current, { autoAlpha: 0, duration: 0.25 }, 2.12)
@@ -125,7 +126,7 @@ export function OutsoleProtection() {
             src={images.impact.uprightNailRow}
             alt="A closely spaced row of 24 small upright steel nails with points facing upward"
             draggable={false}
-            className="absolute bottom-[-8%] left-1/2 z-10 w-[92%] -translate-x-1/2 scale-y-[0.25] object-contain drop-shadow-md motion-reduce:hidden"
+            className="absolute bottom-[-8%] left-1/2 z-10 w-[112%] -translate-x-1/2 scale-y-[0.98] object-contain motion-reduce:hidden"
           />
 
           <img
@@ -141,9 +142,9 @@ export function OutsoleProtection() {
             src={images.techSole}
             alt="Detailed close-up of a rugged safety footwear outsole and deep tread pattern"
             draggable={false}
-            className="absolute left-1/2 top-[13%] z-20 w-[min(96%,1120px)] -translate-x-1/2 rounded-[1.5rem] object-cover shadow-2xl ring-1 ring-line-dark sm:top-[10%] sm:rounded-[2rem] motion-reduce:opacity-100"
+            className="absolute left-1/2 top-[13%] z-20 w-[min(96%,1120px)] -translate-x-1/2 rounded-[1.5rem] object-cover shadow-2xl ring-1 ring-line-dark [mask-image:linear-gradient(to_bottom,#000_0%,#000_48%,transparent_74%)] sm:top-[10%] sm:rounded-[2rem] motion-reduce:opacity-100"
           />
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-[42%] bg-gradient-to-t from-ink via-ink/85 to-transparent" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 z-20 h-[42%] " />
         </div>
       </div>
 

@@ -52,7 +52,7 @@ const LAYERS: LayerDef[] = [
     id: "insole",
     src: images.impact.insole,
     left: 140,
-    top: 300,
+    top: 369,
     width: 935,
     height: 106,
     enterX: 430,
@@ -63,7 +63,7 @@ const LAYERS: LayerDef[] = [
     id: "midsole",
     src: images.impact.midsole,
     left: 135,
-    top: 383,
+    top: 489,
     width: 945,
     height: 127,
     enterX: 0,
@@ -74,7 +74,7 @@ const LAYERS: LayerDef[] = [
     id: "outsole",
     src: images.impact.outsole,
     left: 105,
-    top: 475,
+    top: 630,
     width: 990,
     height: 159,
     enterX: 320,
@@ -237,7 +237,7 @@ export function ShoeImpactExperience() {
     <section
       ref={sectionRef}
       aria-labelledby="impact-heading"
-      className="relative isolate h-svh min-h-[600px] overflow-hidden bg-[#111111] text-on-dark"
+      className="relative isolate h-svh min-h-[600px] overflow-hidden bg-[#fff] text-on-dark"
     >
       {/* Studio environment */}
       <div
@@ -320,7 +320,7 @@ export function ShoeImpactExperience() {
                 width={layer.width}
                 height={layer.height}
                 draggable={false}
-                className="absolute h-auto select-none opacity-0 brightness-[1.25] drop-shadow-[0_14px_22px_rgba(0,0,0,0.85)] will-change-transform"
+                className="absolute h-auto select-none opacity-0 brightness-[1.55] contrast-[1.1] [filter:drop-shadow(0_0_2px_rgba(255,255,255,0.7))_drop-shadow(0_14px_22px_rgba(0,0,0,0.65))] will-change-transform"
                 style={{
                   left: `${layer.left / 12}%`,
                   top: `${layer.top / 8}%`,
@@ -350,7 +350,7 @@ export function ShoeImpactExperience() {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="pointer-events-none absolute left-1/2 top-[6%] z-40 w-[20%] select-none opacity-0 drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] will-change-transform motion-reduce:left-[40%] motion-reduce:top-[2%] motion-reduce:opacity-100"
+            className="pointer-events-none absolute left-[32%] top-[6%] z-40 w-[20%] select-none opacity-0 drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] will-change-transform motion-reduce:left-[22%] motion-reduce:top-[2%] motion-reduce:opacity-100"
           />
 
           {/* impact rings + brief flash */}
