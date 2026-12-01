@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -14,10 +15,9 @@ export function PostCard({ post }: { post: Post }) {
         tabIndex={-1}
         aria-hidden="true"
       >
-        <img
+        <Image
           src={post.image}
           alt=""
-          loading="lazy"
           width={1200}
           height={800}
           className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105"

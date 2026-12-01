@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import { Footprints, Handshake, Headset, Layers, PackageCheck, Sparkles } from "lucide-react";
 
@@ -46,10 +47,9 @@ export function WhyChoose() {
       <div className="container-page grid gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="relative lg:col-span-5">
           <RevealImage className="h-full overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={why}
               alt="Worker tightening the laces of a safety boot on a steel platform"
-              loading="lazy"
               width={800}
               height={1200}
               className="aspect-[4/5] size-full object-cover lg:aspect-auto"

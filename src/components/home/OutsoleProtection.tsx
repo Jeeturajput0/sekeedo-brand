@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -162,26 +163,32 @@ export function OutsoleProtection() {
             className="absolute bottom-[15%] left-1/2 h-7 w-[72%] -translate-x-1/2 rounded-full bg-background/20 blur-2xl"
           />
 
-          <img
+          <Image
             ref={nailsRef}
             src={images.impact.uprightNailRow}
             alt="A closely spaced row of 24 small upright steel nails with points facing upward"
+            width={2150}
+            height={451}
             draggable={false}
             className="absolute bottom-[-8%] left-1/2 z-10 w-[112%] -translate-x-1/2 scale-y-[0.98] object-contain motion-reduce:hidden"
           />
 
-          <img
+          <Image
             ref={shoeRef}
             src={images.impact.walkingSafetyShoe}
             alt="A worker's lower leg wearing a complete black lace-up industrial safety shoe, shown in side profile"
+            width={1199}
+            height={1312}
             draggable={false}
             className="absolute bottom-[15%] left-[28%] z-20 w-[min(72vw,590px)] origin-center object-contain drop-shadow-2xl motion-reduce:hidden"
           />
 
-          <img
+          <Image
             ref={outsoleRef}
             src={images.techSole}
             alt="Detailed close-up of a rugged safety footwear outsole and deep tread pattern"
+            width={1200}
+            height={800}
             draggable={false}
             className="absolute left-1/2 top-[13%] z-20 w-[min(96%,1120px)] -translate-x-1/2 rounded-[1.5rem] object-cover shadow-2xl ring-1 ring-line-dark [mask-image:linear-gradient(to_bottom,#000_0%,#000_48%,transparent_74%)] sm:top-[10%] sm:rounded-[2rem] motion-reduce:opacity-100"
           />

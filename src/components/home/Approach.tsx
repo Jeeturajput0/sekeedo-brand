@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 const rnd = images.rnd;
 import { Reveal, RevealImage } from "@/components/site/Reveal";
@@ -29,10 +30,9 @@ export function Approach() {
     <section className="section-y bg-surface">
       <div className="container-page grid items-center gap-7 lg:grid-cols-[0.85fr_1fr] lg:gap-10">
         <RevealImage className="relative overflow-hidden rounded-3xl">
-          <img
+          <Image
             src={rnd}
             alt="Product designer studying a safety boot prototype at a workbench"
-            loading="lazy"
             width={800}
             height={1200}
             className="aspect-[4/5] w-full object-cover"

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import { useState } from "react";
@@ -43,11 +44,12 @@ export default function ProductPage({ slug }: { slug: string }) {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <div className="overflow-hidden rounded-3xl border border-border bg-surface">
               {shown ? (
-                <img
+                <Image
                   key={shown.src}
                   src={shown.src}
                   alt={shown.alt}
                   fetchPriority="high"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   width={900}
                   height={900}
                   className="aspect-square w-full object-cover animate-in fade-in duration-500 motion-reduce:animate-none"
@@ -69,10 +71,9 @@ export default function ProductPage({ slug }: { slug: string }) {
                         : "border-transparent hover:border-border",
                     )}
                   >
-                    <img
+                    <Image
                       src={g.src}
                       alt=""
-                      loading="lazy"
                       width={200}
                       height={200}
                       className="aspect-square w-full object-cover"

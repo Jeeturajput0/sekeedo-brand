@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -85,13 +86,12 @@ export function Industries() {
                   className="group relative isolate flex h-[390px] flex-col justify-end overflow-hidden rounded-3xl bg-charcoal p-6 text-on-dark shadow-lg sm:h-[440px] sm:p-8 lg:h-[460px]"
                 >
                   {/* Industry Image */}
-                  <img
+                  <Image
                     src={ind.image}
                     alt={`${ind.title} industrial workplace`}
-                    loading="lazy"
-                    width={1200}
-                    height={800}
-                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    fill
+                    sizes="(max-width: 640px) 82vw, 420px"
+                    className="-z-20 object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
 
                   {/* Dark Gradient */}
@@ -113,10 +113,9 @@ export function Industries() {
 
                   {/* Matching footwear example */}
                   <div className="absolute right-5 top-5 z-10 w-36 overflow-hidden rounded-2xl border border-white/70 bg-background/95 p-2 shadow-xl sm:right-7 sm:top-7 sm:w-40">
-                    <img
+                    <Image
                       src={ind.shoeImage}
                       alt={ind.shoeImageAlt}
-                      loading="lazy"
                       width={900}
                       height={900}
                       className="aspect-square w-full object-contain"

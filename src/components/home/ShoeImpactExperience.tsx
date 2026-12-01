@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -311,7 +312,7 @@ export function ShoeImpactExperience() {
           {/* Individual construction components */}
           <div className="absolute inset-0">
             {LAYERS.map((layer, i) => (
-              <img
+              <Image
                 key={layer.id}
                 ref={(el) => {
                   layerRefs.current[i] = el;
@@ -334,7 +335,7 @@ export function ShoeImpactExperience() {
           </div>
 
           {/* The fully assembled shoe — the final, persistent frame */}
-          <img
+          <Image
             ref={completeRef}
             src={images.impact.complete}
             alt=""
@@ -346,11 +347,13 @@ export function ShoeImpactExperience() {
           />
 
           {/* 200KG anvil, held above the shoe before and after the strike */}
-          <img
+          <Image
             ref={anvilRef}
             src={images.impact.anvil}
             alt=""
             aria-hidden="true"
+            width={640}
+            height={520}
             draggable={false}
             className="pointer-events-none absolute left-[32%] top-[6%] z-40 w-[20%] select-none opacity-0 drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] will-change-transform motion-reduce:left-[22%] motion-reduce:top-[2%] motion-reduce:opacity-100"
           />

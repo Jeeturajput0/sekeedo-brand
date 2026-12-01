@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -64,10 +65,9 @@ export function InsideShoe() {
           <Reveal className="relative">
             <div className="rounded-2xl border border-border bg-card p-2.5 shadow-card sm:p-3">
               <RevealImage className="relative aspect-[3/2] w-full overflow-hidden rounded-xl bg-card">
-                <img
+                <Image
                   src={exploded}
                   alt="Exploded view of a SEKEEDO industrial safety shoe showing its construction layers"
-                  loading="lazy"
                   width={1200}
                   height={800}
                   className="aspect-[3/2] h-full w-full object-contain object-center"

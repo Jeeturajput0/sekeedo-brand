@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, HardHat, Headset } from "lucide-react";
@@ -30,10 +31,9 @@ export function About() {
       <div className="container-page grid items-center gap-7 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div className="relative pb-6 pr-10 sm:pr-20">
           <RevealImage className="overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={worker}
               alt="Technician in workwear and safety boots on a plant walkway"
-              loading="lazy"
               width={800}
               height={1200}
               className="aspect-[4/5] w-full object-cover object-top"
@@ -43,10 +43,9 @@ export function About() {
             delay={0.2}
             className="absolute bottom-0 right-0 w-1/2 overflow-hidden rounded-2xl border-8 border-background shadow-lift"
           >
-            <img
+            <Image
               src={detail}
               alt="Black leather safety boots on a steel floor"
-              loading="lazy"
               width={1024}
               height={1024}
               className="aspect-square w-full object-cover"

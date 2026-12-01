@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import {
@@ -132,10 +133,9 @@ function TechnologyPage() {
                   className="group h-full rounded-2xl border border-line-dark bg-on-dark/[0.04] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:bg-on-dark/[0.07]"
                 >
                   <div className="grid h-32 place-items-center overflow-hidden rounded-xl bg-charcoal-soft">
-                    <img
+                    <Image
                       src={layer.image}
                       alt=""
-                      loading="lazy"
                       width={400}
                       height={200}
                       className="max-h-full w-full object-contain p-2 opacity-90 transition-transform duration-500 group-hover:scale-105"
@@ -281,13 +281,12 @@ function TechnologyPage() {
               <Reveal key={p.title} delay={0.07 * i}>
                 <article className="group h-full overflow-hidden rounded-3xl border border-border bg-card shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
                   <div className="relative h-52 overflow-hidden">
-                    <img
+                    <Image
                       src={p.image}
                       alt=""
-                      loading="lazy"
-                      width={800}
-                      height={600}
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <span
                       className="absolute inset-0 bg-linear-to-t from-ink/80 to-transparent"

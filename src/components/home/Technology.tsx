@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { images } from "@/data/images";
 import Link from "next/link";
 import { ArrowRight, Feather, Hammer, Layers, Shield, Waves } from "lucide-react";
@@ -79,10 +80,9 @@ export function Technology() {
 
         <div className="relative pb-8 pl-8 sm:pl-16">
           <RevealImage className="overflow-hidden rounded-3xl">
-            <img
+            <Image
               src={toe}
               alt="Close-up of reinforced stitching on a leather safety boot toe"
-              loading="lazy"
               width={1200}
               height={800}
               className="aspect-[4/5] w-full object-cover"
@@ -92,10 +92,9 @@ export function Technology() {
             delay={0.2}
             className="absolute bottom-0 left-0 w-3/5 overflow-hidden rounded-2xl border-4 border-ink shadow-lift"
           >
-            <img
+            <Image
               src={sole}
               alt="Close-up of a deep-lug safety boot outsole"
-              loading="lazy"
               width={1200}
               height={800}
               className="aspect-[4/3] w-full object-cover"

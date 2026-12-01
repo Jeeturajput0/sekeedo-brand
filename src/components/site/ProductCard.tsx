@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 
@@ -14,13 +15,12 @@ export function ProductCard({ product }: { product: Product }) {
         className="relative block aspect-[4/3] overflow-hidden bg-surface"
         aria-label={`${product.name} ${product.sku} details`}
       >
-        <img
+        <Image
           src={product.image}
           alt={`${product.name} ${product.sku} safety footwear`}
-          loading="lazy"
-          width={900}
-          height={900}
-          className="size-full object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover mix-blend-multiply transition-transform duration-700 group-hover:scale-105"
         />
         <span className="absolute left-4 top-4 rounded-full bg-charcoal px-3 py-1 font-display text-xs font-bold tracking-wider text-on-dark">
           {product.sku}

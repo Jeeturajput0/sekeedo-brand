@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -44,13 +45,12 @@ export function Categories() {
                     i < 2 ? "lg:h-[26rem]" : "lg:h-96",
                   )}
                 >
-                  <img
+                  <Image
                     src={c.image}
                     alt=""
-                    loading="lazy"
-                    width={800}
-                    height={1200}
-                    className="absolute inset-0 -z-20 size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div
                     className="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/50 to-transparent transition-opacity duration-500 group-hover:opacity-90"
