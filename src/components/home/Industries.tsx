@@ -118,9 +118,24 @@ export function Industries() {
                   />
 
                   {/* Card Number */}
-                  <span className="absolute right-7 top-7 grid size-11 place-items-center rounded-full border border-white/30 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
+                  <span className="absolute left-7 top-7 z-10 grid size-11 place-items-center rounded-full border border-white/30 bg-black/20 text-sm font-bold text-white backdrop-blur-md">
                     {String(i + 1).padStart(2, "0")}
                   </span>
+
+                  {/* Matching footwear example */}
+                  <div className="absolute right-5 top-5 z-10 w-36 overflow-hidden rounded-2xl border border-white/70 bg-background/95 p-2 shadow-xl sm:right-7 sm:top-7 sm:w-40">
+                    <img
+                      src={ind.shoeImage}
+                      alt={ind.shoeImageAlt}
+                      loading="lazy"
+                      width={900}
+                      height={900}
+                      className="aspect-square w-full object-contain"
+                    />
+                    <p className="pt-1 text-center text-[9px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
+                      {ind.shoeImageLabel}
+                    </p>
+                  </div>
 
                   {/* Card Content */}
                   <div className="translate-y-3 transition-transform duration-500 group-hover:translate-y-0">

@@ -13,6 +13,9 @@ export type Industry = {
   description: string;
   needs: string[];
   image: string;
+  shoeImage: string;
+  shoeImageAlt: string;
+  shoeImageLabel: string;
 };
 
 export const industries: Industry[] = [
@@ -26,6 +29,9 @@ export const industries: Industry[] = [
       "Comfort over long standing shifts",
     ],
     image: manufacturing,
+    shoeImage: images.product.forgeMid,
+    shoeImageAlt: "Illustrative mid-cut safety shoe for manufacturing",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "construction",
@@ -37,6 +43,9 @@ export const industries: Industry[] = [
       "Deep tread for loose surfaces",
     ],
     image: construction,
+    shoeImage: images.product.bastionHigh,
+    shoeImageAlt: "Illustrative high-ankle safety boot for construction",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "warehousing-logistics",
@@ -48,6 +57,9 @@ export const industries: Industry[] = [
       "Flexible, cushioned soles",
     ],
     image: warehouse,
+    shoeImage: images.product.sentinelLow,
+    shoeImageAlt: "Illustrative low-cut safety shoe for warehousing and logistics",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "pharmaceuticals",
@@ -55,6 +67,9 @@ export const industries: Industry[] = [
     description: "Clean, easy-to-maintain footwear for controlled production areas.",
     needs: ["Smooth, wipe-clean uppers", "Grip on wet or polished floors", "All-day comfort"],
     image: pharma,
+    shoeImage: images.product.hydro,
+    shoeImageAlt: "Illustrative easy-clean safety shoe for pharmaceuticals",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "oil-gas",
@@ -66,6 +81,9 @@ export const industries: Industry[] = [
       "Durable uppers for outdoor work",
     ],
     image: oilgas,
+    shoeImage: images.product.rigger,
+    shoeImageAlt: "Illustrative safety boot for oil and gas work",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "mining",
@@ -77,6 +95,9 @@ export const industries: Industry[] = [
       "Tough construction for abrasive ground",
     ],
     image: mining,
+    shoeImage: images.product.terrain,
+    shoeImageAlt: "Illustrative rugged safety boot for mining",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "electrical",
@@ -88,6 +109,9 @@ export const industries: Industry[] = [
       "Stable, cushioned soles",
     ],
     image: electrical,
+    shoeImage: images.product.volt,
+    shoeImageAlt: "Illustrative safety shoe for electrical work",
+    shoeImageLabel: "Sample footwear",
   },
   {
     slug: "chemical",
@@ -99,5 +123,8 @@ export const industries: Industry[] = [
       "Grip on wet process floors",
     ],
     image: chemical,
+    shoeImage: images.product.hydro,
+    shoeImageAlt: "Illustrative easy-clean safety shoe for chemical industry work",
+    shoeImageLabel: "Sample footwear",
   },
 ];
