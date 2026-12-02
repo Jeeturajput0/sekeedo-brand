@@ -231,13 +231,19 @@ export const cmsResources: CmsResource[] = [
   },
 ];
 
+const resourceNavItems = cmsResources.map((resource) => ({
+  key: resource.key,
+  label: resource.label,
+  href: `/admin/${resource.key}`,
+}));
+/** Enquiries sits directly below Industries and above Testimonials. */
+const enquiriesPosition = resourceNavItems.findIndex((item) => item.key === "industries") + 1;
+
 export const adminNavigation = [
   { key: "overview", label: "Overview", href: "/admin" },
-  ...cmsResources.map((resource) => ({
-    key: resource.key,
-    label: resource.label,
-    href: `/admin/${resource.key}`,
-  })),
+  ...resourceNavItems.slice(0, enquiriesPosition),
+  { key: "enquiries", label: "Enquiries", href: "/admin/enquiries" },
+  ...resourceNavItems.slice(enquiriesPosition),
 ] as const;
 
 export const adminCopy = {
@@ -257,6 +263,12 @@ export const adminCopy = {
   collapseSidebar: "Collapse sidebar",
   expandSidebar: "Expand sidebar",
   accountRole: "Administrator",
+  superAdmin: "Super administrator",
+  roleLabel: "Role",
+  profile: "Profile",
+  profileTitle: "Admin profile",
+  profileDescription: "Your administrator account details.",
+  accountMenu: "Open account menu",
   newEnquiries: "new enquiries",
   create: "Create",
   edit: "Edit",
@@ -284,10 +296,29 @@ export const adminCopy = {
   ofLabel: "of",
   resultLabel: "records",
   noEnquiries: "Enquiries submitted through the public website will appear here.",
+  allEnquiries: "All enquiries",
+  enquirySearchPlaceholder: "Search name, company or email",
+  filterByType: "Filter enquiries by type",
+  actionsLabel: "Actions",
+  phoneLabel: "Phone",
+  subjectLabel: "Subject",
+  productLabel: "Product",
+  quantityLabel: "Quantity",
+  regionLabel: "Region",
+  sourceLabel: "Source",
+  messageLabel: "Message",
+  editEnquiry: "Edit enquiry",
+  editableEnquiryStatuses: ["New", "Contacted", "Converted", "Closed"],
   downloadCsv: "Export CSV",
   statusLabel: "Status",
   notesLabel: "Internal notes",
   verifiedOnly: "Verified B2B buyer",
+  nameLabel: "Name",
+  companyLabel: "Company",
+  emailLabel: "Email",
+  typeLabel: "Type",
+  receivedLabel: "Received",
+  loadError: "This section could not be loaded. Check the database configuration.",
   enquiryStatuses: [
     "New",
     "Contacted",

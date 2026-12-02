@@ -185,6 +185,7 @@ export default function ProductPage({ slug }: { slug: string }) {
               defaultType="bulk"
               defaultProduct={`${product.name} ${product.sku}`}
               submitLabel="Request Bulk Quote"
+              source="product"
             />
           </Reveal>
         </div>

@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { enquiryTypes, type EnquiryType } from "@/data/site";
+import { enquiryFormCopy, enquiryTypes, type EnquiryType } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 const schema = z.object({
@@ -27,9 +27,12 @@ const schema = z.object({
   quantity: z.string().trim().max(40),
   region: z.string().trim().max(120),
   message: z.string().trim().min(10, "Tell us a little more (at least 10 characters)").max(1000),
+  /** Honeypot: real visitors never see this field. */
+  website: z.string().max(200).optional(),
 });
 
 type Values = z.infer<typeof schema>;
+type EnquirySource = "contact" | "product" | "distributor" | "cta" | "other";
 
 function Field({
   id,
@@ -62,21 +65,25 @@ function Field({
 const control = "h-11 rounded-lg bg-background";
 
 /**
- * Front-end only enquiry form. It validates input and shows a confirmation;
- * connect `onValid` to an email or CRM service to actually deliver enquiries.
+ * Stores submitted enquiries through /api/contact so they appear in the admin
+ * dashboard. No email is sent; the success copy says so explicitly.
  */
 export function EnquiryForm({
   defaultType = "general",
   defaultProduct = "",
   lockType = false,
   submitLabel = "Send Enquiry",
+  source = "contact",
 }: {
   defaultType?: EnquiryType;
   defaultProduct?: string;
   lockType?: boolean;
   submitLabel?: string;
+  source?: EnquirySource;
 }) {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const {
     register,
     handleSubmit,
@@ -105,9 +112,29 @@ export function EnquiryForm({
 
   const type = watch("type");
 
-  const onValid = () => {
-    setSent(true);
-    toast("Demo form: nothing was sent", { description: "Enquiry sending is not connected yet." });
+  const onValid = async (values: Values) => {
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...values, source }),
+      });
+      const payload = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setSubmitError(payload.error ?? enquiryFormCopy.submitError);
+        toast.error(enquiryFormCopy.submitError);
+        return;
+      }
+      setSent(true);
+      toast.success(enquiryFormCopy.successTitle);
+    } catch {
+      setSubmitError(enquiryFormCopy.submitError);
+      toast.error(enquiryFormCopy.submitError);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (sent) {
@@ -117,11 +144,8 @@ export function EnquiryForm({
         role="status"
       >
         <CheckCircle2 className="size-10 text-primary" />
-        <h3 className="text-2xl font-extrabold">Your details look good.</h3>
-        <p className="text-muted-foreground">
-          This is a demo of the enquiry form. Sending is not connected yet, so nothing has been sent
-          to SKEEDO.
-        </p>
+        <h3 className="text-2xl font-extrabold">{enquiryFormCopy.successTitle}</h3>
+        <p className="text-muted-foreground">{enquiryFormCopy.successMessage}</p>
         <Button
           variant="soft"
           size="pill"
@@ -130,7 +154,7 @@ export function EnquiryForm({
             setSent(false);
           }}
         >
-          Send another enquiry
+          {enquiryFormCopy.sendAnother}
         </Button>
       </div>
     );
@@ -138,6 +162,13 @@ export function EnquiryForm({
 
   return (
     <form onSubmit={handleSubmit(onValid)} noValidate className="grid gap-5 sm:grid-cols-2">
+      <input
+        type="hidden"
+        aria-hidden="true"
+        tabIndex={-1}
+        autoComplete="off"
+        {...register("website")}
+      />
       <Field id="name" label="Full name" error={errors.name?.message}>
         <Input
           id="name"
@@ -238,9 +269,20 @@ export function EnquiryForm({
           {...register("message")}
         />
       </Field>
-      <div className="sm:col-span-2">
-        <Button type="submit" variant="brand" size="xl" className="w-full sm:w-auto">
-          {submitLabel}
+      <div className="sm:col-span-2 space-y-3">
+        {submitError ? (
+          <p role="alert" className="text-sm font-semibold text-destructive">
+            {submitError}
+          </p>
+        ) : null}
+        <Button
+          type="submit"
+          variant="brand"
+          size="xl"
+          className="w-full sm:w-auto"
+          disabled={submitting}
+        >
+          {submitting ? enquiryFormCopy.sending : submitLabel}
           <Send />
         </Button>
       </div>

@@ -145,6 +145,7 @@ function DistributorPage() {
               lockType
               defaultType="distributor"
               submitLabel="Submit Distributor Enquiry"
+              source="distributor"
             />
           </Reveal>
         </div>

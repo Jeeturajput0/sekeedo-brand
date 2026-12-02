@@ -1,3 +1,4 @@
+import { enquiryTypes } from "@/data/site";
 import { connectToDatabase } from "@/lib/db";
 import { Enquiry } from "@/lib/cms/models";
 import { apiError, isApiError, jsonData, requireAdminApi } from "@/lib/cms/http";
@@ -16,14 +17,29 @@ export async function GET(request: Request) {
     const limit = Math.min(100, Math.max(1, Number(url.searchParams.get("limit")) || 20));
     const filter: Record<string, unknown> = {};
     const status = url.searchParams.get("status");
+    const type = url.searchParams.get("type");
     const query = url.searchParams.get("q")?.trim();
-    if (status && ["New", "Contacted", "In Progress", "Qualified", "Converted", "Closed", "Rejected"].includes(status)) filter["status"] = status;
+    if (
+      status &&
+      ["New", "Contacted", "In Progress", "Qualified", "Converted", "Closed", "Rejected"].includes(
+        status,
+      )
+    )
+      filter["status"] = status;
+    if (type && enquiryTypes.some((item) => item.value === type)) filter["type"] = type;
     if (query) {
       const expression = new RegExp(escapeRegex(query), "i");
-      filter["$or"] = ["name", "company", "email", "phone", "subject", "product"].map((field) => ({ [field]: expression }));
+      filter["$or"] = ["name", "company", "email", "phone", "subject", "product"].map((field) => ({
+        [field]: expression,
+      }));
     }
     const [records, total] = await Promise.all([
-      Enquiry.find(filter).select("-ipHash").sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+      Enquiry.find(filter)
+        .select("-ipHash")
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
       Enquiry.countDocuments(filter),
     ]);
     return jsonData({ records, page, limit, total, pages: Math.ceil(total / limit) });

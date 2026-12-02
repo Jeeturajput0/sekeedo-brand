@@ -50,3 +50,21 @@ export const enquiryTypes: { value: EnquiryType; label: string }[] = [
   { value: "distributor", label: "Distributor partnership" },
   { value: "catalogue", label: "Product catalogue request" },
 ];
+
+/** Short names used on the contact tabs and in the admin enquiry list. */
+export const enquiryTypeLabels: Record<EnquiryType, string> = {
+  general: "Business enquiry",
+  bulk: "Bulk enquiry",
+  distributor: "Distributor enquiry",
+  catalogue: "Catalogue request",
+};
+
+/** Enquiries are stored for the admin dashboard; no email delivery is connected. */
+export const enquiryFormCopy = {
+  sending: "Sending…",
+  successTitle: "Enquiry received.",
+  successMessage:
+    "Thanks for the details. Your enquiry has been recorded for the SKEEDO team to review. No confirmation email has been sent.",
+  sendAnother: "Send another enquiry",
+  submitError: "Your enquiry could not be saved. Nothing was sent. Please try again.",
+} as const;

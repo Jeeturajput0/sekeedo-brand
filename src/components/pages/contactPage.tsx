@@ -7,16 +7,9 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { enquiryTypes, site, type EnquiryType } from "@/data/site";
+import { enquiryTypeLabels, enquiryTypes, site } from "@/data/site";
 import { pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
-
-const shortLabels: Record<EnquiryType, string> = {
-  general: "Business enquiry",
-  bulk: "Bulk enquiry",
-  distributor: "Distributor enquiry",
-  catalogue: "Catalogue request",
-};
 
 function ContactPage() {
   const router = useRouter();
@@ -120,13 +113,18 @@ function ContactPage() {
                         : "border-border text-foreground hover:border-foreground",
                     )}
                   >
-                    {shortLabels[t.value]}
+                    {enquiryTypeLabels[t.value]}
                   </button>
                 );
               })}
             </div>
             <div className="mt-4">
-              <EnquiryForm lockType defaultType={activeType} defaultProduct={product} />
+              <EnquiryForm
+                lockType
+                defaultType={activeType}
+                defaultProduct={product}
+                source="contact"
+              />
             </div>
           </Reveal>
         </div>
